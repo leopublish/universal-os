@@ -9,5 +9,5 @@ window.APP_CONFIG = {
   cardHolder: "ФИШ (карта эгаси)",
   telegram: "your_telegram_username",   // @ белгисиз
   // Админ панелига кириш пароли (демо режим учун)
-  adminPassword: "admin2026"
+  adminHash: "ad43489941adde990b293c431a898b257fd4485ae2c1134fce60907eebd0879e"  // SHA-256 of tt-admin:LOGIN:PASSWORD
 };

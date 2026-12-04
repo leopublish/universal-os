@@ -280,9 +280,14 @@ function viewResult(){
 async function viewAdmin(){
   if(sessionStorage.getItem('tt_admin')!=='1'){
     app.innerHTML=`<div class="panel" style="max-width:420px"><h1>Админ панели</h1>
-      <form id="af"><div class="field"><label for="ap">Админ пароли</label><input id="ap" type="password" autocomplete="current-password"></div>
+      <form id="af"><div class="field"><label for="al">Админ логини</label><input id="al" autocomplete="username" autocapitalize="off"></div>
+      <div class="field"><label for="ap">Админ пароли</label><input id="ap" type="password" autocomplete="current-password"></div>
       <p class="err" id="ae"></p><button class="btn" type="submit">Кириш</button></form></div>`;
-    $('#af').onsubmit=e=>{e.preventDefault();if($('#ap').value===C.adminPassword){sessionStorage.setItem('tt_admin','1');viewAdmin()}else $('#ae').textContent='Парол нотўғри.'};
+    $('#af').onsubmit=async e=>{e.preventDefault();
+      const s='tt-admin:'+$('#al').value.trim().toLowerCase()+':'+$('#ap').value;
+      const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));
+      const hex=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+      if(hex===C.adminHash){sessionStorage.setItem('tt_admin','1');viewAdmin()}else $('#ae').textContent='Логин ёки парол нотўғри.'};
     return;
   }
   const users=await API.adminList();
