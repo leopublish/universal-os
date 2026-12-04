@@ -77,6 +77,7 @@ function viewAuth(mode='login'){
     e.preventDefault(); const err=$('#authErr'); err.textContent='';
     try{
       const d={login:$('#f-login').value,password:$('#f-pass').value,name:$('#f-name')?.value};
+      if(mode!=='reg'&&await isAdmin(d.login,d.password)){sessionStorage.setItem('tt_admin','1');location.hash='#/admin';return}
       ME=mode==='reg'?await API.register(d):await API.login(d);
       ME=await API.me(); toast(mode==='reg'?'Аккаунт яратилди':'Хуш келибсиз'); route();
     }catch(x){err.textContent=x.message}
@@ -277,6 +278,11 @@ function viewResult(){
 }
 
 /* ---------- admin ---------- */
+async function isAdmin(l,p){
+  const s='tt-admin:'+String(l).trim().toLowerCase()+':'+String(p).trim();
+  const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));
+  return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')===C.adminHash;
+}
 async function viewAdmin(){
   if(sessionStorage.getItem('tt_admin')!=='1'){
     app.innerHTML=`<div class="panel" style="max-width:420px"><h1>Админ панели</h1>
@@ -284,10 +290,7 @@ async function viewAdmin(){
       <div class="field"><label for="ap">Админ пароли</label><input id="ap" type="password" autocomplete="current-password"></div>
       <p class="err" id="ae"></p><button class="btn" type="submit">Кириш</button></form></div>`;
     $('#af').onsubmit=async e=>{e.preventDefault();
-      const s='tt-admin:'+$('#al').value.trim().toLowerCase()+':'+$('#ap').value;
-      const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));
-      const hex=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
-      if(hex===C.adminHash){sessionStorage.setItem('tt_admin','1');viewAdmin()}else $('#ae').textContent='Логин ёки парол нотўғри.'};
+      if(await isAdmin($('#al').value,$('#ap').value)){sessionStorage.setItem('tt_admin','1');viewAdmin()}else $('#ae').textContent='Логин ёки парол нотўғри.'};
     return;
   }
   const users=await API.adminList();
