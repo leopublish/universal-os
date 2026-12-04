@@ -14,7 +14,7 @@ const fmtDate=t=>t?new Date(t).toLocaleDateString('ru-RU'):'—';
 function loadData(){
   if(DATA) return Promise.resolve(DATA);
   return new Promise((res,rej)=>{
-    const s=document.createElement('script');s.src='data.js?v=1';
+    const s=document.createElement('script');s.src='data.js?v=2';
     s.onload=()=>{DATA=window.QUIZ_DATA;DATA.forEach(p=>p.qs.forEach((q,i)=>{q.gid=p.id+':'+i;q.part=p}));res(DATA)};
     s.onerror=()=>rej(new Error('Саволлар юкланмади. Интернетни текширинг.'));
     document.body.appendChild(s);
