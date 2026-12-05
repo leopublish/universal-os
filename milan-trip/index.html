@@ -63,7 +63,7 @@
     <div class="prog"><div class="prog-bar"><i id="progBar"></i></div><span id="progTxt"></span></div>
   </div>
   <ol class="stops" id="stops"></ol>
-  <p class="note" data-t="note"></p>
+  <p class="note"><span data-t="times"></span> <span data-t="note"></span></p>
 </main>
 
 <section class="tools">
@@ -93,17 +93,12 @@
     <div class="card"><h3 data-t="move"></h3><ul id="moveL"></ul></div>
     <div class="card"><h3 data-t="safe"></h3><ul id="safeL"></ul></div>
   </div>
-  <div class="card prompt">
-    <h3 data-t="promptTitle"></h3>
-    <p class="muted" data-t="promptSub"></p>
-    <button class="btn" id="cp" data-t="copy">Copy prompt</button> <span class="muted" id="cpm"></span>
-    <pre id="prompt"></pre>
-  </div>
 </section>
 
 <footer class="foot"><div class="wrap">Milano Girls · 2026</div></footer>
 
 <script src="data.js"></script>
+<script src="stops.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

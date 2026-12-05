@@ -1,5 +1,5 @@
 (() => {
-  const T = window.TRIP, L = window.I18N;
+  const T = window.TRIP, L = window.I18N, STOPS = window.STOPS;
   const $ = s => document.querySelector(s);
   const esc = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const store = {
@@ -45,8 +45,10 @@
   };
 
   const airport = () => T.airports.find(a => a.id === st.airport) || T.airports[0];
-  const place = s => s.q === "@airport" ? airport().q : s.q;
-  const sid = s => s.d + "-" + s.t + "-" + s.q;
+  const place = s => s.q === "@airport" ? airport().q : s.q === "@hotel" ? st.home.trim() : s.q;
+  const START = { 1: 570, 2: 540, 3: 510 }, MOVE = 10;
+  const hm = m => String(Math.floor(m / 60) % 24).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0");
+  const sid = s => s.d + "-" + s.q + "-" + s.n.en;
 
   // ---- static text ----
   function texts() {
@@ -57,7 +59,6 @@
     document.querySelectorAll(".langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === st.lang));
     $("#moveL").innerHTML = t("moveL").map(x => `<li>${esc(x)}</li>`).join("");
     $("#safeL").innerHTML = t("safeL").map(x => `<li>${esc(x)}</li>`).join("");
-    $("#prompt").textContent = window.PROMPT;
     $("#airport").innerHTML = T.airports.map(a => `<option value="${a.id}"${a.id === st.airport ? " selected" : ""}>${esc(a.q)}</option>`).join("");
   }
 
@@ -75,25 +76,22 @@
 
   function stops() {
     const day = T.days.find(d => d.d === st.day);
-    const list = T.stops.filter(s => s.d === st.day && s.lv <= st.level);
+    const list = STOPS.filter(s => s.d === st.day && s.lv <= st.level);
     const home = st.home.trim();
     $("#dTitle").textContent = day.title[st.lang];
     $("#dSub").textContent = day.sub[st.lang];
     $("#apWrap").style.display = st.day === 8 ? "" : "none";
 
+    let clock = START[st.level];
     $("#stops").innerHTML = list.map((s, i) => {
-      const dest = place(s), prev = i ? place(list[i - 1]) : home;
-      const from = i ? `${t("fromPrev")} ${esc(list[i - 1].n[st.lang])}` : (home ? t("fromHotel") : t("fromMe"));
+      clock = Math.max(clock, s.nb || 0); const time = hm(clock); clock += s.m + MOVE;
+      const dest = place(s), prevStop = i ? list[i - 1] : null;
+      const prev = prevStop ? place(prevStop) : home;
+      const from = prevStop ? `${t("fromPrev")} ${esc(prevStop.n[st.lang])}` : (home ? t("fromHotel") : t("fromMe"));
       const done = st.visited.includes(sid(s));
-      const isAir = s.t === "AIRPORT";
-      return `<li class="stop">
-        <div class="time${isAir ? " small" : ""}">${esc(isAir ? t("leave") : s.t)}</div>
-        <article class="sc${done ? " done" : ""}">
-          <div class="sc-head"><h3>${esc(s.n[st.lang])}</h3>
-            <label class="visit"><input type="checkbox" data-v="${esc(sid(s))}"${done ? " checked" : ""}>${esc(t("visited"))}</label></div>
-          <p>${esc(s.x[st.lang])}</p>
-          ${isAir ? `<div class="how">${esc(airport().how[st.lang])}</div>` : ""}
-          <div>${s.tags.map(k => `<span class="tag${/book|check|plan/.test(k) ? " w" : ""}">${esc(t("tags")[k] || k)}</span>`).join("")}</div>
+      const isAir = s.q === "@airport";
+      const img = s.img ? `<figure class="ph"><img src="${esc(s.img.src)}" alt="${esc(s.n[st.lang])}" loading="lazy" decoding="async" onerror="this.closest('figure').remove()"><figcaption><a href="${esc(s.img.page)}" target="_blank" rel="noopener">${esc(t("photoBy"))}: ${esc(s.img.by)} · ${esc(s.img.lic)} · Wikimedia Commons</a></figcaption></figure>` : "";
+      const maps = dest ? `
           <div class="links">
             <a class="pri" href="${gS(dest)}" target="_blank" rel="noopener">${ic.cam}${esc(t("photos"))}</a>
             <a href="${aS(dest)}" target="_blank" rel="noopener">${ic.pin}${esc(t("apple"))}</a>
@@ -104,6 +102,18 @@
             <a href="${gD(prev, dest, "transit")}" target="_blank" rel="noopener">${ic.bus}${esc(t("transit"))}</a>
             <a href="${aD(prev, dest, "w")}" target="_blank" rel="noopener">${ic.walk}${esc(t("walkA"))}</a>
             <a href="${aD(prev, dest, "r")}" target="_blank" rel="noopener">${ic.bus}${esc(t("transitA"))}</a>
+          </div>` : `<div class="how">${esc(t("hotelNeeded"))}</div>`;
+      return `<li class="stop">
+        <div class="time">${time}</div>
+        <article class="sc${done ? " done" : ""}">
+          ${img}
+          <div class="sc-body">
+          <div class="sc-head"><h3>${esc(s.n[st.lang])}</h3>
+            <label class="visit"><input type="checkbox" data-v="${esc(sid(s))}"${done ? " checked" : ""}>${esc(t("visited"))}</label></div>
+          <p>${esc(s.x[st.lang])}</p>
+          ${isAir ? `<div class="how">${esc(airport().how[st.lang])}</div>` : ""}
+          <div>${s.tags.map(k => `<span class="tag${/book|check|plan/.test(k) ? " w" : ""}">${esc(t("tags")[k] || k)}</span>`).join("")}</div>
+          ${maps}
           </div>
         </article></li>`;
     }).join("");
@@ -187,10 +197,5 @@
     const b = e.target.closest("button[data-x]"); if (!b) return;
     st.exp.splice(+b.dataset.x, 1); store.set("exp", st.exp); money();
   });
-  $("#cp").addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText(window.PROMPT); $("#cpm").textContent = t("copied"); }
-    catch (e) { $("#cpm").textContent = t("copyFail"); }
-  });
-
   all();
 })();
