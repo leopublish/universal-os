@@ -13,7 +13,7 @@
     lang: store.get("lang", guessLang()),
     level: store.get("level", 2),
     day: store.get("day", 6),
-    home: store.get("home", ""),
+    home: store.get("home", null) ?? "Viale Umbria 64, Milano",
     airport: store.get("airport", "MXP"),
     visited: store.get("visited", []),
     checks: store.get("checks", []),
@@ -58,6 +58,7 @@
     $("#what").placeholder = t("what");
     document.querySelectorAll(".langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === st.lang));
     $("#moveL").innerHTML = t("moveL").map(x => `<li>${esc(x)}</li>`).join("");
+    $("#baseL").innerHTML = t("baseL").map(x => `<li>${esc(x)}</li>`).join("");
     $("#safeL").innerHTML = t("safeL").map(x => `<li>${esc(x)}</li>`).join("");
     $("#airport").innerHTML = T.airports.map(a => `<option value="${a.id}"${a.id === st.airport ? " selected" : ""}>${esc(a.q)}</option>`).join("");
   }
@@ -118,6 +119,15 @@
         </article></li>`;
     }).join("");
 
+    const last = list[list.length - 1];
+    $("#back").innerHTML = st.day !== 8 && home && last ? `<article class="sc"><div class="sc-body"><h3>${esc(t("backHotel"))}</h3>
+      <div class="links">
+        <a href="${gD(place(last), home, "walking")}" target="_blank" rel="noopener">${ic.walk}${esc(t("walk"))}</a>
+        <a href="${gD(place(last), home, "transit")}" target="_blank" rel="noopener">${ic.bus}${esc(t("transit"))}</a>
+        <a href="${aD(place(last), home, "w")}" target="_blank" rel="noopener">${ic.walk}${esc(t("walkA"))}</a>
+        <a href="${aD(place(last), home, "r")}" target="_blank" rel="noopener">${ic.bus}${esc(t("transitA"))}</a>
+      </div></div></article>` : "";
+
     const n = list.filter(s => st.visited.includes(sid(s))).length;
     $("#progBar").style.width = (list.length ? n / list.length * 100 : 0) + "%";
     $("#progTxt").textContent = `${n}/${list.length} ${t("stopsDone")}`;
@@ -167,7 +177,7 @@
   $("#days").addEventListener("click", e => {
     const b = e.target.closest("button"); if (!b) return;
     st.day = +b.dataset.day; store.set("day", st.day); days(); stops();
-    window.scrollTo({ top: $(".opts").getBoundingClientRect().top + scrollY - 130, behavior: "smooth" });
+    window.scrollTo({ top: $(".dayhead").getBoundingClientRect().top + scrollY - 76, behavior: "smooth" });
   });
   $("#home").value = st.home;
   $("#home").addEventListener("input", e => { st.home = e.target.value; store.set("home", st.home); stops(); });

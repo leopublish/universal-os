@@ -1,11 +1,78 @@
-// Generated: 22 stops per day. lv 1 = Pink Latte (12), 2 = Rosé Explorer (16), 3 = Diamond Diva (22).
-// m = minutes at the stop, nb = not before (minutes after midnight).
-// Photos: Wikimedia Commons, free licences, credited on each card.
+// Generated plan around the hotel (Viale Umbria 64). 22 stops per day.
+// lv 1 = Pink Latte (12), 2 = Rosé Explorer (16), 3 = Diamond Diva (22). m = minutes at stop, nb = not before (minutes after midnight).
+// Photos: Wikimedia Commons, free licences, credited on each card; stored in img/.
 window.STOPS = [
  {
+  "q": "Rotonda della Besana Milano",
+  "n": {
+   "en": "Rotonda della Besana",
+   "ru": "Ротонда делла Безана",
+   "uz": "Besana rotondasi"
+  },
+  "x": {
+   "en": "A round baroque cloister with a quiet garden, ten minutes' walk from the hotel.",
+   "ru": "Круглая барочная галерея с тихим садом, в десяти минутах пешком от отеля.",
+   "uz": "Mehmonxonadan oʻn daqiqa piyoda, tinch bogʻli dumaloq barokko galereya."
+  },
+  "tags": [
+   "free",
+   "photo"
+  ],
+  "m": 15,
   "d": 6,
-  "lv": 1,
-  "m": 75,
+  "lv": 2,
+  "img": {
+   "src": "img/94e1c6ae6c.webp",
+   "page": "https://commons.wikimedia.org/wiki/File:Besana,_Milano_01.jpg",
+   "by": "Parsifall",
+   "lic": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "q": "Giardino della Guastalla Milano",
+  "n": {
+   "en": "Giardino della Guastalla",
+   "ru": "Сад Гуасталла",
+   "uz": "Guastalla bogʻi"
+  },
+  "x": {
+   "en": "Milan's oldest garden, with a baroque fish pond, on the way to the Duomo.",
+   "ru": "Старейший сад Милана с барочным прудом, по пути к Дуомо.",
+   "uz": "Duomoga ketayotganda Milanning eng qadimgi bogʻi, barokko hovuzi bilan."
+  },
+  "tags": [
+   "free"
+  ],
+  "m": 15,
+  "d": 6,
+  "lv": 3
+ },
+ {
+  "q": "San Bernardino alle Ossa",
+  "n": {
+   "en": "San Bernardino alle Ossa",
+   "ru": "Сан-Бернардино-алле-Осса",
+   "uz": "San Bernardino alle Ossa"
+  },
+  "x": {
+   "en": "A small chapel decorated with bones. Unusual, skip it if that's too much.",
+   "ru": "Маленькая капелла, украшенная костями. Необычно, пропустите, если не для вас.",
+   "uz": "Suyaklar bilan bezatilgan kichik kapella. Gʻalati, yoqmasa oʻtkazib yuboring."
+  },
+  "tags": [
+   "free"
+  ],
+  "m": 15,
+  "d": 6,
+  "lv": 3,
+  "img": {
+   "src": "img/52bef278de.webp",
+   "page": "https://commons.wikimedia.org/wiki/File:Veduta_della_chiesa_di_San_Bernardino_alle_Ossa,_Milano._A_destra_la_facciata_di_Santo_Stefano.jpg",
+   "by": "Paolobon140",
+   "lic": "CC BY-SA 4.0"
+  }
+ },
+ {
   "q": "Duomo di Milano",
   "n": {
    "en": "Duomo di Milano",
@@ -20,18 +87,18 @@ window.STOPS = [
   "tags": [
    "book"
   ],
+  "m": 75,
+  "d": 6,
+  "lv": 1,
   "nb": 540,
   "img": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Milan_Cathedral_from_Piazza_del_Duomo.jpg/960px-Milan_Cathedral_from_Piazza_del_Duomo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "img/cf22db2196.webp",
    "page": "https://commons.wikimedia.org/wiki/File:Milan_Cathedral_from_Piazza_del_Duomo.jpg",
    "by": "Jiuguang Wang",
    "lic": "CC BY-SA 3.0"
   }
  },
  {
-  "d": 6,
-  "lv": 2,
-  "m": 20,
   "q": "Piazza del Duomo Milano",
   "n": {
    "en": "Christmas market on the square",
@@ -46,17 +113,17 @@ window.STOPS = [
   "tags": [
    "free"
   ],
+  "m": 20,
+  "d": 6,
+  "lv": 2,
   "img": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Piazza_del_Duomo_-_kuhnmi.jpg/960px-Piazza_del_Duomo_-_kuhnmi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "img/1d033a1b71.webp",
    "page": "https://commons.wikimedia.org/wiki/File:Piazza_del_Duomo_-_kuhnmi.jpg",
    "by": "kuhnmi",
    "lic": "CC BY 2.0"
   }
  },
  {
-  "d": 6,
-  "lv": 3,
-  "m": 40,
   "q": "Museo del Novecento Milano",
   "n": {
    "en": "Museo del Novecento",
@@ -71,42 +138,17 @@ window.STOPS = [
   "tags": [
    "check"
   ],
+  "m": 40,
+  "d": 6,
+  "lv": 3,
   "img": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Arengario_da_Piazzetta_Reale.jpg/960px-Arengario_da_Piazzetta_Reale.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "img/bbef551cc2.webp",
    "page": "https://commons.wikimedia.org/wiki/File:Arengario_da_Piazzetta_Reale.jpg",
    "by": "Emanuela Terzi",
    "lic": "CC BY-SA 4.0"
   }
  },
  {
-  "d": 6,
-  "lv": 3,
-  "m": 15,
-  "q": "Palazzo Reale Milano",
-  "n": {
-   "en": "Palazzo Reale",
-   "ru": "Королевский дворец",
-   "uz": "Qirollik saroyi"
-  },
-  "x": {
-   "en": "The old royal palace next to the Duomo, home to big art exhibitions.",
-   "ru": "Бывший королевский дворец у Дуомо, здесь проходят крупные выставки.",
-   "uz": "Duomo yonidagi qadimgi qirollik saroyi, katta koʻrgazmalar oʻtadi."
-  },
-  "tags": [
-   "photo"
-  ],
-  "img": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Veduta_di_tre_quarti_del_Palazzo_Reale_di_Milano.jpg/960px-Veduta_di_tre_quarti_del_Palazzo_Reale_di_Milano.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Veduta_di_tre_quarti_del_Palazzo_Reale_di_Milano.jpg",
-   "by": "Paolobon140",
-   "lic": "CC BY-SA 4.0"
-  }
- },
- {
-  "d": 6,
-  "lv": 1,
-  "m": 30,
   "q": "Galleria Vittorio Emanuele II",
   "n": {
    "en": "Galleria Vittorio Emanuele II",
@@ -121,17 +163,17 @@ window.STOPS = [
   "tags": [
    "free"
   ],
+  "m": 30,
+  "d": 6,
+  "lv": 1,
   "img": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Galleria_Milano_%28179532365%29-edit.jpg/960px-Galleria_Milano_%28179532365%29-edit.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "img/f9a32da99f.webp",
    "page": "https://commons.wikimedia.org/wiki/File:Galleria_Milano_(179532365)-edit.jpg",
    "by": "Photograph: Marco Pagani Derivative work: Arrow303",
    "lic": "CC BY 3.0"
   }
  },
  {
-  "d": 6,
-  "lv": 1,
-  "m": 15,
   "q": "Teatro alla Scala",
   "n": {
    "en": "Teatro alla Scala",
@@ -146,17 +188,17 @@ window.STOPS = [
   "tags": [
    "photo"
   ],
+  "m": 15,
+  "d": 6,
+  "lv": 1,
   "img": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Milano_-_Teatro_alla_Scala_3924.jpg/960px-Milano_-_Teatro_alla_Scala_3924.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "img/d0baac0c9a.webp",
    "page": "https://commons.wikimedia.org/wiki/File:Milano_-_Teatro_alla_Scala_3924.jpg",
    "by": "Lucalari84",
    "lic": "CC BY-SA 4.0"
   }
  },
  {
-  "d": 6,
-  "lv": 3,
-  "m": 25,
   "q": "Palazzo Marino Milano",
   "n": {
    "en": "Palazzo Marino",
@@ -172,17 +214,17 @@ window.STOPS = [
    "free",
    "check"
   ],
+  "m": 25,
+  "d": 6,
+  "lv": 3,
   "img": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Milano_-_Palazzo_Marino.JPG/960px-Milano_-_Palazzo_Marino.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "img/180f3b32da.webp",
    "page": "https://commons.wikimedia.org/wiki/File:Milano_-_Palazzo_Marino.JPG",
    "by": "Luca Aless",
    "lic": "CC BY-SA 4.0"
   }
  },
  {
-  "d": 6,
-  "lv": 1,
-  "m": 30,
   "q": "Via Monte Napoleone",
   "n": {
    "en": "Via Monte Napoleone",
@@ -197,17 +239,17 @@ window.STOPS = [
   "tags": [
    "photo"
   ],
+  "m": 30,
+  "d": 6,
+  "lv": 1,
   "img": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Via_Monte_Napoleone%2C_Milan%2C_Italy.jpg/960px-Via_Monte_Napoleone%2C_Milan%2C_Italy.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "img/90e21e27e1.webp",
    "page": "https://commons.wikimedia.org/wiki/File:Via_Monte_Napoleone,_Milan,_Italy.jpg",
    "by": "FlavMi",
    "lic": "CC BY-SA 3.0"
   }
  },
  {
-  "d": 6,
-  "lv": 2,
-  "m": 15,
   "q": "Via della Spiga Milano",
   "n": {
    "en": "Via della Spiga",
@@ -222,17 +264,17 @@ window.STOPS = [
   "tags": [
    "photo"
   ],
+  "m": 15,
+  "d": 6,
+  "lv": 2,
   "img": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Via_della_Spiga_-_Milano_-_Quadrilatero_della_moda.JPG/960px-Via_della_Spiga_-_Milano_-_Quadrilatero_della_moda.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "img/ee2edf264b.webp",
    "page": "https://commons.wikimedia.org/wiki/File:Via_della_Spiga_-_Milano_-_Quadrilatero_della_moda.JPG",
    "by": "Stefano Stabile",
    "lic": "CC BY-SA 3.0"
   }
  },
  {
-  "d": 6,
-  "lv": 1,
-  "m": 50,
   "q": "Brera Milano",
   "n": {
    "en": "Lunch in Brera",
@@ -247,18 +289,18 @@ window.STOPS = [
   "tags": [
    "lunch"
   ],
+  "m": 50,
+  "d": 6,
+  "lv": 1,
   "nb": 750,
   "img": {
-   "src": "https://upload.wikimedia.org/wikipedia/commons/9/97/5275MilanoViaMadonnina.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "src": "img/69e1508916.webp",
    "page": "https://commons.wikimedia.org/wiki/File:5275MilanoViaMadonnina.JPG",
    "by": "MarkusMark",
    "lic": "Public domain"
   }
  },
  {
-  "d": 6,
-  "lv": 1,
-  "m": 75,
   "q": "Pinacoteca di Brera",
   "n": {
    "en": "Pinacoteca di Brera",
@@ -273,42 +315,17 @@ window.STOPS = [
   "tags": [
    "check"
   ],
+  "m": 75,
+  "d": 6,
+  "lv": 1,
   "img": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Milan_-_Pinacoth%C3%A8que_de_Brera_-_Cour_int%C3%A9rieure.jpg/960px-Milan_-_Pinacoth%C3%A8que_de_Brera_-_Cour_int%C3%A9rieure.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "img/c144a5e0ab.webp",
    "page": "https://commons.wikimedia.org/wiki/File:Milan_-_Pinacoth%C3%A8que_de_Brera_-_Cour_int%C3%A9rieure.jpg",
    "by": "Jean-Christophe BENOIST",
    "lic": "CC BY 3.0"
   }
  },
  {
-  "d": 6,
-  "lv": 3,
-  "m": 20,
-  "q": "Orto Botanico di Brera",
-  "n": {
-   "en": "Brera Botanical Garden",
-   "ru": "Ботанический сад Брера",
-   "uz": "Brera botanika bogʻi"
-  },
-  "x": {
-   "en": "A small hidden garden behind the gallery. Winter hours are short.",
-   "ru": "Маленький скрытый сад за галереей. Зимой работает недолго.",
-   "uz": "Galereya ortidagi kichik yashirin bogʻ. Qishda qisqa vaqt ochiq."
-  },
-  "tags": [
-   "check"
-  ],
-  "img": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Brera_Botanical_Garden_-_4.jpg/960px-Brera_Botanical_Garden_-_4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Brera_Botanical_Garden_-_4.jpg",
-   "by": "Danielle Jansen",
-   "lic": "CC BY-SA 4.0"
-  }
- },
- {
-  "d": 6,
-  "lv": 1,
-  "m": 20,
   "q": "Via Fiori Chiari Milano",
   "n": {
    "en": "Via Fiori Chiari",
@@ -323,17 +340,17 @@ window.STOPS = [
   "tags": [
    "photo"
   ],
+  "m": 20,
+  "d": 6,
+  "lv": 1,
   "img": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Veduta_laterale_del_Palazzo_di_Brera%2C_Milano.jpg/960px-Veduta_laterale_del_Palazzo_di_Brera%2C_Milano.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "img/c9606cb8ba.webp",
    "page": "https://commons.wikimedia.org/wiki/File:Veduta_laterale_del_Palazzo_di_Brera,_Milano.jpg",
    "by": "Paolobon140",
    "lic": "CC BY-SA 4.0"
   }
  },
  {
-  "d": 6,
-  "lv": 1,
-  "m": 20,
   "q": "Colonne di San Lorenzo",
   "n": {
    "en": "Colonne di San Lorenzo",
@@ -348,17 +365,17 @@ window.STOPS = [
   "tags": [
    "free"
   ],
+  "m": 20,
+  "d": 6,
+  "lv": 1,
   "img": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/5944_-_Milano_-_San_Lorenzo_-_Sagrato_-_Foto_Giovanni_Dall%27Orto_-_27-Feb-2007.jpg/960px-5944_-_Milano_-_San_Lorenzo_-_Sagrato_-_Foto_Giovanni_Dall%27Orto_-_27-Feb-2007.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "img/91d6d28464.webp",
    "page": "https://commons.wikimedia.org/wiki/File:5944_-_Milano_-_San_Lorenzo_-_Sagrato_-_Foto_Giovanni_Dall%27Orto_-_27-Feb-2007.jpg",
    "by": "G.dallorto",
    "lic": "CC BY-SA 2.5 it"
   }
  },
  {
-  "d": 6,
-  "lv": 2,
-  "m": 20,
   "q": "Basilica di San Lorenzo Maggiore Milano",
   "n": {
    "en": "Basilica di San Lorenzo",
@@ -373,17 +390,17 @@ window.STOPS = [
   "tags": [
    "free"
   ],
+  "m": 20,
+  "d": 6,
+  "lv": 2,
   "img": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Milano_-_Basilica_san_Lorenzo_a_porta_Ticinese.jpg/960px-Milano_-_Basilica_san_Lorenzo_a_porta_Ticinese.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "img/5826d9d432.webp",
    "page": "https://commons.wikimedia.org/wiki/File:Milano_-_Basilica_san_Lorenzo_a_porta_Ticinese.jpg",
    "by": "Blackcat",
    "lic": "CC BY-SA 3.0 it"
   }
  },
  {
-  "d": 6,
-  "lv": 2,
-  "m": 20,
   "q": "Corso di Porta Ticinese Milano",
   "n": {
    "en": "Corso di Porta Ticinese",
@@ -398,17 +415,17 @@ window.STOPS = [
   "tags": [
    "shop"
   ],
+  "m": 20,
+  "d": 6,
+  "lv": 3,
   "img": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/5903_-_Milano_-_Camillo_Boito%2C_Porta_Ticinese_%281865%29_-Foto_Giovanni_Dall%27Orto_27-Feb-2007.jpg/960px-5903_-_Milano_-_Camillo_Boito%2C_Porta_Ticinese_%281865%29_-Foto_Giovanni_Dall%27Orto_27-Feb-2007.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "img/ea9f4113a6.webp",
    "page": "https://commons.wikimedia.org/wiki/File:5903_-_Milano_-_Camillo_Boito,_Porta_Ticinese_(1865)_-Foto_Giovanni_Dall%27Orto_27-Feb-2007.jpg",
    "by": "No machine-readable author provided. G.dallorto assumed (bas",
    "lic": "Attribution"
   }
  },
  {
-  "d": 6,
-  "lv": 3,
-  "m": 20,
   "q": "Basilica di Sant'Eustorgio",
   "n": {
    "en": "Basilica di Sant'Eustorgio",
@@ -423,17 +440,17 @@ window.STOPS = [
   "tags": [
    "check"
   ],
+  "m": 20,
+  "d": 6,
+  "lv": 3,
   "img": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Sant%27Eustorgio_%28Milan%29_01.jpg/960px-Sant%27Eustorgio_%28Milan%29_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "img/e692b155fe.webp",
    "page": "https://commons.wikimedia.org/wiki/File:Sant%27Eustorgio_(Milan)_01.jpg",
    "by": "Parsifall",
    "lic": "CC BY-SA 4.0"
   }
  },
  {
-  "d": 6,
-  "lv": 1,
-  "m": 20,
   "q": "Darsena Milano",
   "n": {
    "en": "Darsena",
@@ -448,17 +465,17 @@ window.STOPS = [
   "tags": [
    "photo"
   ],
+  "m": 20,
+  "d": 6,
+  "lv": 1,
   "img": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Darsena-Porta_Genova%2C_Milan%2C_Italy.jpg/960px-Darsena-Porta_Genova%2C_Milan%2C_Italy.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "img/3c8346b65a.webp",
    "page": "https://commons.wikimedia.org/wiki/File:Darsena-Porta_Genova,_Milan,_Italy.jpg",
    "by": "FlavMi",
    "lic": "CC BY-SA 3.0"
   }
  },
  {
-  "d": 6,
-  "lv": 1,
-  "m": 15,
   "q": "Vicolo dei Lavandai",
   "n": {
    "en": "Vicolo dei Lavandai",
@@ -473,17 +490,17 @@ window.STOPS = [
   "tags": [
    "photo"
   ],
+  "m": 15,
+  "d": 6,
+  "lv": 1,
   "img": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Vicolo_Lavandai_in_Milan_adjacent_to_the_Naviglio_Grande_in_the_Porta_Genova_neighborhood%2C_Italy.jpg/960px-Vicolo_Lavandai_in_Milan_adjacent_to_the_Naviglio_Grande_in_the_Porta_Genova_neighborhood%2C_Italy.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "img/05ba212d3b.webp",
    "page": "https://commons.wikimedia.org/wiki/File:Vicolo_Lavandai_in_Milan_adjacent_to_the_Naviglio_Grande_in_the_Porta_Genova_neighborhood,_Italy.jpg",
    "by": "FlavMi",
    "lic": "CC BY-SA 3.0"
   }
  },
  {
-  "d": 6,
-  "lv": 1,
-  "m": 45,
   "q": "Naviglio Grande Milano",
   "n": {
    "en": "Aperitivo on the Naviglio Grande",
@@ -498,18 +515,18 @@ window.STOPS = [
   "tags": [
    "evening"
   ],
+  "m": 45,
+  "d": 6,
+  "lv": 1,
   "nb": 1110,
   "img": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Navigli_di_Milano_Naviglio_Grande_a_Gaggiano01.jpg/960px-Navigli_di_Milano_Naviglio_Grande_a_Gaggiano01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "img/d1d114ca28.webp",
    "page": "https://commons.wikimedia.org/wiki/File:Navigli_di_Milano_Naviglio_Grande_a_Gaggiano01.jpg",
    "by": "Yorick39",
    "lic": "CC BY-SA 3.0"
   }
  },
  {
-  "d": 6,
-  "lv": 1,
-  "m": 75,
   "q": "Naviglio Pavese Milano",
   "n": {
    "en": "Dinner by the canals",
@@ -524,44 +541,70 @@ window.STOPS = [
   "tags": [
    "evening"
   ],
+  "m": 75,
+  "d": 6,
+  "lv": 1,
   "nb": 1200,
   "img": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Naviglio_Pavese_in_Milan.jpg/960px-Naviglio_Pavese_in_Milan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "img/305e9694f5.webp",
    "page": "https://commons.wikimedia.org/wiki/File:Naviglio_Pavese_in_Milan.jpg",
    "by": "PFAnythingGoes",
    "lic": "CC BY-SA 4.0"
   }
  },
  {
-  "d": 6,
-  "lv": 3,
-  "m": 20,
-  "q": "Piazza del Duomo Milano",
+  "q": "Bar Luce Fondazione Prada Milano",
   "n": {
-   "en": "Night photos at the Duomo",
-   "ru": "Ночные фото у Дуомо",
-   "uz": "Duomo oldida tungi suratlar"
+   "en": "Breakfast at Bar Luce",
+   "ru": "Завтрак в Bar Luce",
+   "uz": "Bar Luce'da nonushta"
   },
   "x": {
-   "en": "The lit-up cathedral and the Christmas tree, calm late at night.",
-   "ru": "Подсвеченный собор и ёлка, поздно вечером спокойно.",
-   "uz": "Yoritilgan sobor va archa, kechqurun tinch."
+   "en": "The pastel café designed by Wes Anderson, near your hotel. The prettiest breakfast in Milan.",
+   "ru": "Пастельное кафе, оформленное Уэсом Андерсоном, рядом с отелем. Самый красивый завтрак в Милане.",
+   "uz": "Wes Anderson bezagan pastel kafe, mehmonxona yaqinida. Milandagi eng chiroyli nonushta."
   },
   "tags": [
-   "photo"
+   "photo",
+   "check"
   ],
-  "nb": 1350,
+  "m": 30,
+  "d": 7,
+  "lv": 1,
   "img": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Milan_Cathedral_from_Piazza_del_Duomo.jpg/960px-Milan_Cathedral_from_Piazza_del_Duomo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Milan_Cathedral_from_Piazza_del_Duomo.jpg",
-   "by": "Jiuguang Wang",
-   "lic": "CC BY-SA 3.0"
+   "src": "img/fb5c594858.webp",
+   "page": "https://commons.wikimedia.org/wiki/File:Fondazione_Prada,_Milan.jpg",
+   "by": "Jay Dixit",
+   "lic": "CC BY 4.0"
   }
  },
  {
+  "q": "Fondazione Prada Milano",
+  "n": {
+   "en": "Fondazione Prada",
+   "ru": "Фонд Prada",
+   "uz": "Prada fondi"
+  },
+  "x": {
+   "en": "Modern art in an old distillery, including a tower covered in gold leaf. Check holiday hours.",
+   "ru": "Современное искусство на старой винокурне и башня, покрытая золотом. Проверьте часы в праздник.",
+   "uz": "Eski spirt zavodidagi zamonaviy sanʼat va oltin bilan qoplangan bino. Bayram vaqtini tekshiring."
+  },
+  "tags": [
+   "check"
+  ],
+  "m": 50,
   "d": 7,
-  "lv": 1,
-  "m": 40,
+  "lv": 2,
+  "nb": 600,
+  "img": {
+   "src": "img/fb5c594858.webp",
+   "page": "https://commons.wikimedia.org/wiki/File:Fondazione_Prada,_Milan.jpg",
+   "by": "Jay Dixit",
+   "lic": "CC BY 4.0"
+  }
+ },
+ {
   "q": "Basilica di Sant'Ambrogio",
   "n": {
    "en": "Basilica di Sant'Ambrogio",
@@ -576,17 +619,17 @@ window.STOPS = [
   "tags": [
    "feast"
   ],
+  "m": 30,
+  "d": 7,
+  "lv": 1,
   "img": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Milan_Sant%27Ambrogio_016_4923.jpg/960px-Milan_Sant%27Ambrogio_016_4923.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "img/794fab6859.webp",
    "page": "https://commons.wikimedia.org/wiki/File:Milan_Sant%27Ambrogio_016_4923.jpg",
    "by": "Ludvig14",
    "lic": "CC BY-SA 4.0"
   }
  },
  {
-  "d": 7,
-  "lv": 2,
-  "m": 15,
   "q": "Corso Magenta Milano",
   "n": {
    "en": "Corso Magenta",
@@ -601,17 +644,17 @@ window.STOPS = [
   "tags": [
    "photo"
   ],
+  "m": 15,
+  "d": 7,
+  "lv": 3,
   "img": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Facciata_su_Corso_Magenta_del_Liceo_Arnaldo_Brescia.jpg/960px-Facciata_su_Corso_Magenta_del_Liceo_Arnaldo_Brescia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "img/a10d3b6497.webp",
    "page": "https://commons.wikimedia.org/wiki/File:Facciata_su_Corso_Magenta_del_Liceo_Arnaldo_Brescia.jpg",
    "by": "This Photo was taken by Wolfgang Moroder. Feel free to use m",
    "lic": "CC BY-SA 3.0"
   }
  },
  {
-  "d": 7,
-  "lv": 2,
-  "m": 15,
   "q": "Piazza degli Affari Milano",
   "n": {
    "en": "Piazza Affari and the L.O.V.E. statue",
@@ -626,17 +669,17 @@ window.STOPS = [
   "tags": [
    "photo"
   ],
+  "m": 15,
+  "d": 7,
+  "lv": 2,
   "img": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Palazzo_mezzanotte_Milan_Stock_Exchange.jpg/960px-Palazzo_mezzanotte_Milan_Stock_Exchange.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "img/1a44df1f09.webp",
    "page": "https://commons.wikimedia.org/wiki/File:Palazzo_mezzanotte_Milan_Stock_Exchange.jpg",
    "by": "Goldmund100 at it.wikipedia",
    "lic": "Public domain"
   }
  },
  {
-  "d": 7,
-  "lv": 1,
-  "m": 15,
   "q": "Piazza dei Mercanti Milano",
   "n": {
    "en": "Piazza dei Mercanti",
@@ -651,17 +694,17 @@ window.STOPS = [
   "tags": [
    "free"
   ],
+  "m": 15,
+  "d": 7,
+  "lv": 1,
   "img": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/20110724_Piazza_Mercanti_Milan_5416.jpg/960px-20110724_Piazza_Mercanti_Milan_5416.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "img/013c3f8a6d.webp",
    "page": "https://commons.wikimedia.org/wiki/File:20110724_Piazza_Mercanti_Milan_5416.jpg",
    "by": "Jakub Hałun",
    "lic": "CC BY-SA 4.0"
   }
  },
  {
-  "d": 7,
-  "lv": 1,
-  "m": 20,
   "q": "Luini Panzerotti Milano",
   "n": {
    "en": "Panzerotti at Luini",
@@ -677,42 +720,17 @@ window.STOPS = [
    "budget",
    "check"
   ],
+  "m": 20,
+  "d": 7,
+  "lv": 1,
   "img": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Panzerotti_fatti_in_casa.jpg/960px-Panzerotti_fatti_in_casa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "img/c77c40b54f.webp",
    "page": "https://commons.wikimedia.org/wiki/File:Panzerotti_fatti_in_casa.jpg",
    "by": "Morena zotti",
    "lic": "CC BY-SA 4.0"
   }
  },
  {
-  "d": 7,
-  "lv": 3,
-  "m": 10,
-  "q": "Piazza Cordusio Milano",
-  "n": {
-   "en": "Piazza Cordusio",
-   "ru": "Пьяцца Кордузио",
-   "uz": "Kordusio maydoni"
-  },
-  "x": {
-   "en": "Grand old bank buildings. The Starbucks Reserve is inside one of them.",
-   "ru": "Величественные здания старых банков. В одном из них Starbucks Reserve.",
-   "uz": "Eski bank binolari. Ulardan birida Starbucks Reserve bor."
-  },
-  "tags": [
-   "photo"
-  ],
-  "img": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Piazza_Cordusio_a_Milano%2C_veduta_generale.jpg/960px-Piazza_Cordusio_a_Milano%2C_veduta_generale.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Piazza_Cordusio_a_Milano,_veduta_generale.jpg",
-   "by": "Paolobon140",
-   "lic": "CC BY-SA 4.0"
-  }
- },
- {
-  "d": 7,
-  "lv": 1,
-  "m": 15,
   "q": "Via Dante Milano",
   "n": {
    "en": "Via Dante",
@@ -727,17 +745,17 @@ window.STOPS = [
   "tags": [
    "free"
   ],
+  "m": 15,
+  "d": 7,
+  "lv": 2,
   "img": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Mailand_via_Dante.jpg/960px-Mailand_via_Dante.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "img/bb4ca44bad.webp",
    "page": "https://commons.wikimedia.org/wiki/File:Mailand_via_Dante.jpg",
    "by": "BerndGehrmann at German Wikipedia",
    "lic": "CC BY-SA 3.0"
   }
  },
  {
-  "d": 7,
-  "lv": 1,
-  "m": 90,
   "q": "Castello Sforzesco",
   "n": {
    "en": "Oh Bej! Oh Bej! fair",
@@ -752,17 +770,17 @@ window.STOPS = [
   "tags": [
    "free"
   ],
+  "m": 75,
+  "d": 7,
+  "lv": 1,
   "img": {
-   "src": "https://upload.wikimedia.org/wikipedia/commons/1/11/Oh_Bej_anni_cinquanta.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-   "page": "https://commons.wikimedia.org/wiki/File:Oh_Bej_anni_cinquanta.jpg",
-   "by": "Federico Patellani",
-   "lic": "Public domain"
+   "src": "img/766e8f86f6.webp",
+   "page": "https://commons.wikimedia.org/wiki/File:Castello_Sforzesco_da_alto.jpg",
+   "by": "zheng.yan",
+   "lic": "CC BY-SA 4.0"
   }
  },
  {
-  "d": 7,
-  "lv": 1,
-  "m": 30,
   "q": "Castello Sforzesco",
   "n": {
    "en": "Castello Sforzesco courtyards",
@@ -777,17 +795,17 @@ window.STOPS = [
   "tags": [
    "free"
   ],
+  "m": 30,
+  "d": 7,
+  "lv": 1,
   "img": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Castello_Sforzesco_da_alto.jpg/960px-Castello_Sforzesco_da_alto.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "img/766e8f86f6.webp",
    "page": "https://commons.wikimedia.org/wiki/File:Castello_Sforzesco_da_alto.jpg",
    "by": "zheng.yan",
    "lic": "CC BY-SA 4.0"
   }
  },
  {
-  "d": 7,
-  "lv": 1,
-  "m": 60,
   "q": "Via Dante Milano",
   "n": {
    "en": "Lunch near the castle",
@@ -802,18 +820,18 @@ window.STOPS = [
   "tags": [
    "lunch"
   ],
-  "nb": 750,
+  "m": 50,
+  "d": 7,
+  "lv": 1,
+  "nb": 780,
   "img": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Sun-rice_%2811027684905%29.jpg/960px-Sun-rice_%2811027684905%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "img/acad5f1c18.webp",
    "page": "https://commons.wikimedia.org/wiki/File:Sun-rice_(11027684905).jpg",
    "by": "grobery from Milano, Italy",
    "lic": "CC BY 2.0"
   }
  },
  {
-  "d": 7,
-  "lv": 1,
-  "m": 30,
   "q": "Parco Sempione Milano",
   "n": {
    "en": "Parco Sempione",
@@ -828,17 +846,17 @@ window.STOPS = [
   "tags": [
    "free"
   ],
+  "m": 20,
+  "d": 7,
+  "lv": 1,
   "img": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Il_Castello_Sforzesco_visto_dal_Parco_Sempione.jpg/960px-Il_Castello_Sforzesco_visto_dal_Parco_Sempione.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "img/dec011f5fb.webp",
    "page": "https://commons.wikimedia.org/wiki/File:Il_Castello_Sforzesco_visto_dal_Parco_Sempione.jpg",
    "by": "Alessandro Perazzoli",
    "lic": "CC BY-SA 4.0"
   }
  },
  {
-  "d": 7,
-  "lv": 3,
-  "m": 10,
   "q": "Ponte delle Sirenette Milano",
   "n": {
    "en": "Mermaid Bridge",
@@ -853,17 +871,17 @@ window.STOPS = [
   "tags": [
    "photo"
   ],
+  "m": 10,
+  "d": 7,
+  "lv": 3,
   "img": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Ponte_delle_Sirenette.JPG/960px-Ponte_delle_Sirenette.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "img/9b5d4dc031.webp",
    "page": "https://commons.wikimedia.org/wiki/File:Ponte_delle_Sirenette.JPG",
    "by": "Pmk58",
    "lic": "CC BY-SA 4.0"
   }
  },
  {
-  "d": 7,
-  "lv": 3,
-  "m": 30,
   "q": "Torre Branca Milano",
   "n": {
    "en": "Torre Branca",
@@ -878,17 +896,17 @@ window.STOPS = [
   "tags": [
    "check"
   ],
+  "m": 20,
+  "d": 7,
+  "lv": 3,
   "img": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Torre_Branca_in_2025.jpg/960px-Torre_Branca_in_2025.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "img/cb51132e38.webp",
    "page": "https://commons.wikimedia.org/wiki/File:Torre_Branca_in_2025.jpg",
    "by": "Julius Barclay",
    "lic": "CC BY-SA 4.0"
   }
  },
  {
-  "d": 7,
-  "lv": 1,
-  "m": 15,
   "q": "Arco della Pace Milano",
   "n": {
    "en": "Arco della Pace",
@@ -903,17 +921,17 @@ window.STOPS = [
   "tags": [
    "photo"
   ],
+  "m": 15,
+  "d": 7,
+  "lv": 1,
   "img": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Veduta_dell%27Arco_della_Pace_d_Milano_dal_Parco_Sempione._Architetto_Cagnola.jpg/960px-Veduta_dell%27Arco_della_Pace_d_Milano_dal_Parco_Sempione._Architetto_Cagnola.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "img/3167c79bbe.webp",
    "page": "https://commons.wikimedia.org/wiki/File:Veduta_dell%27Arco_della_Pace_d_Milano_dal_Parco_Sempione._Architetto_Cagnola.jpg",
    "by": "Paolobon140",
    "lic": "CC BY-SA 4.0"
   }
  },
  {
-  "d": 7,
-  "lv": 2,
-  "m": 40,
   "q": "Via Paolo Sarpi Milano",
   "n": {
    "en": "Chinatown, Via Paolo Sarpi",
@@ -928,17 +946,17 @@ window.STOPS = [
   "tags": [
    "food"
   ],
+  "m": 30,
+  "d": 7,
+  "lv": 2,
   "img": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/ViaSarpi4.jpg/960px-ViaSarpi4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "img/1cdedea63a.webp",
    "page": "https://commons.wikimedia.org/wiki/File:ViaSarpi4.jpg",
    "by": "LucaChp",
    "lic": "CC BY-SA 3.0"
   }
  },
  {
-  "d": 7,
-  "lv": 3,
-  "m": 15,
   "q": "Corso Garibaldi Milano",
   "n": {
    "en": "Corso Garibaldi",
@@ -953,42 +971,17 @@ window.STOPS = [
   "tags": [
    "shop"
   ],
+  "m": 15,
+  "d": 7,
+  "lv": 3,
   "img": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Csogar1.jpg/960px-Csogar1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "img/d91a7556eb.webp",
    "page": "https://commons.wikimedia.org/wiki/File:Csogar1.jpg",
    "by": "LucaChp",
    "lic": "CC BY-SA 3.0"
   }
  },
  {
-  "d": 7,
-  "lv": 3,
-  "m": 10,
-  "q": "Porta Garibaldi Milano",
-  "n": {
-   "en": "Porta Garibaldi",
-   "ru": "Порта Гарибальди",
-   "uz": "Garibaldi darvozasi"
-  },
-  "x": {
-   "en": "An old city gate, with the new skyline right behind it.",
-   "ru": "Старые городские ворота, а за ними новый Милан.",
-   "uz": "Eski shahar darvozasi, ortida yangi osmonoʻparlar."
-  },
-  "tags": [
-   "photo"
-  ],
-  "img": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Arco_di_Porta_Garibaldi_a_Milano_%281826-1828%29%2C_architetto_Giacomo_Moraglia_%281791-1860%29.jpg/960px-Arco_di_Porta_Garibaldi_a_Milano_%281826-1828%29%2C_architetto_Giacomo_Moraglia_%281791-1860%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Arco_di_Porta_Garibaldi_a_Milano_(1826-1828),_architetto_Giacomo_Moraglia_(1791-1860).jpg",
-   "by": "Paolobon140",
-   "lic": "CC BY-SA 4.0"
-  }
- },
- {
-  "d": 7,
-  "lv": 1,
-  "m": 25,
   "q": "Piazza Gae Aulenti Milano",
   "n": {
    "en": "Piazza Gae Aulenti",
@@ -1003,17 +996,17 @@ window.STOPS = [
   "tags": [
    "photo"
   ],
+  "m": 15,
+  "d": 7,
+  "lv": 1,
   "img": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Piazza_Gae_Aulenti.jpg/960px-Piazza_Gae_Aulenti.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "img/5868dd1fb2.webp",
    "page": "https://commons.wikimedia.org/wiki/File:Piazza_Gae_Aulenti.jpg",
    "by": "Dexterino86",
    "lic": "CC BY-SA 4.0"
   }
  },
  {
-  "d": 7,
-  "lv": 1,
-  "m": 20,
   "q": "Bosco Verticale",
   "n": {
    "en": "Bosco Verticale",
@@ -1028,17 +1021,17 @@ window.STOPS = [
   "tags": [
    "free"
   ],
+  "m": 20,
+  "d": 7,
+  "lv": 1,
   "img": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Milano_Porta_Nuova_e_Parco_BAM_2.jpg/960px-Milano_Porta_Nuova_e_Parco_BAM_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "img/9c05edeae4.webp",
    "page": "https://commons.wikimedia.org/wiki/File:Milano_Porta_Nuova_e_Parco_BAM_2.jpg",
    "by": "Plumbago Capensis",
    "lic": "CC BY-SA 4.0"
   }
  },
  {
-  "d": 7,
-  "lv": 2,
-  "m": 20,
   "q": "Biblioteca degli Alberi Milano",
   "n": {
    "en": "Biblioteca degli Alberi",
@@ -1053,17 +1046,17 @@ window.STOPS = [
   "tags": [
    "free"
   ],
+  "m": 20,
+  "d": 7,
+  "lv": 3,
   "img": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Milano_Porta_Nuova_e_Parco_BAM_2.jpg/960px-Milano_Porta_Nuova_e_Parco_BAM_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "img/9c05edeae4.webp",
    "page": "https://commons.wikimedia.org/wiki/File:Milano_Porta_Nuova_e_Parco_BAM_2.jpg",
    "by": "Plumbago Capensis",
    "lic": "CC BY-SA 4.0"
   }
  },
  {
-  "d": 7,
-  "lv": 3,
-  "m": 30,
   "q": "Isola Milano",
   "n": {
    "en": "Isola district",
@@ -1078,17 +1071,17 @@ window.STOPS = [
   "tags": [
    "evening"
   ],
+  "m": 20,
+  "d": 7,
+  "lv": 3,
   "img": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Milano_-_quartiere_IACP_Lagosta.jpg/960px-Milano_-_quartiere_IACP_Lagosta.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "img/afc8b5ee37.webp",
    "page": "https://commons.wikimedia.org/wiki/File:Milano_-_quartiere_IACP_Lagosta.jpg",
    "by": "Jwslubbock",
    "lic": "CC BY-SA 3.0"
   }
  },
  {
-  "d": 7,
-  "lv": 1,
-  "m": 90,
   "q": "Corso Como Milano",
   "n": {
    "en": "Dinner on Corso Como",
@@ -1103,18 +1096,18 @@ window.STOPS = [
   "tags": [
    "evening"
   ],
+  "m": 90,
+  "d": 7,
+  "lv": 1,
   "nb": 1170,
   "img": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Corso_Como%2C_Milan_%2863894339%29.jpg/960px-Corso_Como%2C_Milan_%2863894339%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "img/e36b802e10.webp",
    "page": "https://commons.wikimedia.org/wiki/File:Corso_Como,_Milan_(63894339).jpg",
    "by": "Luca Canepa",
    "lic": "CC BY 3.0"
   }
  },
  {
-  "d": 8,
-  "lv": 1,
-  "m": 30,
   "q": "Pasticceria Marchesi Via Santa Maria alla Porta Milano",
   "n": {
    "en": "Breakfast at Marchesi",
@@ -1129,17 +1122,17 @@ window.STOPS = [
   "tags": [
    "quick"
   ],
+  "m": 30,
+  "d": 8,
+  "lv": 1,
   "img": {
-   "src": "https://upload.wikimedia.org/wikipedia/commons/3/36/Cornetto_ripieno_di_pistacchio_-_colazione_a_Siracusa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "src": "img/a0e64208db.webp",
    "page": "https://commons.wikimedia.org/wiki/File:Cornetto_ripieno_di_pistacchio_-_colazione_a_Siracusa.jpg",
    "by": "Stella",
    "lic": "CC BY-SA 4.0"
   }
  },
  {
-  "d": 8,
-  "lv": 1,
-  "m": 30,
   "q": "Santa Maria delle Grazie Milano",
   "n": {
    "en": "Santa Maria delle Grazie",
@@ -1155,17 +1148,17 @@ window.STOPS = [
    "book",
    "check"
   ],
+  "m": 30,
+  "d": 8,
+  "lv": 1,
   "img": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Santa_Maria_delle_Grazie_Milan_2013.jpg/960px-Santa_Maria_delle_Grazie_Milan_2013.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "img/bc2cf6b44e.webp",
    "page": "https://commons.wikimedia.org/wiki/File:Santa_Maria_delle_Grazie_Milan_2013.jpg",
    "by": "Marcin Białek",
    "lic": "CC BY-SA 3.0"
   }
  },
  {
-  "d": 8,
-  "lv": 2,
-  "m": 30,
   "q": "Chiesa di San Maurizio al Monastero Maggiore",
   "n": {
    "en": "San Maurizio church",
@@ -1180,17 +1173,17 @@ window.STOPS = [
   "tags": [
    "check"
   ],
+  "m": 30,
+  "d": 8,
+  "lv": 2,
   "img": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/%C3%89glise_San_Maurizio_Monastero_Maggiore_-_Milan_%28IT25%29_-_2022-09-03_-_1.jpg/960px-%C3%89glise_San_Maurizio_Monastero_Maggiore_-_Milan_%28IT25%29_-_2022-09-03_-_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "img/39c5bdb771.webp",
    "page": "https://commons.wikimedia.org/wiki/File:%C3%89glise_San_Maurizio_Monastero_Maggiore_-_Milan_(IT25)_-_2022-09-03_-_1.jpg",
    "by": "Chabe01",
    "lic": "CC BY-SA 4.0"
   }
  },
  {
-  "d": 8,
-  "lv": 3,
-  "m": 40,
   "q": "Civico Museo Archeologico Milano",
   "n": {
    "en": "Archaeological Museum",
@@ -1205,17 +1198,17 @@ window.STOPS = [
   "tags": [
    "check"
   ],
+  "m": 40,
+  "d": 8,
+  "lv": 3,
   "img": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Civico_museo_archeologico_di_Milano_a01.jpg/960px-Civico_museo_archeologico_di_Milano_a01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "img/b7592e9fa0.webp",
    "page": "https://commons.wikimedia.org/wiki/File:Civico_museo_archeologico_di_Milano_a01.jpg",
    "by": "Alberto Panzani",
    "lic": "CC BY-SA 4.0"
   }
  },
  {
-  "d": 8,
-  "lv": 1,
-  "m": 20,
   "q": "Peck Milano Via Spadari",
   "n": {
    "en": "Gifts at Peck",
@@ -1231,17 +1224,17 @@ window.STOPS = [
    "gifts",
    "check"
   ],
+  "m": 20,
+  "d": 8,
+  "lv": 1,
   "img": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Panettone_-_Nicolettone_2017_-_IMG_7092_%2831752504105%29.jpg/960px-Panettone_-_Nicolettone_2017_-_IMG_7092_%2831752504105%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "img/fdcd620658.webp",
    "page": "https://commons.wikimedia.org/wiki/File:Panettone_-_Nicolettone_2017_-_IMG_7092_(31752504105).jpg",
    "by": "N i c o l a from Fiumicino (Rome), Italy",
    "lic": "CC BY 2.0"
   }
  },
  {
-  "d": 8,
-  "lv": 3,
-  "m": 15,
   "q": "Chiesa di Sant'Alessandro in Zebedia",
   "n": {
    "en": "Sant'Alessandro church",
@@ -1256,17 +1249,17 @@ window.STOPS = [
   "tags": [
    "free"
   ],
+  "m": 15,
+  "d": 8,
+  "lv": 3,
   "img": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Milano_Sant%27Alessandro_09.jpg/960px-Milano_Sant%27Alessandro_09.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "img/b649d6e847.webp",
    "page": "https://commons.wikimedia.org/wiki/File:Milano_Sant%27Alessandro_09.jpg",
    "by": "Parsifall",
    "lic": "CC BY-SA 4.0"
   }
  },
  {
-  "d": 8,
-  "lv": 3,
-  "m": 20,
   "q": "Università degli Studi di Milano Ca' Granda",
   "n": {
    "en": "Ca' Granda courtyards",
@@ -1281,17 +1274,17 @@ window.STOPS = [
   "tags": [
    "check"
   ],
+  "m": 20,
+  "d": 8,
+  "lv": 3,
   "img": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Milano%2C_ca%27_granda%2C_01.jpg/960px-Milano%2C_ca%27_granda%2C_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "img/6e21111e33.webp",
    "page": "https://commons.wikimedia.org/wiki/File:Milano,_ca%27_granda,_01.jpg",
    "by": "Sailko",
    "lic": "CC BY 3.0"
   }
  },
  {
-  "d": 8,
-  "lv": 3,
-  "m": 10,
   "q": "Torre Velasca Milano",
   "n": {
    "en": "Torre Velasca",
@@ -1306,42 +1299,17 @@ window.STOPS = [
   "tags": [
    "photo"
   ],
+  "m": 10,
+  "d": 8,
+  "lv": 3,
   "img": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Torre_Velasca_01.jpg/960px-Torre_Velasca_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "img/3795a169e4.webp",
    "page": "https://commons.wikimedia.org/wiki/File:Torre_Velasca_01.jpg",
    "by": "https://www.flickr.com/photos/davidorban/",
    "lic": "CC BY 2.0"
   }
  },
  {
-  "d": 8,
-  "lv": 3,
-  "m": 15,
-  "q": "San Bernardino alle Ossa",
-  "n": {
-   "en": "San Bernardino alle Ossa",
-   "ru": "Сан-Бернардино-алле-Осса",
-   "uz": "San Bernardino alle Ossa"
-  },
-  "x": {
-   "en": "A small chapel decorated with bones. Unusual, skip it if that's too much.",
-   "ru": "Маленькая капелла, украшенная костями. Необычно, пропустите, если не для вас.",
-   "uz": "Suyaklar bilan bezatilgan kichik kapella. Gʻalati, yoqmasa oʻtkazib yuboring."
-  },
-  "tags": [
-   "free"
-  ],
-  "img": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Veduta_della_chiesa_di_San_Bernardino_alle_Ossa%2C_Milano._A_destra_la_facciata_di_Santo_Stefano.jpg/960px-Veduta_della_chiesa_di_San_Bernardino_alle_Ossa%2C_Milano._A_destra_la_facciata_di_Santo_Stefano.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Veduta_della_chiesa_di_San_Bernardino_alle_Ossa,_Milano._A_destra_la_facciata_di_Santo_Stefano.jpg",
-   "by": "Paolobon140",
-   "lic": "CC BY-SA 4.0"
-  }
- },
- {
-  "d": 8,
-  "lv": 1,
-  "m": 15,
   "q": "Piazza del Duomo Milano",
   "n": {
    "en": "Goodbye photo at the Duomo",
@@ -1356,17 +1324,42 @@ window.STOPS = [
   "tags": [
    "photo"
   ],
+  "m": 15,
+  "d": 8,
+  "lv": 1,
   "img": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Piazza_del_Duomo_-_kuhnmi.jpg/960px-Piazza_del_Duomo_-_kuhnmi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "img/1d033a1b71.webp",
    "page": "https://commons.wikimedia.org/wiki/File:Piazza_del_Duomo_-_kuhnmi.jpg",
    "by": "kuhnmi",
    "lic": "CC BY 2.0"
   }
  },
  {
+  "q": "Palazzo Reale Milano",
+  "n": {
+   "en": "Palazzo Reale",
+   "ru": "Королевский дворец",
+   "uz": "Qirollik saroyi"
+  },
+  "x": {
+   "en": "The old royal palace next to the Duomo, home to big art exhibitions.",
+   "ru": "Бывший королевский дворец у Дуомо, здесь проходят крупные выставки.",
+   "uz": "Duomo yonidagi qadimgi qirollik saroyi, katta koʻrgazmalar oʻtadi."
+  },
+  "tags": [
+   "photo"
+  ],
+  "m": 15,
   "d": 8,
-  "lv": 1,
-  "m": 30,
+  "lv": 3,
+  "img": {
+   "src": "img/cb66c17c55.webp",
+   "page": "https://commons.wikimedia.org/wiki/File:Veduta_di_tre_quarti_del_Palazzo_Reale_di_Milano.jpg",
+   "by": "Paolobon140",
+   "lic": "CC BY-SA 4.0"
+  }
+ },
+ {
   "q": "La Rinascente Milano",
   "n": {
    "en": "Rinascente rooftop",
@@ -1381,17 +1374,17 @@ window.STOPS = [
   "tags": [
    "photo"
   ],
+  "m": 30,
+  "d": 8,
+  "lv": 1,
   "img": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Milan_Cathedral_from_Piazza_del_Duomo.jpg/960px-Milan_Cathedral_from_Piazza_del_Duomo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "img/cf22db2196.webp",
    "page": "https://commons.wikimedia.org/wiki/File:Milan_Cathedral_from_Piazza_del_Duomo.jpg",
    "by": "Jiuguang Wang",
    "lic": "CC BY-SA 3.0"
   }
  },
  {
-  "d": 8,
-  "lv": 1,
-  "m": 30,
   "q": "Corso Vittorio Emanuele II Milano",
   "n": {
    "en": "Corso Vittorio Emanuele II",
@@ -1406,17 +1399,17 @@ window.STOPS = [
   "tags": [
    "shop"
   ],
+  "m": 30,
+  "d": 8,
+  "lv": 1,
   "img": {
-   "src": "https://upload.wikimedia.org/wikipedia/commons/7/73/Milano_corso_Vitt_Eman_5.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "src": "img/87bb79dbfd.webp",
    "page": "https://commons.wikimedia.org/wiki/File:Milano_corso_Vitt_Eman_5.JPG",
    "by": "Arbalete",
    "lic": "CC BY-SA 3.0"
   }
  },
  {
-  "d": 8,
-  "lv": 1,
-  "m": 10,
   "q": "Piazza San Babila Milano",
   "n": {
    "en": "Piazza San Babila",
@@ -1431,17 +1424,17 @@ window.STOPS = [
   "tags": [
    "free"
   ],
+  "m": 10,
+  "d": 8,
+  "lv": 1,
   "img": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Milano_piazza_San_Babila_vista.JPG/960px-Milano_piazza_San_Babila_vista.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "img/db0b7a85e0.webp",
    "page": "https://commons.wikimedia.org/wiki/File:Milano_piazza_San_Babila_vista.JPG",
    "by": "Arbalete",
    "lic": "CC BY-SA 3.0"
   }
  },
  {
-  "d": 8,
-  "lv": 2,
-  "m": 30,
   "q": "Palazzo Morando Milano",
   "n": {
    "en": "Palazzo Morando",
@@ -1456,17 +1449,17 @@ window.STOPS = [
   "tags": [
    "check"
   ],
+  "m": 30,
+  "d": 8,
+  "lv": 2,
   "img": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Milano_-_Palazzo_Morando_-_202109022236.jpeg/960px-Milano_-_Palazzo_Morando_-_202109022236.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "img/8887aad6b7.webp",
    "page": "https://commons.wikimedia.org/wiki/File:Milano_-_Palazzo_Morando_-_202109022236.jpeg",
    "by": "Lauraderiu",
    "lic": "CC BY-SA 4.0"
   }
  },
  {
-  "d": 8,
-  "lv": 1,
-  "m": 50,
   "q": "Corso Venezia Milano",
   "n": {
    "en": "Lunch",
@@ -1481,18 +1474,18 @@ window.STOPS = [
   "tags": [
    "lunch"
   ],
+  "m": 50,
+  "d": 8,
+  "lv": 1,
   "nb": 750,
   "img": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Cotoletta_alla_milanese_in_milano.jpg/960px-Cotoletta_alla_milanese_in_milano.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "img/ecd49e03e5.webp",
    "page": "https://commons.wikimedia.org/wiki/File:Cotoletta_alla_milanese_in_milano.jpg",
    "by": "Vaselineeeeeeee",
    "lic": "CC BY-SA 4.0"
   }
  },
  {
-  "d": 8,
-  "lv": 2,
-  "m": 25,
   "q": "Giardini Pubblici Indro Montanelli",
   "n": {
    "en": "Giardini Indro Montanelli",
@@ -1507,17 +1500,17 @@ window.STOPS = [
   "tags": [
    "free"
   ],
+  "m": 25,
+  "d": 8,
+  "lv": 2,
   "img": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Giardini_pubblici_Indro_Montanelli.jpg/960px-Giardini_pubblici_Indro_Montanelli.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "img/463510fdf0.webp",
    "page": "https://commons.wikimedia.org/wiki/File:Giardini_pubblici_Indro_Montanelli.jpg",
    "by": "Alessandro Perazzoli",
    "lic": "CC BY-SA 4.0"
   }
  },
  {
-  "d": 8,
-  "lv": 2,
-  "m": 40,
   "q": "Galleria d'Arte Moderna Milano",
   "n": {
    "en": "GAM · Villa Reale",
@@ -1532,17 +1525,17 @@ window.STOPS = [
   "tags": [
    "check"
   ],
+  "m": 40,
+  "d": 8,
+  "lv": 2,
   "img": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Milano%2C_villa_reale%2C_prospetto_sul_parco.jpg/960px-Milano%2C_villa_reale%2C_prospetto_sul_parco.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "img/6be6df173d.webp",
    "page": "https://commons.wikimedia.org/wiki/File:Milano,_villa_reale,_prospetto_sul_parco.jpg",
    "by": "Sailko",
    "lic": "CC BY 3.0"
   }
  },
  {
-  "d": 8,
-  "lv": 3,
-  "m": 10,
   "q": "Palazzo Castiglioni Milano",
   "n": {
    "en": "Palazzo Castiglioni",
@@ -1557,17 +1550,17 @@ window.STOPS = [
   "tags": [
    "photo"
   ],
+  "m": 10,
+  "d": 8,
+  "lv": 3,
   "img": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/20161207_Palazzo_Castiglioni.jpg/960px-20161207_Palazzo_Castiglioni.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "img/0986a58a36.webp",
    "page": "https://commons.wikimedia.org/wiki/File:20161207_Palazzo_Castiglioni.jpg",
    "by": "Melancholia~itwiki",
    "lic": "CC BY-SA 4.0"
   }
  },
  {
-  "d": 8,
-  "lv": 1,
-  "m": 15,
   "q": "Casa Galimberti Milano",
   "n": {
    "en": "Casa Galimberti",
@@ -1582,17 +1575,17 @@ window.STOPS = [
   "tags": [
    "photo"
   ],
+  "m": 15,
+  "d": 8,
+  "lv": 1,
   "img": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Malpighi3_3.JPG/960px-Malpighi3_3.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "img/76def13ea8.webp",
    "page": "https://commons.wikimedia.org/wiki/File:Malpighi3_3.JPG",
    "by": "MSacerdoti",
    "lic": "Attribution"
   }
  },
  {
-  "d": 8,
-  "lv": 1,
-  "m": 40,
   "q": "Corso Buenos Aires Milano",
   "n": {
    "en": "Corso Buenos Aires",
@@ -1607,17 +1600,17 @@ window.STOPS = [
   "tags": [
    "shop"
   ],
+  "m": 40,
+  "d": 8,
+  "lv": 1,
   "img": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Milano_Corso_Buenos_Aires.jpg/960px-Milano_Corso_Buenos_Aires.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "src": "img/d8d3b52638.webp",
    "page": "https://commons.wikimedia.org/wiki/File:Milano_Corso_Buenos_Aires.jpg",
    "by": "JasonParis",
    "lic": "CC BY 2.0"
   }
  },
  {
-  "d": 8,
-  "lv": 1,
-  "m": 20,
   "q": "@hotel",
   "n": {
    "en": "Pick up your bags",
@@ -1631,12 +1624,12 @@ window.STOPS = [
   },
   "tags": [
    "plan"
-  ]
+  ],
+  "m": 20,
+  "d": 8,
+  "lv": 1
  },
  {
-  "d": 8,
-  "lv": 1,
-  "m": 0,
   "q": "@airport",
   "n": {
    "en": "Head to the airport",
@@ -1650,6 +1643,9 @@ window.STOPS = [
   },
   "tags": [
    "plan"
-  ]
+  ],
+  "m": 0,
+  "d": 8,
+  "lv": 1
  }
 ];
