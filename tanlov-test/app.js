@@ -176,7 +176,7 @@ function viewAccount(){
       </label>
       <p class="err" id="payErr"></p>
       <button class="btn" id="sendCheque" style="width:100%" disabled>Чекни юбориш</button>
-      <p class="muted" style="font-size:14px;margin:14px 0 0">Ёки чекни Telegram орқали юборинг: <a href="https://t.me/${esc(C.telegram)}" target="_blank" rel="noopener">@${esc(C.telegram)}</a>. Хабарда логинингизни ёзинг: <b>${esc(ME.login)}</b></p>
+      <p class="muted" style="font-size:14px;margin:14px 0 0">Ёки чекни <a href="https://t.me/${esc(C.telegram)}" target="_blank" rel="noopener">@${esc(C.telegram)}</a> ботига юборинг. Савол бўлса, ботдаги «✉️ Админга ёзиш» тугмасини босинг</p>
     </div>
   </div>`;
   $('#copyCard').onclick=async()=>{const v=C.cardNumber.replace(/\s/g,'');let ok=false;

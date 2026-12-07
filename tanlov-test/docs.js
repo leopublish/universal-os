@@ -3,7 +3,7 @@
 const C=window.APP_CONFIG;
 const owner=C.ownerName?`${C.ownerName}${C.ownerStatus?' ('+C.ownerStatus+')':''}`:'TestMaster2026 платформаси маъмурияти';
 const tin=C.ownerTin?`СТИР/ЖШШИР: ${C.ownerTin}`:'';
-const tg=C.telegram?`Telegram: @${C.telegram}`:'';
+const tg=C.telegram?`Telegram-бот: @${C.telegram} («✉️ Админга ёзиш» тугмаси)`:'';
 window.LEGAL_DOCS={
 rules:{
 title:'Фойдаланиш қоидалари',

@@ -13,7 +13,7 @@ window.APP_CONFIG = {
   ownerTin: "",         // СТИР ёки ЖШШИР
   city: "Тошкент ш.",
   offerDate: "2026 йил 7 декабрь",
-  telegram: "leopublish",   // @ белгисиз
+  telegram: "huquqmaster_bot",   // @ белгисиз
   // Сервер (Cloudflare Worker) манзили
   apiBase: "https://testmaster2026.ayolhuquqi-bot-worker.workers.dev",
   bot: "huquqmaster_bot"
