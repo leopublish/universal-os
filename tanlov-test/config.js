@@ -5,15 +5,15 @@ window.APP_CONFIG = {
   // Обуна нархи ва тўлов реквизитлари
   price: "50 000 сўм",
   period: "1 ой",
-  cardNumber: "8600 0000 0000 0000",
-  cardHolder: "ФИШ (карта эгаси)",
+  cardNumber: "9860 3501 4201 4991",
+  cardHolder: "",
   // Оферта учун ижрочи реквизитлари (бўш қолса, «платформа маъмурияти» деб ёзилади)
   ownerName: "",        // масалан: Фамилия Исм Отасининг исми
   ownerStatus: "",      // масалан: ўзини ўзи банд қилган шахс / ЯТТ / МЧЖ
   ownerTin: "",         // СТИР ёки ЖШШИР
   city: "Тошкент ш.",
   offerDate: "2026 йил 7 декабрь",
-  telegram: "huquqmaster_bot",   // @ белгисиз
+  telegram: "leopublish",   // @ белгисиз
   // Сервер (Cloudflare Worker) манзили
   apiBase: "https://testmaster2026.ayolhuquqi-bot-worker.workers.dev",
   bot: "huquqmaster_bot"

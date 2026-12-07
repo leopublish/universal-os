@@ -179,7 +179,10 @@ function viewAccount(){
       <p class="muted" style="font-size:14px;margin:14px 0 0">Ёки чекни Telegram орқали юборинг: <a href="https://t.me/${esc(C.telegram)}" target="_blank" rel="noopener">@${esc(C.telegram)}</a>. Хабарда логинингизни ёзинг: <b>${esc(ME.login)}</b></p>
     </div>
   </div>`;
-  $('#copyCard').onclick=()=>{navigator.clipboard?.writeText(C.cardNumber.replace(/\s/g,''));toast('Карта рақами нусхаланди')};
+  $('#copyCard').onclick=async()=>{const v=C.cardNumber.replace(/\s/g,'');let ok=false;
+    try{await navigator.clipboard.writeText(v);ok=true}catch(e){}
+    if(!ok){const t=document.createElement('textarea');t.value=v;t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();try{ok=document.execCommand('copy')}catch(e){}t.remove()}
+    toast(ok?'Карта рақами нусхаланди':'Рақамни қўлда нусхаланг: '+C.cardNumber)};
   let dataUrl=null;
   const pick=async f=>{
     if(!f||!f.type.startsWith('image/')){$('#payErr').textContent='Расм файлини танланг (JPG, PNG).';return}
