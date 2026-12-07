@@ -100,6 +100,18 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:4px solid 
 .wait{animation:pulse 1.6s infinite}
 .err{background:var(--red);border-radius:14px;padding:14px 18px;margin-top:14px}
 @media(max-width:760px){.lobby{grid-template-columns:1fr}.hans{grid-template-columns:1fr}.hq{grid-template-columns:auto minmax(0,1fr)}.hq .answered{grid-column:1/-1}.pod{grid-template-columns:1fr}}
+/* host control bar + timers */
+.hbar{position:sticky;bottom:12px;z-index:10;display:flex;gap:12px;align-items:center;justify-content:flex-end;flex-wrap:wrap;margin-top:20px;padding:12px;border-radius:18px;background:rgba(30,10,64,.85);backdrop-filter:blur(8px)}
+.hbar .info{margin-right:auto;font-weight:600;color:var(--soft);font-size:15px}
+.hbar .next{font-size:22px;padding:14px 34px;min-height:60px}
+.hbar kbd{font:600 12px Inter,Arial,sans-serif;background:rgba(43,16,85,.15);border-radius:6px;padding:2px 6px;margin-left:8px}
+.tbar{height:12px;background:rgba(255,255,255,.15);border-radius:8px;overflow:hidden;margin-top:14px}
+.tbar i{display:block;height:100%;width:100%;background:var(--yel);transition:width .25s linear}
+.tbar i.low{background:var(--red)}
+.toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);background:var(--paper);color:var(--ink);font-weight:700;padding:12px 18px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.35);z-index:50;animation:pop .3s both}
+.ptimer{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.ptimer b{font:800 22px Rubik,Arial,sans-serif;min-width:34px}
+.ptimer .tbar{flex:1;margin:0}
 </style>
 
 <script src="https://unpkg.com/mqtt@5.16.0/dist/mqtt.min.js"></script>
@@ -116,79 +128,94 @@ const SH=[
 '<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="4" width="32" height="32" fill="#FBFAFD"/></svg>'];
 const SHN=['треугольник','ромб','круг','квадрат'];
 const app=document.getElementById('app'),net=document.getElementById('net');
+const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rid=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return [...a].map(x=>(x%36).toString(36)).join('')};
-const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const params=new URLSearchParams(location.search);
 const PIN=params.get('pin');
+const QS=window.PK_Q||[];
 let cli=null;
 
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),3200)}
 function setNet(ok,txt){net.className='net '+(ok?'ok':'bad');net.textContent=txt}
-function connect(i){
+function connect(i,opts){
  return new Promise((res,rej)=>{
   if(!window.mqtt){rej(new Error('lib'));return}
-  const c=mqtt.connect(BROKERS[i],{clientId:'pkh_'+rid(10),clean:true,reconnectPeriod:2000,connectTimeout:7000,keepalive:30});
+  const c=mqtt.connect(BROKERS[i],{clientId:'pkh_'+rid(10),clean:true,reconnectPeriod:2000,connectTimeout:7000,keepalive:20,...opts});
   const to=setTimeout(()=>{c.end(true);rej(new Error('timeout'))},8000);
   c.once('connect',()=>{clearTimeout(to);res(c)});
   c.on('error',()=>{});
  });
 }
-function watch(c){
- c.on('connect',()=>setNet(true,'В сети'));
- c.on('reconnect',()=>setNet(false,'Переподключение…'));
- c.on('offline',()=>setNet(false,'Нет связи'));
-}
-async function connectAny(pref){
- const order=pref!=null&&BROKERS[pref]?[pref,...BROKERS.keys()].filter((v,i,a)=>a.indexOf(v)===i):[...BROKERS.keys()];
- for(const i of order){try{const c=await connect(i);watch(c);setNet(true,'В сети');return {c,i}}catch(e){}}
+async function connectAny(pref,opts){
+ const order=[...new Set([pref,...BROKERS.keys()].filter(v=>v!=null&&BROKERS[v]))];
+ for(const i of order){
+  try{const c=await connect(i,opts);
+   c.on('connect',()=>setNet(true,'В сети'));c.on('reconnect',()=>setNet(false,'Переподключение…'));c.on('offline',()=>setNet(false,'Нет связи'));
+   setNet(true,'В сети');return {c,i}}catch(e){}
+ }
  throw new Error('no broker');
 }
 function fail(){
  setNet(false,'Нет связи');
- app.innerHTML=`<div class="card"><h2>Не удалось подключиться к игровому серверу</h2><p class="muted">Проверьте интернет. В некоторых сетях (университетский Wi‑Fi с фильтром) такие подключения блокируются, тогда помогает мобильный интернет.</p><button class="go" onclick="location.reload()">Попробовать снова</button></div>`;
+ app.innerHTML=`<div class="card"><h2>Не удалось подключиться к игровому серверу</h2><p class="muted">Проверьте интернет. В некоторых сетях (университетский Wi‑Fi с фильтром) такие подключения блокируются, тогда помогает мобильный интернет.</p><button class="go" id="rl">Попробовать снова</button></div>`;
+ $('rl').onclick=()=>location.reload();
 }
 
 /* ================= HOST ================= */
 async function host(){
- let conn;try{conn=await connectAny(null)}catch(e){fail();return}
- cli=conn.c;const B=conn.i;
- const pin=String(100000+Math.floor(Math.random()*900000));
+ if(!QS.length){app.innerHTML='<div class="card"><h2>Не загрузились вопросы</h2><p class="muted">Обновите страницу.</p></div>';return}
+ const SAVE='pkh-host';
+ let saved=ls.get(SAVE,null);
+ if(saved&&(Date.now()-saved.t>6*3600e3||saved.ph==='end'))saved=null;
+ const pin=saved?saved.pin:String(100000+Math.floor(Math.random()*900000));
  const T='prokuror-hoot/v1/'+pin;
+ let conn;
+ try{conn=await connectAny(saved?saved.b:null,{will:{topic:T+'/s',payload:JSON.stringify({v:1,ph:'paused'}),qos:1,retain:true}})}catch(e){fail();return}
+ cli=conn.c;const B=conn.i;
  const joinURL=location.origin+location.pathname+'?pin='+pin+'&b='+B;
- const G={ph:'lobby',players:{},order:[],qi:-1,lim:ls.get('pkh-lim',25),mix:ls.get('pkh-mix',true),cnt:ls.get('pkh-cnt',20),qStart:0,ans:{},timer:null,last:{}};
+ const G={ph:'lobby',players:{},order:[],qi:-1,lim:ls.get('pkh-lim',25),mix:ls.get('pkh-mix',true),cnt:ls.get('pkh-cnt',20),qStart:0,ans:{},timer:null,last:{},cnts:[0,0,0,0],qid:''};
+ if(saved){
+  Object.assign(G,{ph:saved.ph,players:saved.players||{},order:(saved.order||[]).map(i=>QS[i]).filter(Boolean),qi:saved.qi,lim:saved.lim,last:saved.last||{},cnts:saved.cnts||[0,0,0,0],qid:saved.qid||''});
+  if(G.ph!=='lobby'&&!G.order.length)G.ph='lobby';
+  toast('Игра восстановлена, PIN '+pin);
+ }
+ function persist(){ls.set(SAVE,{t:Date.now(),pin,b:B,ph:G.ph,players:G.players,order:G.order.map(q=>QS.indexOf(q)),qi:G.qi,lim:G.lim,last:G.last,cnts:G.cnts,qid:G.qid})}
  cli.subscribe(T+'/p/+',{qos:1});
+ cli.on('connect',()=>publish());
  cli.on('message',(topic,buf)=>{
   const pid=topic.split('/').pop();let m;try{m=JSON.parse(buf.toString())}catch(e){return}
   if(!m||typeof m!=='object')return;
-  if(m.t==='join')onJoin(pid,m);
-  else if(m.t==='ans')onAns(pid,m);
+  if(m.t==='join')onJoin(pid,m);else if(m.t==='ans')onAns(pid,m);
  });
  function onJoin(pid,m){
   if(!/^[a-z0-9]{6,16}$/.test(pid)||typeof m.tok!=='string')return;
   const p=G.players[pid];
-  if(p){if(p.tok!==m.tok)return;publish();return}
+  if(p){if(p.tok===m.tok)publish();return}
   if(Object.keys(G.players).length>=200)return;
   let name=String(m.name||'').replace(/\s+/g,' ').trim().slice(0,24)||'Игрок';
   const names=new Set(Object.values(G.players).map(x=>x.name));
   if(names.has(name)){let k=2;while(names.has(name+' '+k))k++;name=name+' '+k}
   G.players[pid]={name,tok:m.tok,score:0,streak:0,rank:0,prevRank:0};
-  publish();if(G.ph==='lobby')render();
+  publish();
+  if(G.ph==='lobby')render();else updCount();
  }
  function onAns(pid,m){
   const p=G.players[pid];
   if(!p||p.tok!==m.tok||G.ph!=='q'||m.qi!==G.qi||G.ans[pid])return;
   const k=+m.k;if(!(k>=0&&k<4))return;
   G.ans[pid]={k,el:Math.min(G.lim,(performance.now()-G.qStart)/1000)};
-  const n=Object.keys(G.ans).length,el=document.getElementById('nans');if(el)el.textContent=n;
-  if(n>=Object.keys(G.players).length)reveal();
+  updCount();
+  if(Object.keys(G.ans).length>=Object.keys(G.players).length)reveal();
  }
+ function updCount(){const a=$('nans'),b=$('nall');if(a)a.textContent=Object.keys(G.ans).length;if(b)b.textContent=Object.keys(G.players).length}
  function ranks(){
   const arr=Object.entries(G.players).sort((a,b)=>b[1].score-a[1].score);
   arr.forEach(([id,p],i)=>{p.prevRank=p.rank||i+1;p.rank=i+1});
-  return arr;
  }
- function plMap(){const o={};for(const [id,p] of Object.entries(G.players))o[id]=[p.name,p.score,p.rank];return o}
- function topList(n){return Object.values(G.players).sort((a,b)=>b.score-a.score).slice(0,n).map(p=>({n:p.name,s:p.score,up:p.prevRank-p.rank}))}
+ const plMap=()=>{const o={};for(const [id,p] of Object.entries(G.players))o[id]=[p.name,p.score,p.rank];return o};
+ const topList=n=>Object.values(G.players).sort((a,b)=>b.score-a.score).slice(0,n).map(p=>({n:p.name,s:p.score,up:p.prevRank-p.rank}));
  function state(){
   const it=G.order[G.qi];
   const base={v:1,ph:G.ph,pl:plMap(),n:G.order.length,i:G.qi};
@@ -196,22 +223,24 @@ async function host(){
   if(G.ph==='rev')return {...base,q:it.q,a:it.a,c:it.c,last:G.last};
   return base;
  }
- function publish(){cli.publish(T+'/s',JSON.stringify(state()),{qos:1,retain:true})}
+ function publish(){cli.publish(T+'/s',JSON.stringify(state()),{qos:1,retain:true});persist()}
  function start(){
   if(!Object.keys(G.players).length)return;
-  const src=window.PK_Q.slice();
+  const src=QS.slice();
   if(G.mix)for(let i=src.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[src[i],src[j]]=[src[j],src[i]]}
   G.order=src.slice(0,G.cnt);G.qi=-1;
   for(const p of Object.values(G.players)){p.score=0;p.streak=0;p.rank=0;p.prevRank=0}
   next();
  }
+ function runTimer(){
+  clearInterval(G.timer);
+  G.timer=setInterval(()=>{const left=Math.max(0,G.lim-(performance.now()-G.qStart)/1000);const t=$('tm'),b=$('tb');if(t)t.textContent=Math.ceil(left);if(b){b.style.width=(left/G.lim*100)+'%';b.classList.toggle('low',left<=5)}if(left<=0)reveal()},250);
+ }
  function next(){
   G.qi++;
   if(G.qi>=G.order.length){end();return}
   G.ph='q';G.ans={};G.last={};G.qid=rid(6);G.qStart=performance.now();
-  publish();render();
-  clearInterval(G.timer);
-  G.timer=setInterval(()=>{const left=Math.max(0,G.lim-(performance.now()-G.qStart)/1000);const t=document.getElementById('tm');if(t)t.textContent=Math.ceil(left);if(left<=0)reveal()},250);
+  publish();render();runTimer();
  }
  function reveal(){
   if(G.ph!=='q')return;clearInterval(G.timer);
@@ -225,15 +254,41 @@ async function host(){
   ranks();G.ph='rev';publish();render();
  }
  function board(){G.ph='board';publish();render()}
- function end(){clearInterval(G.timer);ranks();G.ph='end';publish();render()}
- function newGame(){cli.publish(T+'/s','',{qos:1,retain:true},()=>{location.reload()})}
+ function end(){clearInterval(G.timer);if(G.ph!=='end'){ranks();G.ph='end'}publish();render()}
+ function newGame(){ls.del(SAVE);clearInterval(G.timer);cli.publish(T+'/s','',{qos:1,retain:true},()=>{cli.end(false,{},()=>location.reload())})}
+ /* one "Далее" action for every phase */
+ function advance(){
+  if(G.ph==='lobby')start();
+  else if(G.ph==='q')reveal();
+  else if(G.ph==='rev')(G.qi>=G.order.length-1?end:board)();
+  else if(G.ph==='board')next();
+ }
+ function nextLabel(){
+  if(G.ph==='lobby')return 'Начать игру';
+  if(G.ph==='q')return 'Показать ответ';
+  if(G.ph==='rev')return G.qi>=G.order.length-1?'Итоги':'Таблица лидеров';
+  if(G.ph==='board')return 'Следующий вопрос';
+  return '';
+ }
+ function hbar(info){
+  const n=Object.keys(G.players).length,lbl=nextLabel();
+  return `<div class="hbar"><span class="info">${info}</span>
+   ${G.ph!=='lobby'&&G.ph!=='end'?'<button class="go lt" id="fin">Завершить игру</button>':''}
+   ${G.ph==='end'||G.ph==='lobby'?'<button class="go lt" id="ng">Новая игра (новый PIN)</button>':''}
+   ${lbl?`<button class="go next" id="nx" ${G.ph==='lobby'&&!n?'disabled':''}>${lbl} →<kbd>Пробел</kbd></button>`:''}</div>`;
+ }
+ function bindBar(){
+  const nx=$('nx');if(nx)nx.onclick=advance;
+  const f=$('fin');if(f)f.onclick=()=>{if(f.dataset.sure){end()}else{f.dataset.sure=1;f.textContent='Точно завершить?';setTimeout(()=>{if(f.isConnected){delete f.dataset.sure;f.textContent='Завершить игру'}},3000)}};
+  const g=$('ng');if(g)g.onclick=()=>{if(G.ph==='lobby'&&!Object.keys(G.players).length){newGame();return}if(g.dataset.sure){newGame()}else{g.dataset.sure=1;g.textContent='Точно? Игроки отключатся';setTimeout(()=>{if(g.isConnected){delete g.dataset.sure;g.textContent='Новая игра (новый PIN)'}},3000)}};
+ }
 
  function render(){
-  const P=Object.values(G.players);
+  const P=Object.values(G.players),info=`PIN ${pin} · игроков: <span id="nall">${P.length}</span>`;
   if(G.ph==='lobby'){
    const qr=qrcode(0,'M');qr.addData(joinURL);qr.make();
    app.innerHTML=`<div class="lobby">
-    <div class="qr">${qr.createSvgTag({cellSize:8,margin:2,scalable:true})}<p style="margin:10px 0 0;font-weight:600">Наведите камеру телефона на QR-код</p><p style="margin:14px 0 4px;font-weight:600">или введите PIN игры</p><div class="pin">${pin}</div><div class="url">${esc(joinURL)}</div></div>
+    <div class="qr">${qr.createSvgTag({cellSize:8,margin:2,scalable:true,alt:'QR-код для входа в игру'})}<p style="margin:10px 0 0;font-weight:600">Наведите камеру телефона на QR-код</p><p style="margin:14px 0 4px;font-weight:600">PIN игры</p><div class="pin">${pin}</div><div class="url">${esc(joinURL)}</div></div>
     <div>
      <h1>Квиз: прокурорский надзор в Узбекистане</h1>
      <p class="muted" style="font-size:18px">Вопросы появляются на этом экране, ответы студенты дают на телефонах. Чем быстрее верный ответ, тем больше очков.</p>
@@ -244,101 +299,113 @@ async function host(){
      </div>
      <h3 style="font-size:24px">Игроки: ${P.length}</h3>
      <div class="chips">${P.length?P.map(p=>`<span class="chip">${esc(p.name)}</span>`).join(''):'<span class="muted wait">Ждём первых игроков…</span>'}</div>
-     <div class="ctl" style="justify-content:flex-start"><button class="go" id="st" ${P.length?'':'disabled'}>Начать игру</button><a class="go lt" href="./" style="text-decoration:none;display:inline-flex;align-items:center">К презентации</a></div>
-    </div></div>`;
-   document.getElementById('lim').onchange=e=>{G.lim=+e.target.value;ls.set('pkh-lim',G.lim)};
-   document.getElementById('cnt').onchange=e=>{G.cnt=+e.target.value;ls.set('pkh-cnt',G.cnt)};
-   document.getElementById('mix').onchange=e=>{G.mix=e.target.checked;ls.set('pkh-mix',G.mix)};
-   document.getElementById('st').onclick=start;
-   return;
+     <a class="go lt" href="./" style="text-decoration:none;display:inline-flex;align-items:center">К презентации</a>
+    </div></div>${hbar(info)}`;
+   $('lim').onchange=e=>{G.lim=+e.target.value;ls.set('pkh-lim',G.lim)};
+   $('cnt').onchange=e=>{G.cnt=+e.target.value;ls.set('pkh-cnt',G.cnt)};
+   $('mix').onchange=e=>{G.mix=e.target.checked;ls.set('pkh-mix',G.mix)};
+   bindBar();return;
   }
   const it=G.order[G.qi];
   if(G.ph==='q'){
-   app.innerHTML=`<div class="hq"><div class="timer" id="tm">${G.lim}</div><div class="muted" style="font-weight:700;font-size:18px">Вопрос ${G.qi+1} из ${G.order.length} · PIN ${pin}</div><div class="answered"><span id="nans">${Object.keys(G.ans).length}</span><small>ответов из ${P.length}</small></div></div>
+   const left=Math.max(0,Math.ceil(G.lim-(performance.now()-G.qStart)/1000));
+   app.innerHTML=`<div class="hq"><div class="timer" id="tm">${left}</div><div class="muted" style="font-weight:700;font-size:18px">Вопрос ${G.qi+1} из ${G.order.length}</div><div class="answered"><span id="nans">${Object.keys(G.ans).length}</span><small>ответов из <span>${P.length}</span></small></div></div>
     <div class="qbig">${esc(it.q)}</div>
-    <div class="hans">${it.a.map((a,k)=>`<div class="ha ${COL[k]}">${SH[k]}<span>${esc(a)}</span></div>`).join('')}</div>
-    <div class="ctl"><button class="go lt" id="skip">Показать ответ</button></div>`;
-   document.getElementById('skip').onclick=reveal;return;
+    <div class="tbar"><i id="tb"></i></div>
+    <div class="hans">${it.a.map((a,k)=>`<div class="ha ${COL[k]}">${SH[k]}<span>${esc(a)}</span></div>`).join('')}</div>${hbar(info)}`;
+   bindBar();return;
   }
   if(G.ph==='rev'){
-   const last=G.qi===G.order.length-1;
    app.innerHTML=`<div class="hq"><div class="timer">✓</div><div class="muted" style="font-weight:700;font-size:18px">Вопрос ${G.qi+1} из ${G.order.length}</div><div class="answered">${G.cnts[it.c]}<small>верно ответили</small></div></div>
     <div class="qbig">${esc(it.q)}</div>
     <div class="hans">${it.a.map((a,k)=>`<div class="ha ${COL[k]} ${k===it.c?'':'dim'}">${SH[k]}<span>${esc(a)}${k===it.c?' — верно':''}</span><span class="n">${G.cnts[k]}</span></div>`).join('')}</div>
-    <div class="expl">${esc(it.e)}</div>
-    <div class="ctl"><button class="go lt" id="fin">Завершить игру</button><button class="go" id="nx">${last?'Итоги':'Таблица лидеров'}</button></div>`;
-   document.getElementById('nx').onclick=last?end:board;
-   document.getElementById('fin').onclick=end;return;
+    <div class="expl">${esc(it.e)}</div>${hbar(info)}`;
+   bindBar();return;
   }
   if(G.ph==='board'){
-   app.innerHTML=`<h1 style="font-size:clamp(30px,4vw,48px)">Таблица лидеров</h1>
-    <div class="lb">${topList(5).map((r,i)=>`<div class="lr"><span class="pl">${i+1}</span><span class="nm">${esc(r.n)}${r.up>0?`<span class="up">▲ ${r.up}</span>`:''}</span><span>${r.s}</span></div>`).join('')}</div>
-    <div class="ctl"><button class="go lt" id="fin">Завершить игру</button><button class="go" id="nx">Следующий вопрос</button></div>`;
-   document.getElementById('nx').onclick=next;document.getElementById('fin').onclick=end;return;
+   const t=topList(5);
+   app.innerHTML=`<h1 style="font-size:clamp(30px,4vw,48px)">Таблица лидеров</h1><p class="muted">После вопроса ${G.qi+1} из ${G.order.length}</p>
+    <div class="lb">${t.map((r,i)=>`<div class="lr"><span class="pl">${i+1}</span><span class="nm">${esc(r.n)}${r.up>0?`<span class="up">▲ ${r.up}</span>`:''}</span><span>${r.s}</span></div>`).join('')}</div>${hbar(info)}`;
+   bindBar();return;
   }
   if(G.ph==='end'){
    const t=topList(200),c=['var(--yel)','var(--blue)','var(--red)'],h=['240px','180px','140px'],ord=[1,0,2];
    app.innerHTML=`<h1 style="font-size:clamp(30px,4vw,52px);text-align:center">Победители</h1>
     <div class="pod">${ord.map(i=>t[i]?`<div class="pd" style="background:${c[i]};min-height:${h[i]};${i===0?'color:var(--ink)':''}"><span>${i+1} место</span><b>${esc(t[i].n)}</b><span>${t[i].s} очков</span></div>`:'<div></div>').join('')}</div>
     <div class="lb">${t.slice(3).map((r,i)=>`<div class="lr"><span class="pl">${i+4}</span><span class="nm">${esc(r.n)}</span><span>${r.s}</span></div>`).join('')}</div>
-    <div class="ctl"><button class="go" id="cp">Скопировать результаты</button><button class="go lt" id="ng">Новая игра</button></div>`;
-   document.getElementById('ng').onclick=newGame;
-   document.getElementById('cp').onclick=e=>{const txt='Квиз «Прокурорский надзор РУз», итоги:\n'+t.map((r,i)=>`${i+1}. ${r.n} — ${r.s}`).join('\n');navigator.clipboard.writeText(txt).then(()=>e.target.textContent='Скопировано').catch(()=>e.target.textContent='Не удалось скопировать')};
+    <div class="ctl" style="justify-content:flex-start"><button class="go" id="cp">Скопировать результаты</button></div>${hbar(info)}`;
+   $('cp').onclick=e=>{const txt='Квиз «Прокурорский надзор РУз», итоги:\n'+t.map((r,i)=>`${i+1}. ${r.n} — ${r.s}`).join('\n');navigator.clipboard.writeText(txt).then(()=>e.target.textContent='Скопировано').catch(()=>e.target.textContent='Не удалось скопировать')};
+   bindBar();
   }
  }
- document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||e.target.tagName==='SELECT')return;if(e.key===' '||e.key==='Enter'){const b=document.getElementById('nx')||document.getElementById('st');if(b&&!b.disabled){e.preventDefault();b.click()}}});
- publish();render();
+ document.addEventListener('keydown',e=>{
+  if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||e.repeat)return;
+  if(e.key===' '||e.key==='Enter'||e.key==='ArrowRight'){const b=$('nx');if(b&&!b.disabled){e.preventDefault();b.click()}}
+ });
+ if(G.ph==='q'){G.qStart=performance.now();G.ans={};publish();render();runTimer()}
+ else{publish();render()}
 }
 
 /* ================= PLAYER ================= */
 async function player(){
  if(!/^\d{6}$/.test(PIN)){app.innerHTML='<div class="card pl-wrap"><h2>Неверная ссылка</h2><p class="muted">Отсканируйте QR-код с экрана ведущего ещё раз.</p></div>';return}
- const T='prokuror-hoot/v1/'+PIN;
- const key='pkh-me-'+PIN;
+ const T='prokuror-hoot/v1/'+PIN,key='pkh-me-'+PIN;
  const me=ls.get(key,null)||{id:rid(10),tok:rid(16),name:''};
  ls.set(key,me);
  let conn;try{conn=await connectAny(+params.get('b')||0)}catch(e){fail();return}
  cli=conn.c;
- let S=null,joined=false,answered=null,shownKey='',seen=false;
+ let S=null,answered=ls.get(key+'-ans',''),shownKey='',seen=false,qRecv=0,qTimer=null;
  const send=m=>cli.publish(T+'/p/'+me.id,JSON.stringify({...m,tok:me.tok}),{qos:1});
  cli.subscribe(T+'/s',{qos:1});
  cli.on('connect',()=>{if(me.name)send({t:'join',name:me.name})});
  cli.on('message',(topic,buf)=>{
   const s=buf.toString();seen=true;
-  if(!s){S={ph:'gone'};draw(true);return}
-  try{S=JSON.parse(s)}catch(e){return}
-  if(me.name&&S.pl&&!S.pl[me.id]&&S.ph!=='end')send({t:'join',name:me.name});
+  if(!s){S={ph:'gone'};shownKey='';draw();return}
+  let n;try{n=JSON.parse(s)}catch(e){return}
+  if(!n||typeof n!=='object')return;
+  if(n.ph==='q'&&(!S||S.id!==n.id))qRecv=performance.now();
+  S=n;
+  if(me.name&&S.pl&&!S.pl[me.id]&&S.ph!=='end'&&S.ph!=='paused')send({t:'join',name:me.name});
   draw();
  });
- setTimeout(()=>{if(!seen){S={ph:'nogame'};draw(true)}},6000);
+ setTimeout(()=>{if(!seen){S={ph:'nogame'};shownKey='';draw()}},7000);
  if(me.name)send({t:'join',name:me.name});
  function joinForm(){
   app.innerHTML=`<div class="card pl-wrap"><p class="muted" style="margin:0">PIN игры</p><h1 style="font-size:46px;letter-spacing:.06em">${PIN}</h1>
    <label for="nm" class="muted" style="display:block;margin-top:14px">Ваше имя</label>
    <input id="nm" maxlength="24" autocomplete="name" placeholder="Например: Азиз К." value="${esc(me.name)}">
    <button class="go" id="jn" style="width:100%">Войти в игру</button><div id="er"></div></div>`;
-  const nm=document.getElementById('nm');nm.focus();
-  const go=()=>{const v=nm.value.replace(/\s+/g,' ').trim();if(!v){document.getElementById('er').innerHTML='<div class="err">Введите имя</div>';return}me.name=v.slice(0,24);ls.set(key,me);send({t:'join',name:me.name});app.innerHTML='<div class="card pl-wrap big"><h2 class="wait">Входим…</h2></div>'};
-  document.getElementById('jn').onclick=go;nm.onkeydown=e=>{if(e.key==='Enter')go()};
+  const nm=$('nm');nm.focus();
+  const go=()=>{const v=nm.value.replace(/\s+/g,' ').trim();if(!v){$('er').innerHTML='<div class="err">Введите имя</div>';return}me.name=v.slice(0,24);ls.set(key,me);send({t:'join',name:me.name});shownKey='';app.innerHTML='<div class="card pl-wrap big"><h2 class="wait">Входим…</h2></div>'};
+  $('jn').onclick=go;nm.onkeydown=e=>{if(e.key==='Enter')go()};
  }
- function draw(force){
+ function pTimer(){
+  clearInterval(qTimer);
+  qTimer=setInterval(()=>{
+   if(!S||S.ph!=='q'){clearInterval(qTimer);return}
+   const left=Math.max(0,S.lim-(performance.now()-qRecv)/1000),b=$('ptb'),t=$('ptm');
+   if(t)t.textContent=Math.ceil(left);if(b){b.style.width=(left/S.lim*100)+'%';b.classList.toggle('low',left<=5)}
+   if(left<=0){clearInterval(qTimer);if(answered!==S.id){app.querySelectorAll('.pa').forEach(x=>x.disabled=true);const h=$('phd');if(h)h.textContent='Время вышло, ждём ответ ведущего'}}
+  },250);
+ }
+ function draw(){
   if(!S)return;
   if(S.ph==='nogame'){app.innerHTML='<div class="card pl-wrap big"><h2>Игра не найдена</h2><p class="muted">Проверьте PIN или попросите ведущего открыть игру заново.</p></div>';return}
   if(S.ph==='gone'){app.innerHTML='<div class="card pl-wrap big"><h2>Игра закрыта</h2><p class="muted">Ведущий завершил эту сессию. Отсканируйте новый QR-код.</p></div>';return}
+  if(S.ph==='paused'){shownKey='';app.innerHTML='<div class="card pl-wrap big"><h2 class="wait">Ведущий переподключается…</h2><p class="muted">Не закрывайте страницу, игра продолжится автоматически.</p></div>';return}
   const mine=S.pl&&S.pl[me.id];
-  if(!me.name||(!mine&&S.ph==='end')){if(!document.getElementById('nm'))joinForm();return}
-  if(!mine){if(!document.getElementById('nm'))app.innerHTML='<div class="card pl-wrap big"><h2 class="wait">Входим…</h2></div>';return}
-  joined=true;
-  const k=S.ph+':'+S.i+':'+(S.id||'');
-  if(k===shownKey&&!force&&S.ph!=='lobby')return;
+  if(!me.name||(!mine&&S.ph==='end')){if(!$('nm'))joinForm();return}
+  if(!mine){if(!$('nm'))app.innerHTML='<div class="card pl-wrap big"><h2 class="wait">Входим…</h2></div>';return}
+  const k=S.ph+':'+S.i+':'+(S.id||'')+':'+mine[1];
+  if(k===shownKey&&S.ph!=='lobby')return;
   shownKey=k;
   const head=`<div class="ptop"><span>${esc(mine[0])}</span><span>${mine[1]} очков</span></div>`;
   if(S.ph==='lobby'){app.innerHTML=`<div class="pl-wrap">${head}<div class="big card"><h2>Вы в игре!</h2><p class="muted">Ваше имя появилось на экране ведущего. Ждём старта.</p><p class="wait" style="font-size:40px;margin:10px 0 0">⏳</p></div></div>`;return}
   if(S.ph==='q'){
    if(answered===S.id){app.innerHTML=`<div class="pl-wrap">${head}<div class="big card"><h2>Ответ принят</h2><p class="muted wait">Ждём остальных…</p></div></div>`;return}
-   app.innerHTML=`<div class="pl-wrap">${head}<p class="pq">${S.i+1}/${S.n}. ${esc(S.q)}</p><div class="pans">${S.a.map((a,j)=>`<button class="pa ${COL[j]}" data-k="${j}" aria-label="${SHN[j]}: ${esc(a)}">${SH[j]}<span>${esc(a)}</span></button>`).join('')}</div></div>`;
-   app.querySelectorAll('.pa').forEach(b=>b.onclick=()=>{answered=S.id;send({t:'ans',qi:S.i,k:+b.dataset.k});if(navigator.vibrate)try{navigator.vibrate(30)}catch(e){};draw(true)});
-   return;
+   app.innerHTML=`<div class="pl-wrap">${head}<div class="ptimer"><b id="ptm">${S.lim}</b><div class="tbar"><i id="ptb"></i></div></div><p class="pq" id="phd">${S.i+1}/${S.n}. ${esc(S.q)}</p><div class="pans">${S.a.map((a,j)=>`<button class="pa ${COL[j]}" data-k="${j}" aria-label="${SHN[j]}: ${esc(a)}">${SH[j]}<span>${esc(a)}</span></button>`).join('')}</div></div>`;
+   app.querySelectorAll('.pa').forEach(b=>b.onclick=()=>{if(answered===S.id||b.disabled)return;answered=S.id;ls.set(key+'-ans',answered);send({t:'ans',qi:S.i,k:+b.dataset.k});try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}shownKey='';draw()});
+   pTimer();return;
   }
   if(S.ph==='rev'){
    const r=(S.last&&S.last[me.id])||[0,0,0];
@@ -347,10 +414,9 @@ async function player(){
   if(S.ph==='board'){app.innerHTML=`<div class="pl-wrap">${head}<div class="big card"><h2>${mine[2]} место</h2><p class="muted">Смотрите таблицу лидеров на экране. Следующий вопрос скоро.</p></div></div>`;return}
   if(S.ph==='end'){app.innerHTML=`<div class="pl-wrap">${head}<div class="big ${mine[2]<=3?'y':'card'}"><h2>${mine[2]<=3?'Вы на подиуме!':'Игра окончена'}</h2><div class="pts">${mine[2]} место</div><p>${mine[1]} очков</p><a class="go lt" href="./#quiz" style="text-decoration:none;display:inline-block;margin-top:10px">Пройти квиз ещё раз одному</a></div></div>`;return}
  }
- draw();
 }
 
-if(!window.mqtt){fail()}else if(PIN)player();else host();
+if(!window.mqtt)fail();else if(PIN)player();else host();
 }
 </script>
 </body>
