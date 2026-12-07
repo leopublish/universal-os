@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Прокурорский надзор РУз — презентация и квиз</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..800&family=Inter:wght@400;600;700&display=swap">
+<style>
+/* VOICE: учебная игра, бодро, но по-юридически точно
+   IDEA: Kahoot-лобби, переделанное под прокуратуру: PIN = номер статьи
+   PICTURE: четыре цветные фигуры-ответа и большая статья
+   COLOUR and TYPE: фиолетовый фон, красный/синий/жёлтый/зелёный ответы; Rubik + Inter
+   LAYOUT: шапка с вкладками, ниже презентация или квиз */
+:root{--vio:#2B1055;--vio2:#3D1A78;--paper:#F6F3FB;--ink:#2B1055;--soft:#4A4060;--red:#E21B3C;--blue:#1368CE;--yel:#FFB81C;--grn:#26890C;--line:#E2D9F3}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--vio);color:var(--paper);font:16px/1.5 Inter,Arial,sans-serif;overflow-x:clip;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:
+ radial-gradient(circle at 8% 12%,rgba(226,27,60,.25) 0 120px,transparent 121px),
+ radial-gradient(circle at 92% 20%,rgba(19,104,206,.3) 0 160px,transparent 161px),
+ radial-gradient(circle at 85% 92%,rgba(255,184,28,.18) 0 140px,transparent 141px),
+ radial-gradient(circle at 12% 88%,rgba(38,137,12,.22) 0 110px,transparent 111px),var(--vio)}
+h1,h2,h3{font-family:Rubik,Arial,sans-serif;margin:0;line-height:1.08}
+button{font:inherit;cursor:pointer;border:0}
+button:focus-visible,input:focus-visible{outline:4px solid var(--yel);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:18px 0}
+.brand{display:flex;align-items:center;gap:12px;font:700 20px Rubik,Arial,sans-serif;margin-right:auto}
+.shapes{display:flex;gap:4px}
+.shapes i{width:14px;height:14px;display:block}
+.tabs{display:flex;gap:8px;background:rgba(255,255,255,.1);padding:6px;border-radius:14px}
+.tabs button{padding:10px 18px;border-radius:10px;color:var(--paper);background:transparent;font-weight:600;min-height:44px}
+.tabs button[aria-selected=true]{background:var(--paper);color:var(--ink)}
+</style>
+<header class="wrap top">
+ <div class="brand">
+  <span class="shapes" aria-hidden="true">
+   <i style="background:var(--red);clip-path:polygon(50% 0,100% 100%,0 100%)"></i>
+   <i style="background:var(--blue);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)"></i>
+   <i style="background:var(--yel);border-radius:50%"></i>
+   <i style="background:var(--grn)"></i>
+  </span>
+  Prokuror-Hoot
+ </div>
+ <nav class="tabs" role="tablist">
+  <button role="tab" id="tab-deck" aria-selected="true">Презентация</button>
+  <button role="tab" id="tab-quiz" aria-selected="false">Квиз</button>
+ </nav>
+</header>
+
+<style>
+#deck{padding-bottom:40px}
+.deckbar{display:flex;align-items:center;gap:12px;margin:6px 0 14px;flex-wrap:wrap}
+.deckbar .cnt{font:600 15px Rubik,Arial,sans-serif;opacity:.85;margin-right:auto}
+.nb{min-width:44px;min-height:44px;border-radius:12px;background:var(--paper);color:var(--ink);font-weight:700;padding:0 14px}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:20px;scrollbar-width:none;border-radius:20px}
+.track::-webkit-scrollbar{display:none}
+.sl{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:16/9;container-type:inline-size;background:var(--paper);color:var(--ink);border-radius:20px;padding:5cqw 6cqw;display:flex;flex-direction:column;gap:2.4cqw;position:relative;overflow:hidden}
+.sl.dk{background:#1E0A40;color:var(--paper)}
+.sl .eye{font:600 1.5cqw Rubik,Arial,sans-serif;color:var(--blue)}
+.sl.dk .eye{color:var(--yel)}
+.sl h2{font-size:3.6cqw;font-weight:700}
+.sl h1{font-size:5.2cqw;font-weight:800}
+.sl p,.sl li{font-size:1.65cqw;line-height:1.4;margin:0;color:var(--soft)}
+.sl.dk p{color:#D9CFF0}
+.sl .ft{position:absolute;left:6cqw;bottom:2.4cqw;font-size:1.15cqw;color:#7A6E93}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:1.6cqw}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4cqw}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4cqw}
+.tl{border-radius:1cqw;padding:1.8cqw 2cqw;color:#FBFAFD;box-shadow:0 .5cqw 0 rgba(43,16,85,.22);display:flex;flex-direction:column;gap:.6cqw}
+.tl h3{font-size:1.9cqw}
+.tl p{color:#FBFAFD!important;font-size:1.45cqw}
+.tl.y,.tl.y p{color:var(--ink)!important}
+.r{background:var(--red)}.b{background:var(--blue)}.y{background:var(--yel)}.gr{background:var(--grn)}
+.cd{background:#FBFAFD;border:2px solid var(--line);border-radius:1cqw;padding:1.6cqw 1.8cqw;display:flex;flex-direction:column;gap:.5cqw}
+.cd .a{font:600 1.3cqw Rubik,Arial,sans-serif;color:var(--blue)}
+.cd p{font-size:1.45cqw}
+.bg{font:800 4.6cqw/1 Rubik,Arial,sans-serif}
+.pinbox{background:var(--paper);color:var(--ink);border-radius:1cqw;padding:1cqw 2cqw;display:inline-flex;flex-direction:column;align-self:flex-start}
+.pinbox small{font-size:1.2cqw}
+.pinbox b{font:800 3.4cqw/1 Rubik,Arial,sans-serif}
+.sl table{border-collapse:collapse;width:100%}
+.sl th{font:600 1.35cqw Rubik,Arial,sans-serif;text-align:left;background:var(--vio);color:var(--paper);padding:.9cqw 1.1cqw}
+.sl td{font-size:1.3cqw;line-height:1.35;padding:.8cqw 1.1cqw;border-bottom:2px solid var(--line);vertical-align:top}
+.sl td b{white-space:nowrap}
+.sl ul{margin:0;padding-left:2cqw;display:flex;flex-direction:column;gap:.7cqw}
+.sl.in .tl,.sl.in .cd{animation:pop .45s both}
+.sl.in .tl:nth-child(2),.sl.in .cd:nth-child(2){animation-delay:.08s}
+.sl.in .tl:nth-child(3),.sl.in .cd:nth-child(3){animation-delay:.16s}
+.sl.in .tl:nth-child(4),.sl.in .cd:nth-child(4){animation-delay:.24s}
+.sl.in .tl:nth-child(5),.sl.in .cd:nth-child(5){animation-delay:.32s}
+.sl.in .tl:nth-child(6),.sl.in .cd:nth-child(6){animation-delay:.4s}
+@keyframes pop{from{opacity:0;transform:scale(.92)}}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.dots button{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.3);padding:0}
+.dots button[aria-current=true]{background:var(--yel)}
+@media(max-width:700px){.sl{aspect-ratio:auto;min-height:72vh;padding:28px 22px 56px;gap:16px;container-type:normal}
+ .sl .eye{font-size:14px}.sl h2{font-size:26px}.sl h1{font-size:34px}.sl p,.sl li,.tl p,.cd p{font-size:15px}.tl h3{font-size:18px}
+ .sl .ft{font-size:12px;left:22px;bottom:16px}.cd .a{font-size:13px}.bg{font-size:40px}.pinbox small{font-size:12px}.pinbox b{font-size:28px}
+ .g2,.g3,.g4{grid-template-columns:1fr;gap:10px}.tl,.cd{padding:14px 16px;border-radius:12px}
+ .sl th{font-size:13px;padding:8px}.sl td{font-size:13px;padding:8px}.sl ul{padding-left:18px}}
+</style>
+<main id="deck" class="wrap" role="tabpanel" aria-labelledby="tab-deck">
+ <div class="deckbar">
+  <span class="cnt" id="cnt">Слайд 1 из 15</span>
+  <button class="nb" id="prev" aria-label="Предыдущий слайд">←</button>
+  <button class="nb" id="next" aria-label="Следующий слайд">→</button>
+  <button class="nb" id="fs">На весь экран</button>
+ </div>
+ <div class="track" id="track">
+
+  <section class="sl dk">
+   <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:2cqw">
+    <span class="eye">ТГЮУ · Прокурорский надзор</span>
+    <div class="pinbox"><small>PIN темы</small><b>ст. 143</b></div>
+   </div>
+   <h1 style="margin-top:auto">Надзор прокуратуры за исполнением законов и соблюдением прав, свобод и законных интересов граждан</h1>
+   <p style="font-size:1.9cqw">Республика Узбекистан: Конституция 2023 года и Закон «О прокуратуре» в редакции на 15.08.2025</p>
+   <div class="g4" style="margin-top:auto">
+    <div class="tl r" style="height:5cqw"></div><div class="tl b" style="height:5cqw"></div><div class="tl y" style="height:5cqw"></div><div class="tl gr" style="height:5cqw"></div>
+   </div>
+  </section>
+
+  <section class="sl">
+   <span class="eye">План</span>
+   <h2>О чём поговорим</h2>
+   <div class="g2">
+    <div class="tl r"><h3>1. Правовая основа</h3><p>Конституция, Закон «О прокуратуре», Закон «Об обращениях».</p></div>
+    <div class="tl b"><h3>2. Система и задачи</h3><p>Кто такие прокуроры и кому подчиняются.</p></div>
+    <div class="tl y"><h3>3. Два вида надзора</h3><p>За исполнением законов и за соблюдением прав граждан.</p></div>
+    <div class="tl gr"><h3>4. Акты надзора</h3><p>Протест, постановление, представление, заявление, предостережение.</p></div>
+   </div>
+  </section>
+
+  <section class="sl">
+   <span class="eye">Правовая основа</span>
+   <h2>На чём держится прокурорский надзор</h2>
+   <div class="g2">
+    <div class="cd"><span class="a">Конституция РУз (30.04.2023)</span><p>Глава XXV «Прокуратура», статьи 143–146. Право на обращения закреплено в ст. 40.</p></div>
+    <div class="cd"><span class="a">Закон «О прокуратуре» № 746-XII</span><p>Принят 9 декабря 1992 года, новая редакция от 29.08.2001, последние изменения от 15.08.2025.</p></div>
+    <div class="cd"><span class="a">Закон «Об обращениях физических и юридических лиц»</span><p>Сроки и порядок рассмотрения заявлений и жалоб, в том числе в прокуратуре.</p></div>
+    <div class="cd"><span class="a">Указ УП-204 от 03.11.2025</span><p>Стратегия «Цифровая прокуратура-2030» и перевод функций надзора в электронную форму.</p></div>
+   </div>
+   <span class="ft">Источник: lex.uz, constitution.gov.uz</span>
+  </section>
+
+  <section class="sl dk">
+   <span class="eye">Конституция, глава XXV</span>
+   <h2>Что говорит Конституция</h2>
+   <div class="g3">
+    <div class="tl r"><h3>Ст. 143</h3><p>Надзор за точным и единообразным исполнением законов ведут Генпрокурор и подчинённые ему прокуроры.</p></div>
+    <div class="tl b"><h3>Ст. 144</h3><p>Единая централизованная система. Срок полномочий 5 лет, Генпрокурор не более двух сроков подряд.</p></div>
+    <div class="tl gr"><h3>Ст. 145</h3><p>Независимость от других органов. На время полномочий членство в партиях приостанавливается.</p></div>
+   </div>
+   <p>Генерального прокурора назначает Президент с одобрения Сената (ст. 109). Областных, районных и городских прокуроров назначает Генеральный прокурор.</p>
+   <span class="ft">Конституция РУз, ст. 109, 143–146</span>
+  </section>
+
+  <section class="sl">
+   <span class="eye">Система органов</span>
+   <h2>Как устроена прокуратура</h2>
+   <div class="g3">
+    <div class="cd"><span class="a">Центр</span><p>Генеральная прокуратура во главе с Генеральным прокурором.</p></div>
+    <div class="cd"><span class="a">Регионы</span><p>Прокуратура Республики Каракалпакстан, областей и города Ташкента.</p></div>
+    <div class="cd"><span class="a">На местах</span><p>Прокуратуры районов и городов.</p></div>
+    <div class="cd"><span class="a">Специализированные</span><p>Военные, транспортные и другие приравненные прокуратуры.</p></div>
+    <div class="cd"><span class="a">Ст. 18</span><p>Департамент по борьбе с экономическими преступлениями.</p></div>
+    <div class="cd"><span class="a">Ст. 18-1</span><p>Бюро принудительного исполнения.</p></div>
+   </div>
+   <span class="ft">Закон «О прокуратуре», ст. 10–18-1</span>
+  </section>
+
+  <section class="sl">
+   <span class="eye">Задачи и принципы</span>
+   <h2>Зачем нужна прокуратура</h2>
+   <div class="g2">
+    <div class="tl b"><h3>Основные задачи (ст. 2)</h3><p>Верховенство закона, укрепление законности, защита прав и свобод граждан, интересов общества и государства, конституционного строя, профилактика правонарушений.</p></div>
+    <div class="tl r"><h3>Обязательность требований (ст. 6)</h3><p>Требования прокурора обязательны для исполнения. Обжалование не приостанавливает их исполнение.</p></div>
+   </div>
+   <p>Отсюда главное: прокурор не просто советует. Если он нашёл нарушение и потребовал его устранить, это нужно сделать.</p>
+   <span class="ft">Закон «О прокуратуре», ст. 2, 6</span>
+  </section>
+
+  <section class="sl dk">
+   <span class="eye">Раздел III Закона</span>
+   <h2>Четыре направления прокурорского надзора</h2>
+   <div class="g2">
+    <div class="tl r"><h3>Глава 1</h3><p>Надзор за исполнением законов (ст. 20–23).</p></div>
+    <div class="tl b"><h3>Глава 2</h3><p>Надзор за соблюдением прав и свобод гражданина (ст. 24–26).</p></div>
+    <div class="tl y"><h3>Глава 3</h3><p>Надзор за органами, которые ведут оперативно-розыскную деятельность, дознание и следствие (ст. 27–29).</p></div>
+    <div class="tl gr"><h3>Глава 4</h3><p>Надзор в местах содержания задержанных, исполнения наказаний и иных мер (ст. 30–32).</p></div>
+   </div>
+   <span class="ft">Сегодня подробно разбираем главы 1 и 2</span>
+  </section>
+
+  <section class="sl">
+   <span class="eye">Глава 1 · ст. 20–23</span>
+   <h2>Предмет надзора за исполнением законов</h2>
+   <div class="g2">
+    <div class="cd"><span class="a">Кого проверяют (ст. 20)</span><p>Министерства, ведомства, органы самоуправления граждан, общественные объединения, предприятия, воинские части, хокимов и других должностных лиц. Плюс соответствие их актов Конституции и законам.</p></div>
+    <div class="cd"><span class="a">Когда проверяют (ст. 21)</span><p>По заявлениям, жалобам и иным сведениям о нарушениях, а также с учётом состояния законности.</p></div>
+   </div>
+   <div class="tl r"><h3>Граница (ст. 23)</h3><p>Прокурор не вмешивается напрямую в хозяйственную и иную деятельность и не подменяет органы ведомственного управления и контроля.</p></div>
+   <span class="ft">Закон «О прокуратуре», ст. 20–23</span>
+  </section>
+
+  <section class="sl">
+   <span class="eye">Глава 1 · ст. 22</span>
+   <h2>Полномочия прокурора при проверке</h2>
+   <div class="g3">
+    <div class="cd"><span class="a">1</span><p>Беспрепятственно входить в помещения при предъявлении удостоверения.</p></div>
+    <div class="cd"><span class="a">2</span><p>Получать доступ к документам и материалам.</p></div>
+    <div class="cd"><span class="a">3</span><p>Проводить проверки.</p></div>
+    <div class="cd"><span class="a">4</span><p>Требовать решения, распоряжения и другие акты.</p></div>
+    <div class="cd"><span class="a">5</span><p>Требовать проведения ревизий и проверок.</p></div>
+    <div class="cd"><span class="a">6</span><p>Получать устные и письменные объяснения.</p></div>
+   </div>
+   <p>Если нарушение установлено, прокурор обязан принять меры, а не просто его зафиксировать.</p>
+   <span class="ft">Закон «О прокуратуре», ст. 22</span>
+  </section>
+
+  <section class="sl dk">
+   <span class="eye">Глава 2 · ст. 24–26</span>
+   <h2>Надзор за соблюдением прав и свобод граждан</h2>
+   <div class="g3">
+    <div class="tl b"><h3>Ст. 24</h3><p>Прокурор следит, соблюдают ли права граждан те же органы, организации и должностные лица.</p></div>
+    <div class="tl y"><h3>Ст. 25</h3><p>Рассматривает жалобы, разъясняет порядок защиты прав, принимает меры, возбуждает уголовные и административные производства.</p></div>
+    <div class="tl gr"><h3>Ст. 26</h3><p>Предъявляет и поддерживает иск в суде, если гражданин сам защитить себя не может, например по здоровью или возрасту.</p></div>
+   </div>
+   <span class="ft">Закон «О прокуратуре», ст. 24–26</span>
+  </section>
+
+  <section class="sl">
+   <span class="eye">Обращения граждан</span>
+   <h2>Как прокуратура работает с жалобами</h2>
+   <div class="g3">
+    <div class="cd"><span class="a">Конституция, ст. 40</span><p>Каждый вправе подать заявление, предложение или жалобу, лично или коллективно.</p></div>
+    <div class="cd"><span class="a">Закон «О прокуратуре», ст. 7</span><p>Прокурор ведёт личный приём. Его решение обжалуют вышестоящему прокурору. После решения Генпрокурора производство прекращается, если нет новых обстоятельств.</p></div>
+    <div class="cd"><span class="a">Закон «Об обращениях», ст. 28</span><p>Заявление или жалоба рассматривается 15 дней, при дополнительной проверке до 1 месяца.</p></div>
+   </div>
+   <div class="g3">
+    <div class="tl b"><span class="bg">15</span><p>дней по общему правилу</p></div>
+    <div class="tl y"><span class="bg">1</span><p>месяц, если нужна проверка</p></div>
+    <div class="tl r"><span class="bg">+1</span><p>месяц продления в исключительных случаях</p></div>
+   </div>
+  </section>
+
+  <section class="sl">
+   <span class="eye">Раздел V · ст. 37–42</span>
+   <h2>Акты прокурорского надзора</h2>
+   <table>
+    <tr><th>Акт</th><th>Когда выносится</th><th>Срок и последствие</th></tr>
+    <tr><td><b>Протест, ст. 38</b></td><td>Против незаконного акта или решения</td><td>10 дней на рассмотрение, ответ письменно за 3 дня</td></tr>
+    <tr><td><b>Постановление, ст. 39</b></td><td>Возбуждение уголовного, административного или дисциплинарного производства</td><td>Адм. и дисц. рассматриваются за 15 дней, ответ за 3 дня</td></tr>
+    <tr><td><b>Представление, ст. 40</b></td><td>Устранение нарушений, их причин и условий</td><td>Безотлагательно, о мерах сообщают в течение месяца</td></tr>
+    <tr><td><b>Заявление, ст. 41</b></td><td>Обращение в суд в защиту прав и интересов</td><td>Госпошлина не взимается</td></tr>
+    <tr><td><b>Предостережение, ст. 42</b></td><td>Есть достоверные сведения о готовящихся противоправных действиях</td><td>Письменно, с разъяснением ответственности</td></tr>
+   </table>
+   <span class="ft">Закон «О прокуратуре», ст. 37–42</span>
+  </section>
+
+  <section class="sl dk">
+   <span class="eye">Протест · ст. 38</span>
+   <h2>Путь протеста по шагам</h2>
+   <div class="g4">
+    <div class="tl r"><span class="bg">10</span><p>дней на рассмотрение. В исключительных случаях прокурор ставит срок короче.</p></div>
+    <div class="tl b"><span class="bg">3</span><p>дня, чтобы письменно сообщить прокурору результат.</p></div>
+    <div class="tl y"><span class="bg">1 мес.</span><p>чтобы обратиться в суд, если протест отклонили или не рассмотрели вовремя.</p></div>
+    <div class="tl gr"><span class="bg">Стоп</span><p>Подача заявления в суд приостанавливает действие опротестованного акта.</p></div>
+   </div>
+   <span class="ft">Закон «О прокуратуре», ст. 38</span>
+  </section>
+
+  <section class="sl">
+   <span class="eye">Новое</span>
+   <h2>Что меняется сейчас</h2>
+   <div class="g2">
+    <div class="cd"><span class="a">УП-204 от 03.11.2025</span><p>Стратегия «Цифровая прокуратура-2030». Генпрокуратуре поручено подготовить поправки о доступе к информационным системам и базам госорганов для электронного надзора.</p></div>
+    <div class="cd"><span class="a">Поправки 2024–2025</span><p>Закон «О прокуратуре» менялся законами ЗРУ-1008 (29.11.2024), ЗРУ-1022 (28.01.2025) и далее, редакция на 15.08.2025.</p></div>
+   </div>
+   <p>Направление понятное: меньше бумажных проверок, больше мониторинга данных, при этом права граждан остаются в центре надзора.</p>
+   <span class="ft">lex.uz: УП-204; редакции Закона «О прокуратуре»</span>
+  </section>
+
+  <section class="sl dk">
+   <span class="eye">Финал</span>
+   <h1 style="margin-top:auto">Проверим, что запомнилось?</h1>
+   <p style="font-size:2cqw">20 вопросов по Конституции и Закону «О прокуратуре». Отвечайте быстрее, чтобы получить больше очков.</p>
+   <button class="nb" id="toQuiz" style="align-self:flex-start;font-size:clamp(16px,1.6cqw,28px);padding:1cqw 2.4cqw;background:var(--yel);margin-bottom:auto">Начать квиз</button>
+  </section>
+
+ </div>
+ <div class="dots" id="dots"></div>
+</main>
+
+<style>
+#quiz{padding-bottom:48px}
+.panel{background:rgba(255,255,255,.06);border-radius:24px;padding:clamp(20px,4vw,48px)}
+.lobby{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center}
+.lobby h2{font-size:clamp(30px,4.5vw,52px)}
+.lobby p{color:#D9CFF0;font-size:17px}
+.pinbig{background:var(--paper);color:var(--ink);border-radius:20px;padding:22px 28px;text-align:center;box-shadow:0 10px 0 rgba(0,0,0,.25)}
+.pinbig small{font-size:15px;font-weight:600}
+.pinbig b{display:block;font:800 clamp(40px,7vw,72px)/1.05 Rubik,Arial,sans-serif;letter-spacing:.02em}
+.namein{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.namein input{flex:1 1 200px;font-size:17px;padding:12px 16px;border-radius:12px;border:0;min-height:50px}
+.go{background:var(--yel);color:var(--ink);font:700 18px Rubik,Arial,sans-serif;padding:12px 26px;border-radius:12px;min-height:50px;box-shadow:0 6px 0 #B8820A}
+.go:active{transform:translateY(4px);box-shadow:0 2px 0 #B8820A}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-weight:600}
+.timer{width:72px;height:72px;border-radius:50%;background:var(--vio2);display:grid;place-items:center;font:800 28px Rubik,Arial,sans-serif;border:4px solid var(--paper)}
+.qcard{background:var(--paper);color:var(--ink);border-radius:18px;padding:clamp(18px,3vw,32px);margin:16px 0;text-align:center;font:700 clamp(20px,2.6vw,32px)/1.25 Rubik,Arial,sans-serif;text-wrap:balance}
+.bar{height:10px;background:rgba(255,255,255,.15);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--yel);width:100%;transition:width .25s linear}
+.ans{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ab{display:flex;align-items:center;gap:16px;padding:18px 20px;border-radius:14px;color:#FBFAFD;font-size:clamp(16px,1.7vw,20px);font-weight:600;text-align:left;min-height:92px;box-shadow:0 6px 0 rgba(0,0,0,.25);transition:transform .1s,opacity .2s}
+.ab:hover{transform:translateY(-2px)}
+.ab svg{flex:none;width:38px;height:38px}
+.ab.y{color:var(--ink)}
+.ab.dim{opacity:.35}
+.ab.ok{outline:5px solid #FBFAFD;outline-offset:-5px}
+.ab .mk{margin-left:auto;font-size:15px;font-weight:700;white-space:nowrap}
+.fb{margin-top:16px;border-radius:16px;padding:18px 22px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;align-items:center}
+.fb.good{background:var(--grn)}.fb.bad{background:var(--red)}
+.fb h3{font-size:24px}
+.fb p{margin:0;font-size:16px}
+.fb .pts{font:800 30px Rubik,Arial,sans-serif;grid-row:span 2}
+.fb .next{grid-column:1/-1;justify-self:start;margin-top:8px}
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:24px 0}
+.pd{border-radius:16px;padding:18px;text-align:center}
+.pd b{display:block;font:800 clamp(30px,5vw,48px)/1 Rubik,Arial,sans-serif}
+.rev{display:flex;flex-direction:column;gap:10px;margin-top:20px}
+.rv{background:rgba(255,255,255,.08);border-radius:12px;padding:12px 16px;border-left:6px solid var(--grn)}
+.rv.no{border-left-color:var(--red)}
+.rv p{margin:4px 0 0;color:#D9CFF0;font-size:15px}
+.hist{margin-top:14px;font-size:15px;color:#D9CFF0}
+@media(max-width:700px){.lobby{grid-template-columns:1fr}.ans{grid-template-columns:1fr}.ab{min-height:64px}.podium{grid-template-columns:1fr}.fb{grid-template-columns:1fr}.fb .pts{grid-row:auto}}
+</style>
+<main id="quiz" class="wrap" role="tabpanel" aria-labelledby="tab-quiz" hidden>
+ <div class="panel" id="qroot"></div>
+</main>
+
+<footer class="wrap" style="padding:12px 0 28px;font-size:13px;color:#B3A6D6">Материал по действующей редакции Закона «О прокуратуре» (изменения по 15.08.2025) и Конституции РУз 2023 года. Перед экзаменом сверяйтесь с lex.uz.</footer>
+
+<script>
+{
+/* ---------- tabs ---------- */
+const tabD=document.getElementById('tab-deck'),tabQ=document.getElementById('tab-quiz'),deck=document.getElementById('deck'),quiz=document.getElementById('quiz');
+function show(which){const q=which==='quiz';deck.hidden=q;quiz.hidden=!q;tabD.setAttribute('aria-selected',!q);tabQ.setAttribute('aria-selected',q);try{history.replaceState(null,'',q?'#quiz':'#deck')}catch(e){}}
+tabD.onclick=()=>show('deck');tabQ.onclick=()=>show('quiz');
+
+/* ---------- deck ---------- */
+const track=document.getElementById('track'),slides=[...track.children],cnt=document.getElementById('cnt'),dots=document.getElementById('dots');
+dots.innerHTML=slides.map((_,i)=>`<button aria-label="Слайд ${i+1}"></button>`).join('');
+const db=[...dots.children];let cur=0;
+function go(i){i=Math.max(0,Math.min(slides.length-1,i));slides[i].scrollIntoView({behavior:'smooth',block:'nearest',inline:'start'})}
+db.forEach((b,i)=>b.onclick=()=>go(i));
+document.getElementById('prev').onclick=()=>go(cur-1);
+document.getElementById('next').onclick=()=>go(cur+1);
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.6){cur=slides.indexOf(e.target);e.target.classList.add('in');cnt.textContent=`Слайд ${cur+1} из ${slides.length}`;db.forEach((b,j)=>b.setAttribute('aria-current',j===cur))}})},{root:track,threshold:[.6]});
+slides.forEach(s=>io.observe(s));
+document.addEventListener('keydown',e=>{if(deck.hidden||e.target.tagName==='INPUT')return;if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur-1)}});
+document.getElementById('fs').onclick=()=>{try{const p=document.fullscreenElement?document.exitFullscreen():track.requestFullscreen();if(p&&p.catch)p.catch(()=>{})}catch(e){}};
+document.getElementById('toQuiz').onclick=()=>show('quiz');
+
+/* ---------- quiz data ---------- */
+const Q=[
+{q:'В какой главе Конституции 2023 года закреплены положения о прокуратуре?',a:['Глава XXV','Глава XXII','Глава XX','Глава XXVIII'],c:0,e:'Глава XXV «Прокуратура», статьи 143–146.'},
+{q:'Кто назначает Генерального прокурора Республики Узбекистан?',a:['Законодательная палата','Президент с одобрения Сената','Сенат по представлению Верховного суда','Президент единолично'],c:1,e:'Конституция, ст. 109; Закон «О прокуратуре», ст. 12.'},
+{q:'Какой срок полномочий у Генерального прокурора?',a:['4 года','7 лет','5 лет','10 лет'],c:2,e:'Конституция, ст. 144; Закон «О прокуратуре», ст. 11.'},
+{q:'Сколько сроков подряд одно лицо может быть Генеральным прокурором?',a:['Один','Три','Без ограничений','Не более двух'],c:3,e:'Конституция, ст. 144: не более двух сроков подряд.'},
+{q:'Кто назначает прокуроров областей, районов и городов?',a:['Генеральный прокурор','Хокимы','Президент','Кенгаши народных депутатов'],c:0,e:'Конституция, ст. 144.'},
+{q:'Что делает прокурор с членством в политической партии на время полномочий?',a:['Сохраняет его','Приостанавливает его','Может возглавить партию','Передаёт его заместителю'],c:1,e:'Конституция, ст. 145.'},
+{q:'За чем, согласно ст. 143 Конституции, надзирают прокуроры?',a:['За деятельностью судов по существу дел','За выборами в махаллях','За точным и единообразным исполнением законов','За финансовой отчётностью частных компаний'],c:2,e:'Конституция, ст. 143.'},
+{q:'Что из этого НЕ входит в перечень актов прокурорского надзора по ст. 37 Закона?',a:['Протест','Представление','Предостережение','Предписание'],c:3,e:'Ст. 37 называет протест, постановление, представление, заявление и предостережение.'},
+{q:'В какой срок рассматривается протест прокурора?',a:['10 дней','3 дня','15 дней','1 месяц'],c:0,e:'Закон «О прокуратуре», ст. 38.'},
+{q:'В какой срок прокурору письменно сообщают результат рассмотрения протеста?',a:['10 дней','3 дня','24 часа','15 дней'],c:1,e:'Закон «О прокуратуре», ст. 38.'},
+{q:'Протест отклонили. Что дальше может сделать прокурор?',a:['Ничего, решение окончательное','Отменить акт сам','В течение месяца обратиться в суд','Внести новый протест через год'],c:2,e:'Ст. 38: в течение одного месяца прокурор вправе обратиться в суд.'},
+{q:'Что происходит с опротестованным актом, когда прокурор подал заявление в суд?',a:['Он сразу утрачивает силу','Он продолжает действовать','Он передаётся в Сенат','Его действие приостанавливается до решения суда'],c:3,e:'Закон «О прокуратуре», ст. 38.'},
+{q:'В какой срок рассматривается постановление о возбуждении дисциплинарного производства?',a:['15 дней','10 дней','3 дня','2 месяца'],c:0,e:'Закон «О прокуратуре», ст. 39.'},
+{q:'Когда нужно сообщить прокурору о мерах, принятых по представлению?',a:['В течение 3 дней','В течение месяца','В течение года','Сообщать не нужно'],c:1,e:'Ст. 40: представление рассматривается безотлагательно, о мерах сообщают в течение месяца.'},
+{q:'Когда прокурор выносит предостережение?',a:['После вступления приговора в силу','По просьбе работодателя','При достоверных сведениях о готовящихся противоправных действиях','Только в отношении должностных лиц'],c:2,e:'Закон «О прокуратуре», ст. 42.'},
+{q:'По какому акту прокурора государственная пошлина не взимается?',a:['По протесту','По предостережению','По постановлению','По заявлению в суд'],c:3,e:'Закон «О прокуратуре», ст. 41.'},
+{q:'Что запрещено прокурору при надзоре за исполнением законов?',a:['Прямо вмешиваться в хозяйственную деятельность','Требовать документы','Получать объяснения','Входить в помещения по удостоверению'],c:0,e:'Ст. 23: нельзя вмешиваться в хозяйственную деятельность и подменять органы управления и контроля.'},
+{q:'Когда прокурор сам предъявляет иск в суд в защиту гражданина?',a:['Всегда, по любой жалобе','Если гражданин не может защитить себя сам, например по здоровью или возрасту','Только по делам о налогах','Только с согласия хокима'],c:1,e:'Закон «О прокуратуре», ст. 26.'},
+{q:'Каков общий срок рассмотрения заявления или жалобы по Закону «Об обращениях физических и юридических лиц»?',a:['5 дней','30 дней в любом случае','15 дней','3 месяца'],c:2,e:'Ст. 28 Закона: 15 дней, при дополнительной проверке до 1 месяца.'},
+{q:'Какой указ утвердил Стратегию «Цифровая прокуратура-2030»?',a:['УП-60 от 28.01.2022','ПП-5 от 10.01.2023','УП-158 от 11.09.2023','УП-204 от 03.11.2025'],c:3,e:'Указ Президента УП-204 от 3 ноября 2025 года.'}
+];
+const COL=['r','b','y','gr'];
+const SH=[
+'<svg viewBox="0 0 40 40" aria-hidden="true"><polygon points="20,4 38,36 2,36" fill="#FBFAFD"/></svg>',
+'<svg viewBox="0 0 40 40" aria-hidden="true"><polygon points="20,2 38,20 20,38 2,20" fill="#FBFAFD"/></svg>',
+'<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="#2B1055"/></svg>',
+'<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="4" width="32" height="32" fill="#FBFAFD"/></svg>'];
+const LIMIT=25;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const root=document.getElementById('qroot');
+let st={},tick=null;
+function load(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+function lobby(){
+ clearInterval(tick);
+ const best=load('pk-best',null),name=load('pk-name','');
+ root.innerHTML=`<div class="lobby">
+  <div><h2>Квиз: прокурорский надзор в Узбекистане</h2>
+   <p>20 вопросов по Конституции и Закону «О прокуратуре». На каждый вопрос ${LIMIT} секунд. Чем быстрее верный ответ, тем больше очков, а серия верных ответов даёт бонус.</p>
+   <div class="namein"><label for="nm" style="position:absolute;left:-9999px">Ваше имя</label><input id="nm" placeholder="Ваше имя" maxlength="30" value="${esc(name)}"><button class="go" id="start">Играть</button></div>
+   <div class="namein"><label style="display:flex;gap:8px;align-items:center;font-size:15px;color:#D9CFF0"><input type="checkbox" id="mix" checked style="width:20px;height:20px"> Перемешать вопросы</label></div>
+   ${best?`<p class="hist">Лучший результат на этом устройстве: ${esc(best.name)}, ${best.score} очков (${best.right}/20)</p>`:''}
+  </div>
+  <div class="pinbig"><small>PIN игры</small><b>143·146</b><small>Конституция РУз, глава XXV</small></div>
+ </div>`;
+ document.getElementById('start').onclick=()=>{const n=document.getElementById('nm').value.trim()||'Игрок';save('pk-name',n);begin(n,document.getElementById('mix').checked)};
+ document.getElementById('nm').onkeydown=e=>{if(e.key==='Enter')document.getElementById('start').click()};
+}
+function begin(name,mix){st={name,list:mix?shuffle(Q):Q.slice(),i:0,score:0,streak:0,log:[]};ask()}
+function ask(){
+ const it=st.list[st.i];st.t0=performance.now();st.done=false;
+ root.innerHTML=`<div class="qhead"><span>Вопрос ${st.i+1} из ${st.list.length}</span><span>${esc(st.name)} · ${st.score} очков${st.streak>1?` · серия ${st.streak}`:''}</span><div class="timer" id="tm">${LIMIT}</div></div>
+  <div class="qcard">${esc(it.q)}</div>
+  <div class="bar"><i id="br"></i></div>
+  <div class="ans" style="margin-top:16px">${it.a.map((a,k)=>`<button class="ab ${COL[k]}" data-k="${k}">${SH[k]}<span>${esc(a)}</span></button>`).join('')}</div>
+  <div id="fbx"></div>`;
+ root.querySelectorAll('.ab').forEach(b=>b.onclick=()=>pick(+b.dataset.k));
+ const tm=document.getElementById('tm'),br=document.getElementById('br');
+ clearInterval(tick);
+ tick=setInterval(()=>{const el=(performance.now()-st.t0)/1000,left=Math.max(0,LIMIT-el);tm.textContent=Math.ceil(left);br.style.width=(left/LIMIT*100)+'%';if(left<=0)pick(-1)},200);
+ root.scrollIntoView({block:'start',behavior:'smooth'});
+}
+function pick(k){
+ if(st.done)return;st.done=true;clearInterval(tick);
+ const it=st.list[st.i],el=Math.min(LIMIT,(performance.now()-st.t0)/1000),ok=k===it.c;
+ let pts=0;
+ if(ok){st.streak++;pts=Math.round(1000*(1-el/LIMIT/2))+Math.min(500,(st.streak-1)*100)}else st.streak=0;
+ st.score+=pts;st.log.push({q:it.q,ok,right:it.a[it.c],mine:k<0?'нет ответа':it.a[k],e:it.e});
+ root.querySelectorAll('.ab').forEach(b=>{const j=+b.dataset.k;b.disabled=true;if(j===it.c){b.classList.add('ok');b.insertAdjacentHTML('beforeend','<span class="mk">верно</span>')}else b.classList.add('dim')});
+ const last=st.i===st.list.length-1;
+ document.getElementById('fbx').innerHTML=`<div class="fb ${ok?'good':'bad'}"><h3>${ok?'Верно!':(k<0?'Время вышло':'Неверно')}</h3><span class="pts">+${pts}</span><p>${esc(it.e)}</p><button class="go next" id="nx">${last?'Итоги':'Дальше'}</button></div>`;
+ const nx=document.getElementById('nx');nx.focus({preventScroll:true});
+ nx.onclick=()=>{if(last)finish();else{st.i++;ask()}};
+}
+function finish(){
+ const right=st.log.filter(x=>x.ok).length,best=load('pk-best',null);
+ if(!best||st.score>best.score)save('pk-best',{name:st.name,score:st.score,right});
+ const grade=right>=18?'Готов к экзамену':right>=14?'Хороший уровень':right>=10?'Стоит повторить акты надзора':'Пройдите презентацию ещё раз';
+ root.innerHTML=`<h2 style="font-size:clamp(28px,4vw,46px)">${esc(st.name)}, игра окончена</h2>
+  <p style="color:#D9CFF0;font-size:18px;margin:8px 0 0">${grade}</p>
+  <div class="podium">
+   <div class="pd" style="background:var(--blue)"><b>${st.score}</b>очков</div>
+   <div class="pd" style="background:var(--grn)"><b>${right}/${st.log.length}</b>верных ответов</div>
+   <div class="pd" style="background:var(--yel);color:var(--ink)"><b>${Math.round(right/st.log.length*100)}%</b>точность</div>
+  </div>
+  <div style="display:flex;gap:12px;flex-wrap:wrap"><button class="go" id="again">Сыграть ещё</button><button class="go" id="copy" style="background:var(--paper);box-shadow:0 6px 0 #B3A6D6">Скопировать результат</button><button class="go" id="slides" style="background:var(--paper);box-shadow:0 6px 0 #B3A6D6">К презентации</button></div>
+  <h3 style="margin-top:28px;font-size:22px">Разбор ответов</h3>
+  <div class="rev">${st.log.map((x,i)=>`<div class="rv ${x.ok?'':'no'}"><b>${i+1}. ${esc(x.q)}</b><p>${x.ok?'Верно':'Ваш ответ: '+esc(x.mine)+'. Правильно: '+esc(x.right)}. ${esc(x.e)}</p></div>`).join('')}</div>`;
+ document.getElementById('again').onclick=lobby;
+ document.getElementById('slides').onclick=()=>show('deck');
+ document.getElementById('copy').onclick=e=>{const t=`Квиз «Прокурорский надзор РУз»: ${st.name}, ${st.score} очков, ${right}/${st.log.length} верных.`;navigator.clipboard.writeText(t).then(()=>e.target.textContent='Скопировано').catch(()=>e.target.textContent=t)};
+}
+lobby();
+if(location.hash==='#quiz')show('quiz');
+}
+</script>
+</body>
+</html>
