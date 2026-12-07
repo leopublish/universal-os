@@ -53,6 +53,7 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--yel);outline-of
   <button role="tab" id="tab-deck" aria-selected="true">Презентация</button>
   <button role="tab" id="tab-quiz" aria-selected="false">Квиз</button>
  </nav>
+ <a href="live.html" style="background:var(--yel);color:var(--ink);font:700 16px Rubik,Arial,sans-serif;padding:12px 18px;border-radius:12px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center">Live с группой</a>
 </header>
 
 <style>
@@ -414,6 +415,7 @@ function lobby(){
    <p>20 вопросов по Конституции и Закону «О прокуратуре». На каждый вопрос ${LIMIT} секунд. Чем быстрее верный ответ, тем больше очков, а серия верных ответов даёт бонус.</p>
    <div class="namein"><label for="nm" style="position:absolute;left:-9999px">Ваше имя</label><input id="nm" placeholder="Ваше имя" maxlength="30" value="${esc(name)}"><button class="go" id="start">Играть</button></div>
    <div class="namein"><label style="display:flex;gap:8px;align-items:center;font-size:15px;color:#D9CFF0"><input type="checkbox" id="mix" checked style="width:20px;height:20px"> Перемешать вопросы</label></div>
+   <p class="hist">Играете всей группой? Откройте <a href="live.html" style="color:var(--yel);font-weight:700">Live-режим</a>: на экране появится QR-код, студенты подключаются с телефонов.</p>
    ${best?`<p class="hist">Лучший результат на этом устройстве: ${esc(best.name)}, ${best.score} очков (${best.right}/20)</p>`:''}
   </div>
   <div class="pinbig"><small>PIN игры</small><b>143·146</b><small>Конституция РУз, глава XXV</small></div>
