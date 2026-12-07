@@ -214,6 +214,38 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:4px solid var(-
 .pstep .a{font:700 1.1cqw Rubik,Arial,sans-serif;color:var(--blue)}
 .pstep p{font-size:1.22cqw}
 
+/* hierarchy slide */
+.hgrid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:2cqw;flex:1;align-items:start}
+.hier{display:flex;flex-direction:column;gap:.5cqw}
+.hlvl{display:grid;grid-template-columns:7.5cqw minmax(0,1fr);gap:1cqw;align-items:center}
+.hlab{font:700 1.05cqw/1.2 Rubik,Arial,sans-serif;color:var(--mute);text-align:right}
+.hlab b{display:block;font-size:1.9cqw;color:var(--ink)}
+.hrow{display:flex;gap:.8cqw;flex-wrap:wrap;align-items:stretch}
+.hn{border-radius:.9cqw;padding:.9cqw 1.2cqw;font:700 1.25cqw/1.2 Rubik,Arial,sans-serif;text-align:left;border:2px solid transparent;transition:transform .15s,box-shadow .2s,outline-color .2s;outline:.3cqw solid transparent;outline-offset:2px}
+.hn small{display:block;font:600 .95cqw Inter,Arial,sans-serif;opacity:.85;margin-top:.2cqw}
+.hn:hover{transform:translateY(-3px)}
+.hn[aria-pressed=true]{outline-color:var(--ink);box-shadow:0 .4cqw 0 rgba(43,16,85,.3)}
+.hn.top{background:var(--ink);color:var(--paper);flex:1}
+.hn.l2{background:var(--blue);color:#FBFAFD;flex:1}
+.hn.l3{background:var(--grn);color:#FBFAFD;flex:1}
+.hn.att{background:var(--card);color:var(--ink);border:2px dashed #B9A9DC;flex:1;font-size:1.1cqw}
+.hside{display:flex;gap:.6cqw;padding:.6cqw;border-radius:1cqw;background:#EEE8F8;margin-left:8.5cqw}
+.hside .cap{font:600 .95cqw Inter,Arial,sans-serif;color:var(--mute);writing-mode:vertical-rl;transform:rotate(180deg);text-align:center}
+.harr{margin-left:8.5cqw;display:flex;align-items:center;gap:.6cqw;font:600 1cqw Inter,Arial,sans-serif;color:var(--mute);height:2cqw}
+.harr i{width:.3cqw;height:100%;background:var(--line);position:relative}
+.harr i::after{content:"";position:absolute;left:50%;bottom:-.3cqw;transform:translateX(-50%);border:.6cqw solid transparent;border-top-color:#B9A9DC;border-bottom:0}
+.hinfo h3{margin-bottom:.6cqw}
+.hinfo .dl{gap:.5cqw 1cqw}
+.hprin{display:flex;gap:.6cqw;flex-wrap:wrap;align-items:center;font-size:1.2cqw;color:var(--soft)}
+.hprin span{background:#EAE3F6;color:var(--ink);border-radius:99px;padding:.35cqw 1cqw;font:600 1.1cqw Rubik,Arial,sans-serif}
+@media(max-width:760px){
+ .hgrid{grid-template-columns:1fr}.hlvl{grid-template-columns:1fr;gap:6px}.hlab{text-align:left;font-size:12px}.hlab b{display:inline;font-size:14px;margin-right:6px}
+ .hn{font-size:14px;padding:10px 12px;border-radius:10px;flex:1 1 calc(50% - 8px)!important}
+ .hn.top,.hn.l3{flex-basis:100%!important}.hn small{font-size:11.5px}.hn.att{font-size:13px}
+ .hside,.harr{margin-left:0}.hside{flex-wrap:wrap}.hside .cap{writing-mode:horizontal-tb;transform:none;width:100%;text-align:left;font-size:12px}
+ .harr{font-size:12px;height:22px}.harr i{width:3px}.harr i::after{border-width:6px;bottom:-4px}
+ .hprin,.hprin span{font-size:13px}.hprin span{padding:4px 10px}
+}
 .dots{display:flex;gap:6px;justify-content:center;margin-top:14px;flex-wrap:wrap}
 .dots button{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.3);padding:0}
 .dots button[aria-current=true]{background:var(--yel);width:28px;border-radius:6px}
@@ -327,20 +359,16 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:4px solid var(-
  <span class="ft">Конституция, ст. 109, 144; Закон «О прокуратуре», ст. 11–14</span>
 </section>
 
-<!-- 6 SYSTEM + PRINCIPLES -->
-<section class="sl" data-t="Система органов и принципы">
- <span class="eye" data-a>Ст. 5, 10–19 Закона</span>
- <h2 data-a style="--d:1">Система органов и пять принципов</h2>
- <div style="display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:2cqw;flex:1;align-items:start" class="orow">
-  <div class="org" id="org" data-a style="--d:2"></div>
-  <div style="display:flex;flex-direction:column;gap:1.1cqw">
-   <div class="panel" id="orgp"></div>
-   <div style="display:flex;gap:.7cqw;flex-wrap:wrap" id="princ"></div>
-   <div class="panel" id="princp" style="border-left-color:var(--yel)"></div>
-  </div>
+<!-- 6 HIERARCHY -->
+<section class="sl" data-t="Иерархия органов прокуратуры">
+ <span class="eye" data-a>Конституция, ст. 144 · Закон, ст. 5, 10–19</span>
+ <h2 data-a style="--d:1">Иерархия органов прокуратуры</h2>
+ <div class="hgrid orow">
+  <div class="hier" id="hier" data-a style="--d:2"></div>
+  <div class="panel hinfo" id="hinfo"></div>
  </div>
- <p class="hint" data-a style="--d:3">Нажимайте на звенья схемы и на принципы</p>
- <span class="ft">Закон «О прокуратуре», ст. 5, 6, 10–19</span>
+ <div class="hprin" data-a style="--d:4"><b>Принципы (ст. 5):</b><span>единство</span><span>централизация</span><span>законность</span><span>независимость</span><span>гласность</span></div>
+ <span class="ft">Нижестоящие прокуроры подчиняются вышестоящим и Генеральному прокурору. Срок полномочий прокуроров всех уровней 5 лет (ст. 144 Конституции)</span>
 </section>
 
 <!-- 7 LAWS SUPERVISION -->
@@ -528,28 +556,28 @@ function tSel(i){[...tl.children].forEach((b,j)=>b.setAttribute('aria-pressed',j
 /* ---------- flip ---------- */
 document.querySelectorAll('.flip').forEach(f=>f.onclick=()=>f.setAttribute('aria-pressed',f.getAttribute('aria-pressed')!=='true'));
 
-/* ---------- org ---------- */
-const ORG={
- gp:['Генеральная прокуратура','Центр единой централизованной системы. Её возглавляет Генеральный прокурор, которого назначает Президент с одобрения Сената. Генпрокурор издаёт обязательные для всех прокуроров приказы и указания.'],
- kk:['Прокуратура Республики Каракалпакстан','Прокурора Каракалпакстана назначает Жокаргы Кенес по согласованию с Генеральным прокурором. Срок полномочий 5 лет.'],
- obl:['Прокуратуры областей и г. Ташкента','Областных прокуроров и прокурора Ташкента назначает Генеральный прокурор. Они руководят прокуратурами районов и городов своей территории.'],
- ray:['Прокуратуры районов и городов','Ближе всего к людям: здесь ведут личный приём, рассматривают большую часть жалоб и проверяют местные органы и хокимов.'],
- spec:['Военные и транспортные прокуратуры','Специализированные прокуратуры, приравненные к территориальным. Военная прокуратура надзирает за законностью в Вооружённых силах (ст. 4).'],
- dep:['Департамент по борьбе с экономическими преступлениями','Создан при Генпрокуратуре (ст. 18), имеет территориальные подразделения. Руководителя назначает Президент по представлению Генпрокурора.'],
- bpi:['Бюро принудительного исполнения','Создано при Генпрокуратуре (ст. 18-1). Директор Бюро одновременно является Главным государственным исполнителем.'],
- kol:['Коллегии органов прокуратуры','Совещательные органы (ст. 19). Обсуждают состояние законности, кадры и исполнение приказов. Состав коллегии Генпрокуратуры утверждает Президент.']};
-const org=$('#org');
-const on=(k,cls='')=>`<button class="onode ${cls}" data-k="${k}">${ORG[k][0].replace('Прокуратуры ','').replace('Прокуратура ','')}</button>`;
-org.innerHTML=`<div class="lvl">${on('gp')}</div><div class="vline"></div><div class="lvl">${on('dep')}${on('bpi')}${on('kol')}</div><div class="vline"></div><div class="lvl">${on('kk')}${on('obl')}${on('spec')}</div><div class="vline"></div><div class="lvl">${on('ray')}</div>`;
-function oSel(k){org.querySelectorAll('.onode').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));$('#orgp').innerHTML=`<h3 style="margin-bottom:.5cqw">${esc(ORG[k][0])}</h3><p>${esc(ORG[k][1])}</p>`}
-org.querySelectorAll('.onode').forEach(b=>b.onclick=()=>oSel(b.dataset.k));oSel('gp');
-
-/* ---------- principles ---------- */
-const PR=[['Единство','Все органы прокуратуры составляют одну систему с общими задачами и правилами.'],['Централизация','Нижестоящие прокуроры подчиняются вышестоящим и Генпрокурору. Вышестоящий прокурор даёт обязательные указания и может отменить решение подчинённого.'],['Законность','Прокурор сам действует строго по закону. Его требования обязательны, а обжалование их не приостанавливает (ст. 6).'],['Независимость','Вмешательство других органов, должностных лиц, партий и СМИ в работу прокурора запрещено. Членство в партиях приостанавливается.'],['Гласность','Прокуроры ежегодно отчитываются перед Жокаргы Кенесом и местными Кенгашами и регулярно информируют население, если это не нарушает права людей и охраняемую законом тайну.']];
-const pc=$('#princ');
-pc.innerHTML=PR.map((p,i)=>`<button class="chip" data-i="${i}" aria-pressed="${i===0}">${p[0]}</button>`).join('');
-function pSel(i){[...pc.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));$('#princp').innerHTML=`<h3 style="margin-bottom:.4cqw">${PR[i][0]}</h3><p>${esc(PR[i][1])}</p>`}
-[...pc.children].forEach(b=>b.onclick=()=>pSel(+b.dataset.i));pSel(0);
+/* ---------- hierarchy ---------- */
+const HI={
+ gp:{n:'Генеральная прокуратура',head:'Генеральный прокурор',app:'Президент с одобрения Сената (ст. 109 Конституции, ст. 12 Закона)',sub:'Подотчётен Президенту и Сенату (ст. 14)',d:'Вершина единой централизованной системы. Генпрокурор издаёт приказы и указания, обязательные для всех прокуроров, назначает областных, районных и городских прокуроров и может отменить решение любого нижестоящего прокурора.'},
+ dep:{n:'Департамент по борьбе с экономическими преступлениями',head:'Руководитель Департамента',app:'Президент по представлению Генпрокурора (ст. 18)',sub:'Создан при Генеральной прокуратуре, имеет территориальные подразделения',d:'Работает при Генпрокуратуре, а не как отдельная ступень иерархии. Специализируется на экономических преступлениях.'},
+ bpi:{n:'Бюро принудительного исполнения',head:'Директор Бюро, он же Главный государственный исполнитель',app:'Порядок установлен ст. 18-1',sub:'Создано при Генеральной прокуратуре, имеет территориальные подразделения',d:'Подразделение при Генпрокуратуре, которое занимается принудительным исполнением.'},
+ kol:{n:'Коллегия Генеральной прокуратуры',head:'Председатель: Генеральный прокурор',app:'Состав утверждает Президент (ст. 19)',sub:'Совещательный орган',d:'Обсуждает состояние законности, преступности, кадры и исполнение приказов. Решения коллегии проводятся в жизнь приказами Генпрокурора.'},
+ kk:{n:'Прокуратура Республики Каракалпакстан',head:'Прокурор Республики Каракалпакстан',app:'Жокаргы Кенес по согласованию с Генпрокурором (ст. 144 Конституции)',sub:'Подчиняется Генеральному прокурору',d:'Руководит районными и городскими прокуратурами на территории Каракалпакстана. Ежегодно отчитывается перед Жокаргы Кенесом (ст. 5).'},
+ obl:{n:'Прокуратуры областей',head:'Прокурор области',app:'Генеральный прокурор (ст. 144 Конституции)',sub:'Подчиняются Генеральному прокурору',d:'Руководят прокуратурами районов и городов своей области, могут дать им обязательные указания и отменить их незаконные решения. Отчитываются перед областными Кенгашами.'},
+ tsh:{n:'Прокуратура города Ташкента',head:'Прокурор города Ташкента',app:'Генеральный прокурор (ст. 144 Конституции)',sub:'Подчиняется Генеральному прокурору',d:'Работает на уровне области. Руководит районными прокуратурами столицы.'},
+ spec:{n:'Военная и транспортная прокуратуры',head:'Военный прокурор, транспортный прокурор',app:'Порядок установлен Законом «О прокуратуре»',sub:'Подчиняются Генеральному прокурору',d:'Специализированные прокуратуры. Военная надзирает за законностью в Вооружённых силах и воинских подразделениях (ст. 4).'},
+ ray:{n:'Прокуратуры районов и городов',head:'Прокурор района, города',app:'Генеральный прокурор (ст. 144 Конституции)',sub:'Подчиняются прокурору области, Каракалпакстана или Ташкента',d:'Нижняя ступень и ближайшая к людям. Здесь ведут личный приём, рассматривают большую часть жалоб и проверяют местные органы и хокимов. Решение районного прокурора обжалуют вышестоящему (ст. 7).'}};
+const hb=(k,cls,sub)=>`<button class="hn ${cls}" data-k="${k}">${HI[k].n}${sub?`<small>${sub}</small>`:''}</button>`;
+$('#hier').innerHTML=`
+ <div class="hlvl"><span class="hlab"><b>1</b>Центр</span><div class="hrow">${hb('gp','top','Генеральный прокурор · 5 лет, не более 2 сроков подряд')}</div></div>
+ <div class="hside"><span class="cap">при Генпрокуратуре</span>${hb('dep','att')}${hb('bpi','att')}${hb('kol','att')}</div>
+ <div class="harr"><i></i>подчиняются</div>
+ <div class="hlvl"><span class="hlab"><b>2</b>Регионы</span><div class="hrow">${hb('kk','l2')}${hb('obl','l2','12 областей')}${hb('tsh','l2')}${hb('spec','l2')}</div></div>
+ <div class="harr"><i></i>подчиняются</div>
+ <div class="hlvl"><span class="hlab"><b>3</b>На местах</span><div class="hrow">${hb('ray','l3','личный приём и большая часть жалоб')}</div></div>`;
+function hSel(k){const h=HI[k];$('#hier').querySelectorAll('.hn').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
+ const p=$('#hinfo');p.innerHTML=`<h3>${esc(h.n)}</h3><dl class="dl"><dt>Возглавляет</dt><dd>${esc(h.head)}</dd><dt>Назначает</dt><dd>${esc(h.app)}</dd><dt>Подчинение</dt><dd>${esc(h.sub)}</dd></dl><p style="margin-top:.8cqw">${esc(h.d)}</p>`;p.style.animation='none';void p.offsetWidth;p.style.animation=''}
+$('#hier').querySelectorAll('.hn').forEach(b=>b.onclick=()=>hSel(b.dataset.k));hSel('gp');
 
 /* ---------- tools ---------- */
 const TOOLS=[['Вход в помещения','Беспрепятственно входит на территорию и в помещения, предъявив служебное удостоверение.','r','Прокурор района приходит в хокимият по жалобе жителей. Охрана не вправе его не пустить.'],['Доступ к документам','Знакомится с документами и материалами. Требования прокурора обязательны (ст. 6).','b','Запрашивает журнал выдачи разрешений на строительство за последний год.'],['Проверки','Проверяет исполнение законов по жалобам и иным сведениям о нарушениях (ст. 21).','y','По жалобе родителей проверяет, как школа тратит деньги на питание детей.'],['Истребование актов','Требует решения, распоряжения и приказы, чтобы сверить их с законом.','gr','Требует копию распоряжения хокима об изъятии участка и сверяет её с Земельным кодексом.'],['Ревизии и проверки','Требует от руководителей и контролирующих органов провести ревизии.','b','Поручает финансовому органу провести ревизию расходов районной больницы.'],['Объяснения','Получает устные и письменные объяснения от должностных лиц и граждан.','r','Берёт письменное объяснение у начальника отдела, почему месяц не рассматривались обращения.']];
