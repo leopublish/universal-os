@@ -3,7 +3,7 @@ const C=window.APP_CONFIG, API=window.API;
 const $=(s,r=document)=>r.querySelector(s);
 const app=$('#app');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const L='ABCD';
+const L='ABCDE';
 let ME=null, DATA=null, CATS=null, PROG=null;
 
 $('#brandName').textContent=C.brand;
@@ -34,7 +34,7 @@ const fmtDate=t=>t?new Date(t).toLocaleDateString('ru-RU'):'—';
 function loadData(){
   if(DATA) return Promise.resolve(DATA);
   return new Promise((res,rej)=>{
-    const s=document.createElement('script');s.src='data.js?v=3';
+    const s=document.createElement('script');s.src='data.js?v=4';
     s.onload=()=>{DATA=window.QUIZ_DATA;CATS=window.QUIZ_CATS||[];DATA.forEach(p=>p.qs.forEach((q,i)=>{q.gid=p.id+':'+i;q.part=p}));CATS.forEach(c=>c.points.forEach(pt=>pt.gids.forEach(g=>{const q=byGid(g);if(q){q.cat=c;q.pt=pt}})));res(DATA)};
     s.onerror=()=>rej(new Error('Саволлар юкланмади. Интернетни текширинг.'));
     document.body.appendChild(s);
@@ -92,6 +92,7 @@ function viewAuth(mode='login'){
         ${mode==='reg'?`<div class="field"><label for="f-name">Исм-шариф</label><input id="f-name" autocomplete="name" required></div>`:''}
         <div class="field"><label for="f-login">Логин (телефон ёки ном)</label><input id="f-login" autocomplete="username" required></div>
         <div class="field"><label for="f-pass">Парол</label><input id="f-pass" type="password" autocomplete="${mode==='reg'?'new-password':'current-password'}" required></div>
+        ${mode==='reg'?`<label class="check"><input type="checkbox" id="f-agree"><span><a href="#/offer" target="_blank">Оммавий оферта</a> ва <a href="#/rules" target="_blank">Фойдаланиш қоидалари</a> билан танишдим, уларга розиман</span></label>`:''}
         <p class="err" id="authErr"></p>
         <button class="btn" style="width:100%" type="submit">${mode==='reg'?'Аккаунт яратиш':'Кириш'}</button>
         <p class="muted" style="font-size:13px;margin:14px 0 0">Аккаунт биринчи кирилган қурилмага боғланади. Логинни бошқага бериб бўлмайди.</p>
@@ -104,11 +105,23 @@ function viewAuth(mode='login'){
     e.preventDefault(); const err=$('#authErr'); err.textContent='';
     try{
       const d={login:$('#f-login').value,password:$('#f-pass').value,name:$('#f-name')?.value};
+      if(mode==='reg'&&!$('#f-agree').checked){err.textContent='Рўйхатдан ўтиш учун оферта ва қоидаларга розилик белгисини қўйинг.';return}
       if(mode!=='reg'&&await isAdmin(d.login,d.password)){sessionStorage.setItem('tt_admin','1');location.hash='#/admin';return}
       ME=mode==='reg'?await API.register(d):await API.login(d);
       ME=await API.me(); toast(mode==='reg'?'Аккаунт яратилди':'Хуш келибсиз'); route();
     }catch(x){err.textContent=x.message}
   };
+}
+
+/* ---------- legal docs ---------- */
+function viewDoc(k){
+  const d=(window.LEGAL_DOCS||{})[k]; if(!d){location.hash='#/';return}
+  paint(`<article class="doc panel">
+    <nav class="crumbs"><a href="#/">Бош саҳифа</a><span>/</span><span>${esc(d.title)}</span></nav>
+    <h1>${esc(d.title)}</h1><p class="muted">${esc(d.sub)}</p>
+    <div class="doc-body">${d.body}</div>
+    <p class="muted" style="margin-top:28px">${k==='rules'?'<a href="#/offer">Оммавий офертани ўқиш</a>':'<a href="#/rules">Фойдаланиш қоидаларини ўқиш</a>'}</p>
+  </article>`);
 }
 
 /* ---------- account / payment ---------- */
@@ -222,12 +235,12 @@ function viewHome(){
 function tabHtml(t,st){
   if(t==='files') return `<div class="parts">${DATA.map(p=>{const s=partStats(p);return `
     <a class="part" href="#/part/${p.id}">
-      <div><h3>${esc(p.title)}</h3><div class="src">${esc(p.src)}</div></div>
+      <div><h3>${esc(p.title)}</h3><div class="src">${p.qs.length} та савол</div></div>
       <div class="nums">${s.ok+s.bad}/${s.total} · <span style="color:var(--ok)">${s.ok}</span> / <span style="color:var(--bad)">${s.bad}</span></div>
       ${meter(s)}
     </a>`}).join('')}</div>`;
   if(t==='quick') return `<div class="quick">
-    <a class="qcard" href="#/mix"><b>Аралаш 30 та савол</b><span>Барча йўналишлардан тасодифий, аввал ечилмаганлари.</span></a>
+    <a class="qcard" href="#/mix"><b>Тасодифий 30 та савол</b><span>Барча йўналишлардан тасодифий, аввал ечилмаганлари.</span></a>
     <a class="qcard" href="#/mistakes"><b>Хатолар устида ишлаш</b><span>${st.bad} та хато жавобни қайта ечиш.</span></a>
   </div>`;
   return `<div class="cats">${CATS.map(c=>{const s=gStats(catGids(c));const p=s.total?(s.ok+s.bad)*100/s.total:0;
@@ -266,7 +279,7 @@ function startSession(kind,arg,arg2){
     S={kind,id:arg+'/'+arg2,title:`${c.title} · ${pt.n}-пункт`,sub:pt.label,gids:pt.gids.slice(),i:firstOpen(pt.gids),cat:c,pt};}
   else if(kind==='mix'){const all=DATA.flatMap(p=>p.qs);const un=all.filter(q=>PROG.ans[q.gid]===undefined);
     const pool=(un.length>=30?un:all).slice();for(let i=pool.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[pool[i],pool[j]]=[pool[j],pool[i]]}
-    S={kind,id:'mix',title:'Аралаш 30 та савол',gids:pool.slice(0,30).map(q=>q.gid),i:0,local:{}};}
+    S={kind,id:'mix',title:'Тасодифий 30 та савол',gids:pool.slice(0,30).map(q=>q.gid),i:0,local:{}};}
   else if(kind==='mistakes'){const g=DATA.flatMap(p=>p.qs).filter(q=>PROG.ans[q.gid]!==undefined&&PROG.ans[q.gid]!==q.a).map(q=>q.gid);
     S={kind,id:'mistakes',title:'Хатолар устида ишлаш',gids:g,i:0,local:{}};}
   return true;
@@ -340,7 +353,7 @@ function verdict(q,c,ord){
 function next(){ if(S.i<S.gids.length-1){S.i++;viewQuiz('fwd');window.scrollTo({top:0,behavior:'smooth'})} else viewResult() }
 document.addEventListener('keydown',e=>{
   if(!S||!location.hash.match(/^#\/(part|pt|mix|mistakes)/)||e.target.matches('input,textarea'))return;
-  const map={'1':0,'2':1,'3':2,'4':3,a:0,b:1,c:2,d:3,'а':0,'в':1,'с':2};
+  const map={'1':0,'2':1,'3':2,'4':3,'5':4,a:0,b:1,c:2,d:3,e:4,'а':0,'в':1,'с':2};
   const k=e.key.toLowerCase();
   if(k in map){const btns=[...app.querySelectorAll('.opt')];const b=btns[map[k]];if(b&&!b.disabled)b.click()}
   else if(e.key==='Enter'||e.key==='ArrowRight'){if(app.querySelector('.verdict'))next()}
@@ -428,6 +441,7 @@ async function viewAdmin(){
 async function route(){
   const h=location.hash||'#/';
   window.scrollTo(0,0);
+  if(h.startsWith('#/rules')||h.startsWith('#/offer')){ME=await API.me();renderBar();return viewDoc(h.slice(2,7)==='rules'?'rules':'offer')}
   if(h.startsWith('#/admin')){ME=await API.me();renderBar();return viewAdmin()}
   ME=await API.me(); renderBar();
   if(!ME){S=null;return viewAuth()}
