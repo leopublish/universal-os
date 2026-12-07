@@ -15,6 +15,7 @@ const IC={
   moon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>',
   sun:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg>'
 };
+(function(){const t=window.Telegram&&Telegram.WebApp;if(t&&t.initData){t.ready();t.expand();if(!localStorage.getItem('tt_theme'))document.documentElement.dataset.theme=t.colorScheme==='dark'?'dark':'light'}})();
 const theme=()=>document.documentElement.dataset.theme||'light';
 function setTheme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem('tt_theme',t)}catch(e){};const m=document.querySelector('meta[name=theme-color]');m&&(m.content=t==='dark'?'#0E1730':'#16244A');renderBar()}
 document.addEventListener('pointerdown',e=>{const b=e.target.closest('.btn');if(!b||b.disabled)return;const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height),sp=document.createElement('span');sp.className='ripple';sp.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;b.appendChild(sp);setTimeout(()=>sp.remove(),600)});
@@ -33,11 +34,8 @@ const fmtDate=t=>t?new Date(t).toLocaleDateString('ru-RU'):'—';
 /* ---------- data ---------- */
 function loadData(){
   if(DATA) return Promise.resolve(DATA);
-  return new Promise((res,rej)=>{
-    const s=document.createElement('script');s.src='data.js?v=4';
-    s.onload=()=>{DATA=window.QUIZ_DATA;CATS=window.QUIZ_CATS||[];DATA.forEach(p=>p.qs.forEach((q,i)=>{q.gid=p.id+':'+i;q.part=p}));CATS.forEach(c=>c.points.forEach(pt=>pt.gids.forEach(g=>{const q=byGid(g);if(q){q.cat=c;q.pt=pt}})));res(DATA)};
-    s.onerror=()=>rej(new Error('Саволлар юкланмади. Интернетни текширинг.'));
-    document.body.appendChild(s);
+  return API.quiz().then(Q=>{
+    {DATA=Q.data;CATS=Q.cats||[];DATA.forEach(p=>p.qs.forEach((q,i)=>{q.gid=p.id+':'+i;q.part=p}));CATS.forEach(c=>c.points.forEach(pt=>pt.gids.forEach(g=>{const q=byGid(g);if(q){q.cat=c;q.pt=pt}})));return DATA}
   });
 }
 const byGid=gid=>{const [p,i]=gid.split(':');const part=DATA.find(x=>x.id===p);return part&&part.qs[+i]};
@@ -104,9 +102,9 @@ function viewAuth(mode='login'){
   $('#authForm').onsubmit=async e=>{
     e.preventDefault(); const err=$('#authErr'); err.textContent='';
     try{
-      const d={login:$('#f-login').value,password:$('#f-pass').value,name:$('#f-name')?.value};
+      const d={login:$('#f-login').value,password:$('#f-pass').value,name:$('#f-name')?.value,consent:!!$('#f-agree')?.checked};
       if(mode==='reg'&&!$('#f-agree').checked){err.textContent='Рўйхатдан ўтиш учун оферта ва қоидаларга розилик белгисини қўйинг.';return}
-      if(mode!=='reg'&&await isAdmin(d.login,d.password)){sessionStorage.setItem('tt_admin','1');location.hash='#/admin';return}
+      if(mode!=='reg'){try{await API.adminLogin(d.login,d.password);location.hash='#/admin';return}catch(e){}}
       ME=mode==='reg'?await API.register(d):await API.login(d);
       ME=await API.me(); toast(mode==='reg'?'Аккаунт яратилди':'Хуш келибсиз'); route();
     }catch(x){err.textContent=x.message}
@@ -122,6 +120,25 @@ function viewDoc(k){
     <div class="doc-body">${d.body}</div>
     <p class="muted" style="margin-top:28px">${k==='rules'?'<a href="#/offer">Оммавий офертани ўқиш</a>':'<a href="#/rules">Фойдаланиш қоидаларини ўқиш</a>'}</p>
   </article>`);
+}
+
+/* ---------- Telegram: биринчи кириш ---------- */
+function viewTgConsent(name){
+  app.className='enter';app.innerHTML=`
+  <section class="panel" style="max-width:520px;margin:0 auto">
+    <h1>TestMaster2026</h1>
+    <p class="lead" style="font-size:16px">Юристлар учун тестлар. Аккаунт Telegram профилингизга ва шу қурилмага боғланади, парол керак эмас.</p>
+    <form id="tgf" novalidate>
+      <div class="field"><label for="tg-name">Исм-шариф</label><input id="tg-name" value="${esc(name||'')}" autocomplete="name"></div>
+      <label class="check"><input type="checkbox" id="tg-agree"><span><a href="#/offer">Оммавий оферта</a> ва <a href="#/rules">Фойдаланиш қоидалари</a> билан танишдим, уларга розиман</span></label>
+      <p class="err" id="tge"></p>
+      <button class="btn" style="width:100%" type="submit">Давом этиш</button>
+    </form>
+  </section>`;
+  $('#tgf').onsubmit=async e=>{e.preventDefault();const er=$('#tge');er.textContent='';
+    if(!$('#tg-agree').checked){er.textContent='Давом этиш учун оферта ва қоидаларга розилик белгисини қўйинг.';return}
+    if(!$('#tg-name').value.trim()){er.textContent='Исм-шарифингизни ёзинг.';return}
+    try{ME=await API.tgLogin(true,$('#tg-name').value.trim());toast('Аккаунт яратилди');route()}catch(x){er.textContent=x.message}};
 }
 
 /* ---------- account / payment ---------- */
@@ -391,32 +408,27 @@ function viewResult(){
 }
 
 /* ---------- admin ---------- */
-async function isAdmin(l,p){
-  const s='tt-admin:'+String(l).trim().toLowerCase()+':'+String(p).trim();
-  const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));
-  return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')===C.adminHash;
-}
 async function viewAdmin(){
-  if(sessionStorage.getItem('tt_admin')!=='1'){
+  if(!API.adminToken()){
     app.innerHTML=`<div class="panel" style="max-width:420px"><h1>Админ панели</h1>
       <form id="af"><div class="field"><label for="al">Админ логини</label><input id="al" autocomplete="username" autocapitalize="off"></div>
       <div class="field"><label for="ap">Админ пароли</label><input id="ap" type="password" autocomplete="current-password"></div>
       <p class="err" id="ae"></p><button class="btn" type="submit">Кириш</button></form></div>`;
     $('#af').onsubmit=async e=>{e.preventDefault();
-      if(await isAdmin($('#al').value,$('#ap').value)){sessionStorage.setItem('tt_admin','1');viewAdmin()}else $('#ae').textContent='Логин ёки парол нотўғри.'};
+      try{await API.adminLogin($('#al').value,$('#ap').value);viewAdmin()}catch(x){$('#ae').textContent=x.message}};
     return;
   }
-  const users=await API.adminList();
+  let users;try{users=await API.adminList()}catch(x){if(x.status===401){API.adminLogout();return viewAdmin()}app.innerHTML=`<p class="err">${esc(x.message)}</p>`;return}
   const days=parseInt(C.period)||1; const d=/ой/.test(C.period)?days*30:/йил/.test(C.period)?days*365:30;
   app.innerHTML=`
   <h1>Фойдаланувчилар</h1>
-  <div class="notice">Демо режим: аккаунтлар фақат шу браузерда сақланади. Ҳақиқий ишга тушириш учун маълумотлар базасини (Supabase) улаш керак.</div>
+  <div class="notice">Жами: ${users.length} · фаол: ${users.filter(u=>u.status==='active').length} · кутмоқда: ${users.filter(u=>u.status==='pending').length}. Янги чеклар ботга ҳам келади, у ердан бир тугма билан фаоллаштириш мумкин.</div>
   <div class="panel" style="overflow:auto">
   ${users.length?`<table><thead><tr><th>Фойдаланувчи</th><th>Ҳолат</th><th>Чек</th><th>Қурилма</th><th>Амаллар</th></tr></thead><tbody>
   ${users.map(u=>`<tr>
-    <td><b>${esc(u.name)}</b><br><span class="muted">${esc(u.login)} · ${fmtDate(u.createdAt)}</span></td>
+    <td><b>${esc(u.name)}</b><br><span class="muted">${esc(u.login)}${u.telegram?' · Telegram':''} · ${fmtDate(u.createdAt)}</span></td>
     <td>${statusPill(u.status)}${u.expiresAt?`<br><span class="muted">${fmtDate(u.expiresAt)} гача</span>`:''}</td>
-    <td>${u.cheque?`<img class="thumb" src="${u.cheque}" alt="Чек" data-big="1"><br><span class="muted">${fmtDate(u.chequeAt)}</span>`:'<span class="muted">йўқ</span>'}</td>
+    <td>${u.hasCheque?`<img class="thumb" src="${API.chequeUrl(u.id)}" alt="Чек" data-big="1" loading="lazy"><br><span class="muted">${fmtDate(u.chequeAt)}</span>`:'<span class="muted">йўқ</span>'}</td>
     <td>${u.deviceId?esc(u.deviceLabel||'')+'<br><span class="muted">'+esc(u.deviceId)+'</span>':'<span class="muted">боғланмаган</span>'}</td>
     <td>
       <button class="btn small" data-a="act" data-id="${u.id}">Фаоллаштириш (${d} кун)</button>
@@ -426,7 +438,7 @@ async function viewAdmin(){
     </td></tr>`).join('')}</tbody></table>`:'<p class="muted">Ҳали рўйхатдан ўтганлар йўқ.</p>'}
   </div>
   <p style="margin-top:16px"><button class="btn secondary" id="alo">Админдан чиқиш</button></p>`;
-  $('#alo').onclick=()=>{sessionStorage.removeItem('tt_admin');viewAdmin()};
+  $('#alo').onclick=()=>{API.adminLogout();viewAdmin()};
   app.querySelectorAll('[data-a]').forEach(b=>b.onclick=async()=>{
     const id=b.dataset.id,a=b.dataset.a;
     if(a==='del'&&!confirm('Фойдаланувчи ўчирилсинми?'))return;
@@ -441,9 +453,14 @@ async function viewAdmin(){
 async function route(){
   const h=location.hash||'#/';
   window.scrollTo(0,0);
-  if(h.startsWith('#/rules')||h.startsWith('#/offer')){ME=await API.me();renderBar();return viewDoc(h.slice(2,7)==='rules'?'rules':'offer')}
-  if(h.startsWith('#/admin')){ME=await API.me();renderBar();return viewAdmin()}
-  ME=await API.me(); renderBar();
+  if(h.startsWith('#/rules')||h.startsWith('#/offer')){ME=await API.me().catch(()=>null);renderBar();return viewDoc(h.slice(2,7)==='rules'?'rules':'offer')}
+  if(h.startsWith('#/admin')){ME=await API.me().catch(()=>null);renderBar();return viewAdmin()}
+  try{ME=await API.me()}catch(x){ME=null;if(x.status!==401){renderBar();app.innerHTML=`<div class="panel"><p class="err">${esc(x.message)}</p><button class="btn" onclick="route()">Қайта уриниш</button></div>`;return}}
+  if(!ME&&API.inTelegram()){
+    try{const r=await API.tgLogin(false);if(r&&r.needConsent){renderBar();return viewTgConsent(r.name)}ME=r}
+    catch(x){renderBar();app.innerHTML=`<div class="panel" style="max-width:560px"><h1>Кириб бўлмади</h1><p class="lead" style="font-size:16px">${esc(x.message)}</p></div>`;return}
+  }
+  renderBar();
   if(!ME){S=null;return viewAuth()}
   if(h.startsWith('#/account')||ME.status!=='active') return viewAccount();
   const tl=$('#topline'); tl.style.opacity=1; tl.style.width='35%';

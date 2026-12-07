@@ -13,7 +13,8 @@ window.APP_CONFIG = {
   ownerTin: "",         // СТИР ёки ЖШШИР
   city: "Тошкент ш.",
   offerDate: "2026 йил 7 декабрь",
-  telegram: "your_telegram_username",   // @ белгисиз
-  // Админ панелига кириш пароли (демо режим учун)
-  adminHash: "ad43489941adde990b293c431a898b257fd4485ae2c1134fce60907eebd0879e"  // SHA-256 of tt-admin:LOGIN:PASSWORD
+  telegram: "huquqmaster_bot",   // @ белгисиз
+  // Сервер (Cloudflare Worker) манзили
+  apiBase: "https://testmaster2026.ayolhuquqi-bot-worker.workers.dev",
+  bot: "huquqmaster_bot"
 };
