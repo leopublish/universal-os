@@ -4,18 +4,38 @@ const $=(s,r=document)=>r.querySelector(s);
 const app=$('#app');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const L='ABCD';
-let ME=null, DATA=null, PROG=null;
+let ME=null, DATA=null, CATS=null, PROG=null;
 
 $('#brandName').textContent=C.brand;
 function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),2200)}
+const IC={
+  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  cross:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  arrow:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  moon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>',
+  sun:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg>'
+};
+const theme=()=>document.documentElement.dataset.theme||'light';
+function setTheme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem('tt_theme',t)}catch(e){};const m=document.querySelector('meta[name=theme-color]');m&&(m.content=t==='dark'?'#0E1730':'#16244A');renderBar()}
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('.btn');if(!b||b.disabled)return;const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height),sp=document.createElement('span');sp.className='ripple';sp.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;b.appendChild(sp);setTimeout(()=>sp.remove(),600)});
+const ring=(pct,label,sub)=>`<div class="ring-wrap"><div class="ring" data-p="${Math.round(pct)}"></div><div class="label"><div><b data-count="${label}">${label}</b>${sub?`<small>${sub}</small>`:''}</div></div></div>`;
+function animate(){
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    app.querySelectorAll('.ring[data-p]').forEach(r=>r.style.setProperty('--p',r.dataset.p));
+    app.querySelectorAll('[data-w]').forEach(el=>el.style.width=el.dataset.w);
+    app.querySelectorAll('b[data-count]').forEach(el=>{const raw=el.dataset.count,m=raw.match(/^(\d+)(.*)$/);if(!m||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const end=+m[1],suf=m[2],t0=performance.now();
+      const step=t=>{const k=Math.min(1,(t-t0)/900),v=Math.round(end*(1-Math.pow(1-k,3)));el.textContent=v+suf;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)});
+  }));
+}
+function paint(html,cls='enter'){app.className=cls;app.innerHTML=html;animate()}
 const fmtDate=t=>t?new Date(t).toLocaleDateString('ru-RU'):'—';
 
 /* ---------- data ---------- */
 function loadData(){
   if(DATA) return Promise.resolve(DATA);
   return new Promise((res,rej)=>{
-    const s=document.createElement('script');s.src='data.js?v=2';
-    s.onload=()=>{DATA=window.QUIZ_DATA;DATA.forEach(p=>p.qs.forEach((q,i)=>{q.gid=p.id+':'+i;q.part=p}));res(DATA)};
+    const s=document.createElement('script');s.src='data.js?v=3';
+    s.onload=()=>{DATA=window.QUIZ_DATA;CATS=window.QUIZ_CATS||[];DATA.forEach(p=>p.qs.forEach((q,i)=>{q.gid=p.id+':'+i;q.part=p}));CATS.forEach(c=>c.points.forEach(pt=>pt.gids.forEach(g=>{const q=byGid(g);if(q){q.cat=c;q.pt=pt}})));res(DATA)};
     s.onerror=()=>rej(new Error('Саволлар юкланмади. Интернетни текширинг.'));
     document.body.appendChild(s);
   });
@@ -23,7 +43,11 @@ function loadData(){
 const byGid=gid=>{const [p,i]=gid.split(':');const part=DATA.find(x=>x.id===p);return part&&part.qs[+i]};
 function loadProg(){try{PROG=JSON.parse(localStorage.getItem(API.progressKey(ME.id)))||{}}catch(e){PROG={}}PROG.ans=PROG.ans||{};PROG.opt=PROG.opt||{shuffle:false}}
 function saveProg(){localStorage.setItem(API.progressKey(ME.id),JSON.stringify(PROG))}
-function partStats(p){let ok=0,bad=0;p.qs.forEach(q=>{const a=PROG.ans[q.gid];if(a===undefined)return;a===q.a?ok++:bad++});return {ok,bad,total:p.qs.length}}
+function gStats(gids){let ok=0,bad=0;gids.forEach(g=>{const a=PROG.ans[g];if(a===undefined)return;a===byGid(g).a?ok++:bad++});return {ok,bad,total:gids.length}}
+function partStats(p){return gStats(p.qs.map(q=>q.gid))}
+const AB={msi:'МСИ',mjt:'МЖтК',kon:'Конст',mk:'МК',ek:'ЕК',krim:'Крим',other:'Бошқа'};
+const ab=c=>AB[c.id]||c.code||'•';
+const catGids=c=>c.points.flatMap(p=>p.gids);
 
 /* seeded option order */
 function order(q){
@@ -37,15 +61,17 @@ function order(q){
 /* ---------- top bar ---------- */
 function renderBar(){
   const r=$('#barRight');
-  if(!ME){r.innerHTML='';return}
-  r.innerHTML=`<span class="who">${esc(ME.name)}</span><a class="btn-ghost-dark" href="#/account" style="text-decoration:none">Аккаунт</a><button class="btn-ghost-dark" id="outBtn">Чиқиш</button>`;
+  const tb=`<button class="btn-ghost-dark icon-btn" id="themeBtn" aria-label="${theme()==='dark'?'Ёруғ мавзу':'Қоронғи мавзу'}" title="Мавзу">${theme()==='dark'?IC.sun:IC.moon}</button>`;
+  if(!ME){r.innerHTML=tb;$('#themeBtn').onclick=()=>setTheme(theme()==='dark'?'light':'dark');return}
+  r.innerHTML=tb+`<span class="who">${esc(ME.name)}</span><a class="btn-ghost-dark" href="#/account" style="text-decoration:none">Аккаунт</a><button class="btn-ghost-dark" id="outBtn">Чиқиш</button>`;
+  $('#themeBtn').onclick=()=>setTheme(theme()==='dark'?'light':'dark');
   $('#outBtn').onclick=async()=>{await API.logout();ME=null;location.hash='#/';route()};
 }
 
 /* ---------- auth ---------- */
 function viewAuth(mode='login'){
   const total='1 000+';
-  app.innerHTML=`
+  app.className='enter';app.innerHTML=`
   <section class="auth">
     <div class="pitch">
       <h1>Прокуратура танловига<br>тест орқали тайёрланинг</h1>
@@ -60,7 +86,7 @@ function viewAuth(mode='login'){
     <div class="panel">
       <div class="tabs" role="tablist">
         <button role="tab" aria-selected="${mode==='login'}" data-m="login">Кириш</button>
-        <button role="tab" aria-selected="${mode==='reg'}" data-m="reg">Рўйхатдан ўтиш</button>
+        <button role="tab" aria-selected="${mode==='reg'}" data-m="reg">Рўйхатдан ўтиш</button><span class="glide"></span>
       </div>
       <form id="authForm" novalidate>
         ${mode==='reg'?`<div class="field"><label for="f-name">Исм-шариф</label><input id="f-name" autocomplete="name" required></div>`:''}
@@ -72,6 +98,7 @@ function viewAuth(mode='login'){
       </form>
     </div>
   </section>`;
+  glide(app.querySelector('.tabs'));
   app.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>viewAuth(b.dataset.m));
   $('#authForm').onsubmit=async e=>{
     e.preventDefault(); const err=$('#authErr'); err.textContent='';
@@ -91,7 +118,7 @@ function statusPill(s){
 }
 function viewAccount(){
   const active=ME.status==='active';
-  app.innerHTML=`
+  app.className='enter';app.innerHTML=`
   <h1>${active?'Аккаунт':'Аккаунтни фаоллаштиринг'}</h1>
   <div class="status-row">${statusPill(ME.status)}
     ${active?`<span class="muted">Обуна ${fmtDate(ME.expiresAt)} гача</span>`:''}
@@ -147,40 +174,96 @@ function shrink(file){
     c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.75))};im.src=r.result};r.readAsDataURL(file)});
 }
 
+/* ---------- shared ---------- */
+function glide(box){
+  if(!box)return; const g=box.querySelector('.glide'), a=box.querySelector('[aria-selected=true]'); if(!g||!a)return;
+  const place=()=>{g.style.left=a.offsetLeft+'px';g.style.width=a.offsetWidth+'px'};
+  g.style.transition='none';place();requestAnimationFrame(()=>g.style.transition='');
+}
+function moveGlide(box,btn){const g=box.querySelector('.glide');box.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b===btn));g.style.left=btn.offsetLeft+'px';g.style.width=btn.offsetWidth+'px'}
+const meter=s=>`<div class="meter"><i class="g" style="width:0" data-w="${s.ok*100/s.total}%"></i><i class="r" style="width:0" data-w="${s.bad*100/s.total}%"></i></div>`;
+const plural=(n,w)=>`${n} ${w}`;
+
 /* ---------- home ---------- */
 function viewHome(){
-  let ok=0,bad=0,total=0;DATA.forEach(p=>{const s=partStats(p);ok+=s.ok;bad+=s.bad;total+=s.total});
-  const pct=ok+bad?Math.round(ok*100/(ok+bad)):0;
-  app.innerHTML=`
-  <div class="home-head">
-    <div><h1>Салом, ${esc(ME.name.split(' ')[0])}</h1><p class="muted" style="margin:0">Бўлимни танланг. Ҳар бир файлдаги тестлар алоҳида бўлим.</p></div>
-    <div class="overall">
-      <div><b>${ok+bad}</b><span>${total} тадан ечилди</span></div>
-      <div><b style="color:var(--ok)">${ok}</b><span>тўғри</span></div>
-      <div><b style="color:var(--bad)">${bad}</b><span>хато</span></div>
-      <div><b>${pct}%</b><span>аниқлик</span></div>
+  const all=DATA.flatMap(p=>p.qs.map(q=>q.gid)); const st=gStats(all);
+  const uniq=CATS.reduce((a,c)=>a+c.count,0);
+  const done=st.ok+st.bad, pct=done?Math.round(st.ok*100/done):0;
+  const tab=PROG.opt.tab||'cats';
+  const last=PROG.last&&PROG.last.hash?PROG.last:null;
+  paint(`
+  <section class="hero">
+    ${ring(pct,pct+'%','аниқлик')}
+    <div><h1>Салом, ${esc(ME.name.split(' ')[0])}</h1><p>${uniq} та ноёб савол, ${CATS.length} та йўналиш. Пункт танланг ва бошланг.</p></div>
+    <div class="stats">
+      <div><b data-count="${done}">${done}</b><span>ечилди</span></div>
+      <div><b data-count="${st.ok}" style="color:#7FE0AE">${st.ok}</b><span>тўғри</span></div>
+      <div><b data-count="${st.bad}" style="color:#FF9D93">${st.bad}</b><span>хато</span></div>
     </div>
+  </section>
+  ${last?`<a class="resume" href="${esc(last.hash)}"><div><small>Давом эттириш</small><b>${esc(last.title)}</b> <span class="muted">· ${last.i+1}-савол</span></div><span class="go">${IC.arrow}</span></a>`:''}
+  <div class="seg-row">
+    <div class="seg" role="tablist" id="seg">
+      <button role="tab" data-t="cats" aria-selected="${tab==='cats'}">Йўналишлар</button>
+      <button role="tab" data-t="files" aria-selected="${tab==='files'}">Файллар бўйича</button>
+      <button role="tab" data-t="quick" aria-selected="${tab==='quick'}">Тезкор машқ</button>
+      <span class="glide"></span>
+    </div>
+    <label class="switch"><input type="checkbox" id="shuf" ${PROG.opt.shuffle?'checked':''}><i></i>Вариантларни аралаштириш</label>
   </div>
-  <div class="parts">${DATA.map(p=>{const s=partStats(p);return `
+  <div id="tabBody"></div>`);
+  const seg=$('#seg'); glide(seg);
+  const body=$('#tabBody');
+  const show=t=>{PROG.opt.tab=t;saveProg();body.innerHTML=tabHtml(t,st);body.className='enter';animate()};
+  show(tab);
+  seg.querySelectorAll('button').forEach(b=>b.onclick=()=>{moveGlide(seg,b);show(b.dataset.t)});
+  $('#shuf').onchange=e=>{PROG.opt.shuffle=e.target.checked;saveProg();toast(e.target.checked?'Вариантлар аралаштирилади':'Вариантлар асл тартибда')};
+}
+function tabHtml(t,st){
+  if(t==='files') return `<div class="parts">${DATA.map(p=>{const s=partStats(p);return `
     <a class="part" href="#/part/${p.id}">
       <div><h3>${esc(p.title)}</h3><div class="src">${esc(p.src)}</div></div>
       <div class="nums">${s.ok+s.bad}/${s.total} · <span style="color:var(--ok)">${s.ok}</span> / <span style="color:var(--bad)">${s.bad}</span></div>
-      <div class="meter"><i class="g" style="width:${s.ok*100/s.total}%"></i><i class="r" style="width:${s.bad*100/s.total}%"></i></div>
-    </a>`}).join('')}</div>
-  <div class="tools">
-    <a class="btn" href="#/mix">Аралаш 30 та савол</a>
-    <a class="btn secondary" href="#/mistakes">Хатолар устида ишлаш (${bad})</a>
-    <label class="btn secondary"><input type="checkbox" id="shuf" ${PROG.opt.shuffle?'checked':''}> Вариантларни аралаштириш</label>
+      ${meter(s)}
+    </a>`}).join('')}</div>`;
+  if(t==='quick') return `<div class="quick">
+    <a class="qcard" href="#/mix"><b>Аралаш 30 та савол</b><span>Барча йўналишлардан тасодифий, аввал ечилмаганлари.</span></a>
+    <a class="qcard" href="#/mistakes"><b>Хатолар устида ишлаш</b><span>${st.bad} та хато жавобни қайта ечиш.</span></a>
   </div>`;
-  $('#shuf').onchange=e=>{PROG.opt.shuffle=e.target.checked;saveProg();toast(e.target.checked?'Вариантлар аралаштирилади':'Вариантлар асл тартибда')};
+  return `<div class="cats">${CATS.map(c=>{const s=gStats(catGids(c));const p=s.total?(s.ok+s.bad)*100/s.total:0;
+    return `<a class="cat" href="#/cat/${c.id}">
+      ${ring(p,'',' ').replace('<b data-count=""></b>',`<b class="code" style="font-size:${ab(c).length<=3?15:ab(c).length===4?13:11}px">${esc(ab(c))}</b>`)}
+      <h3>${esc(c.title)}</h3>
+      <div class="meta">${c.count} савол · ${c.points.length} пункт · ${Math.round(p)}%</div>
+      <div class="dots">${c.points.map(pt=>{const q=gStats(pt.gids);return `<i class="${q.bad?'has-bad':''}" title="${pt.n}-пункт"><b style="width:0" data-w="${(q.ok+q.bad)*100/q.total}%"></b></i>`}).join('')}</div>
+    </a>`}).join('')}</div>`;
+}
+
+/* ---------- category ---------- */
+function viewCat(cid){
+  const c=CATS.find(x=>x.id===cid); if(!c){location.hash='#/';return}
+  const s=gStats(catGids(c)); const p=(s.ok+s.bad)*100/s.total;
+  paint(`
+  <nav class="crumbs"><a href="#/">Бош саҳифа</a><span>/</span><span>${esc(c.title)}</span></nav>
+  <div class="cat-head">${ring(p,Math.round(p)+'%','')}<div><h1>${esc(c.title)}</h1><p class="muted" style="margin:0">${c.count} савол, ${c.points.length} пунктга бўлинган${c.code?' · '+esc(c.code)+' моддалари тартибида':''}. Тўғри: ${s.ok}, хато: ${s.bad}.</p></div></div>
+  <div class="points">${c.points.map(pt=>{const q=gStats(pt.gids),d=q.ok+q.bad;
+    const cls=d===q.total?'done':d?'started':'';
+    return `<a class="point ${cls}" href="#/pt/${c.id}/${pt.n}">
+      <span class="num">${pt.n}</span>
+      <div><h3>${pt.n}-пункт${pt.label?' · '+esc(pt.label):''}</h3><div class="meta">${q.total} савол · ечилди ${d} · тўғри ${q.ok} · хато ${q.bad}</div></div>
+      <span class="cta">${d===q.total?'Қайта кўриш':d?'Давом эттириш':'Бошлаш'}</span>
+      ${meter(q)}
+    </a>`}).join('')}</div>`);
 }
 
 /* ---------- quiz ---------- */
-let S=null; // session {title,gids,i,back,kind}
-function startSession(kind,arg){
+let S=null; // session {title,gids,i,kind,id}
+function startSession(kind,arg,arg2){
+  const firstOpen=g=>Math.max(0,g.findIndex(x=>PROG.ans[x]===undefined));
   if(kind==='part'){const p=DATA.find(x=>x.id===arg);if(!p)return false;
-    const gids=p.qs.map(q=>q.gid); const first=gids.findIndex(g=>PROG.ans[g]===undefined);
-    S={kind,id:arg,title:p.title,gids,i:Math.max(0,first)};}
+    const gids=p.qs.map(q=>q.gid); S={kind,id:arg,title:p.title,gids,i:firstOpen(gids)};}
+  else if(kind==='pt'){const c=CATS.find(x=>x.id===arg);const pt=c&&c.points.find(x=>x.n===+arg2);if(!pt)return false;
+    S={kind,id:arg+'/'+arg2,title:`${c.title} · ${pt.n}-пункт`,sub:pt.label,gids:pt.gids.slice(),i:firstOpen(pt.gids),cat:c,pt};}
   else if(kind==='mix'){const all=DATA.flatMap(p=>p.qs);const un=all.filter(q=>PROG.ans[q.gid]===undefined);
     const pool=(un.length>=30?un:all).slice();for(let i=pool.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[pool[i],pool[j]]=[pool[j],pool[i]]}
     S={kind,id:'mix',title:'Аралаш 30 та савол',gids:pool.slice(0,30).map(q=>q.gid),i:0,local:{}};}
@@ -191,61 +274,72 @@ function startSession(kind,arg){
 // mix & mistakes sessions keep their own answers so re-tries are possible
 const chosen=gid=>S.local?S.local[gid]:PROG.ans[gid];
 function choose(gid,k){if(S.local)S.local[gid]=k;PROG.ans[gid]=k;saveProg()}
+function remember(){ if(S.kind==='part'||S.kind==='pt'){PROG.last={hash:location.hash,title:S.title,i:S.i};saveProg()} }
 
-function viewQuiz(){
-  if(!S.gids.length){app.innerHTML=`<div class="panel"><h1>Хатолар йўқ</h1><p class="lead">Ҳозирча хато жавоблар йўқ. Аввал бирор бўлимни ечинг.</p><a class="btn" href="#/">Бўлимларга қайтиш</a></div>`;return}
+function viewQuiz(dir,justK){
+  if(!S.gids.length){paint(`<div class="panel"><h1>Хатолар йўқ</h1><p class="lead">Ҳозирча хато жавоблар йўқ. Аввал бирор пунктни ечинг.</p><a class="btn" href="#/">Бош саҳифага қайтиш</a></div>`);return}
   const gid=S.gids[S.i], q=byGid(gid), c=chosen(gid), answered=c!==undefined;
   let ok=0,bad=0;S.gids.forEach(g=>{const a=chosen(g);if(a===undefined)return;a===byGid(g).a?ok++:bad++});
-  const ord=order(q);
-  app.innerHTML=`
+  const ord=order(q); remember();
+  const back=S.kind==='pt'?`#/cat/${S.cat.id}`:'#/';
+  const tag=S.kind==='pt'?(q.part.title):(q.cat?q.cat.title:q.part.title);
+  const html=`
   <div class="quiz">
     <aside class="side">
       <div class="panel">
         <h2>${esc(S.title)}</h2>
+        ${S.sub?`<div class="muted" style="font-size:13px;margin-bottom:6px">${esc(S.sub)}</div>`:''}
         <div class="score-line">${ok+bad}/${S.gids.length} · тўғри ${ok} · хато ${bad}</div>
         <div class="grid" id="grid">${S.gids.map((g,n)=>{const a=chosen(g);const cls=a===undefined?'':(a===byGid(g).a?'ok':'bad');
           return `<button class="${cls}${n===S.i?' cur':''}" data-n="${n}" aria-label="Савол ${n+1}">${n+1}</button>`}).join('')}</div>
-        <div class="legend"><span><i style="background:var(--ok)"></i>тўғри</span><span><i style="background:var(--bad)"></i>хато</span><span><i style="border:1px solid var(--line)"></i>ечилмаган</span></div>
+        <div class="legend"><span><i style="background:var(--ok)"></i>тўғри</span><span><i style="background:var(--bad)"></i>хато</span><span><i style="border:1px solid var(--line-2)"></i>ечилмаган</span></div>
       </div>
-      <a class="btn secondary" href="#/">Бўлимлар рўйхати</a>
+      <a class="btn secondary" href="${back}">${S.kind==='pt'?'Пунктлар рўйхати':'Бош саҳифа'}</a>
       <button class="btn secondary" id="finish">Якунлаш ва натижа</button>
-      ${S.kind==='part'?`<button class="btn secondary small" id="reset">Бу бўлимни қайтадан бошлаш</button>`:''}
+      ${S.kind==='part'||S.kind==='pt'?`<button class="btn secondary small" id="reset">Қайтадан бошлаш</button>`:''}
     </aside>
-    <section class="panel">
-      <div class="qhead"><span>Савол ${S.i+1} / ${S.gids.length}</span><span>${esc(q.part.title)}</span></div>
+    <section class="panel qcardx">
+      <div class="qhead"><span>Савол ${S.i+1} / ${S.gids.length}</span><span class="tag">${esc(tag)}</span></div>
       <div class="progress"><i style="width:${(ok+bad)*100/S.gids.length}%"></i></div>
-      ${q.s?`<span class="section-tag">${esc(q.s)}</span>`:''}
+      <div class="qbody ${dir==='back'?'back':''}" ${dir?'':'style="animation:none"'}>
       <p class="qtext">${esc(q.q)}</p>
-      <ul class="opts">${ord.map((k,pos)=>{
+      <ul class="opts" ${dir?'':'data-still'}>${ord.map((k,pos)=>{
         let cls='',mark='';
-        if(answered){ if(k===q.a){cls='ok';mark='✓'} else if(k===c){cls='bad';mark='✗'} else cls='dim'}
+        if(answered){ if(k===q.a){cls='ok';mark=IC.check} else if(k===c){cls='bad';mark=IC.cross} else cls='dim'}
+        if(justK!==undefined&&(k===justK||k===q.a))cls+=' just';
         return `<li><button class="opt ${cls}" data-k="${k}" ${answered?'disabled':''}><span class="k">${L[pos]}</span><span>${esc(q.o[k])}</span><span class="mark" aria-hidden="true">${mark}</span></button></li>`}).join('')}</ul>
       ${answered?verdict(q,c,ord):''}
+      </div>
       <div class="nav">
         <button class="btn secondary" id="prev" ${S.i===0?'disabled':''}>Олдинги</button>
-        <button class="btn" id="next">${S.i===S.gids.length-1?'Натижани кўриш':'Кейинги савол'}</button>
+        <button class="btn" id="next">${S.i===S.gids.length-1?'Натижани кўриш':'Кейинги савол'} ${IC.arrow}</button>
       </div>
-      <p class="hint">Клавиатура: 1–4 ёки A–D вариант танлайди, Enter ёки → кейинги савол, ← олдинги.</p>
+      <p class="hint"><kbd>1</kbd>–<kbd>4</kbd> вариант, <kbd>Enter</kbd> кейинги савол, <kbd>←</kbd> олдинги.</p>
     </section>
   </div>`;
-  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{choose(gid,+b.dataset.k);viewQuiz();$('.verdict')?.scrollIntoView({block:'nearest',behavior:'smooth'})});
-  $('#grid').onclick=e=>{const b=e.target.closest('button');if(b){S.i=+b.dataset.n;viewQuiz()}};
-  $('#prev').onclick=()=>{if(S.i>0){S.i--;viewQuiz()}};
+  app.className=''; app.innerHTML=html;
+  if(!dir) app.querySelectorAll('.opts li').forEach(li=>li.style.animation='none');
+  const v=app.querySelector('.verdict');
+  if(v){ if(justK!==undefined){requestAnimationFrame(()=>requestAnimationFrame(()=>{v.classList.add('open');setTimeout(()=>v.scrollIntoView({block:'nearest',behavior:'smooth'}),250)}))} else v.classList.add('open') }
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;choose(gid,k);viewQuiz(null,k)});
+  $('#grid').onclick=e=>{const b=e.target.closest('button');if(b){const n=+b.dataset.n;const d=n<S.i?'back':'fwd';S.i=n;viewQuiz(d)}};
+  $('#prev').onclick=()=>{if(S.i>0){S.i--;viewQuiz('back')}};
   $('#next').onclick=next;
   $('#finish').onclick=()=>viewResult();
-  const rs=$('#reset'); if(rs) rs.onclick=()=>{if(!confirm('Бу бўлимдаги жавоблар ўчирилади. Давом этасизми?'))return;S.gids.forEach(g=>delete PROG.ans[g]);saveProg();S.i=0;viewQuiz()};
+  const rs=$('#reset'); if(rs) rs.onclick=()=>{if(!confirm('Бу ердаги жавоблар ўчирилади. Давом этасизми?'))return;S.gids.forEach(g=>delete PROG.ans[g]);saveProg();S.i=0;viewQuiz('fwd')};
   const cur=$('#grid .cur'); cur&&cur.scrollIntoView({block:'nearest'});
 }
 function verdict(q,c,ord){
   const good=c===q.a, pos=ord.indexOf(q.a);
-  return `<div class="verdict ${good?'ok':'bad'} verdict-anim" role="status">
+  return `<div class="verdict ${good?'ok':'bad'}" role="status"><div><div class="inner">
+    <span class="ico">${good?IC.check:IC.cross}</span>
     <h3>${good?'Тўғри жавоб':'Нотўғри жавоб'}</h3>
     ${good?'':`<p class="right">Тўғри жавоб: ${L[pos]}) ${esc(q.o[q.a])}</p>`}
-    <p>${esc(q.e)}</p></div>`;
+    <p class="law">${esc(q.e)}</p></div></div></div>`;
 }
-function next(){ if(S.i<S.gids.length-1){S.i++;viewQuiz();window.scrollTo({top:0,behavior:'smooth'})} else viewResult() }
+function next(){ if(S.i<S.gids.length-1){S.i++;viewQuiz('fwd');window.scrollTo({top:0,behavior:'smooth'})} else viewResult() }
 document.addEventListener('keydown',e=>{
-  if(!S||!location.hash.match(/^#\/(part|mix|mistakes)/)||e.target.matches('input,textarea'))return;
+  if(!S||!location.hash.match(/^#\/(part|pt|mix|mistakes)/)||e.target.matches('input,textarea'))return;
   const map={'1':0,'2':1,'3':2,'4':3,a:0,b:1,c:2,d:3,'а':0,'в':1,'с':2};
   const k=e.key.toLowerCase();
   if(k in map){const btns=[...app.querySelectorAll('.opt')];const b=btns[map[k]];if(b&&!b.disabled)b.click()}
@@ -257,24 +351,30 @@ function viewResult(){
   const items=S.gids.map(g=>({g,q:byGid(g),c:chosen(g)}));
   const done=items.filter(x=>x.c!==undefined), ok=done.filter(x=>x.c===x.q.a).length, wrong=done.filter(x=>x.c!==x.q.a);
   const pct=done.length?Math.round(ok*100/done.length):0;
-  app.innerHTML=`
+  const nextPt=S.kind==='pt'?S.cat.points.find(p=>p.n===S.pt.n+1):null;
+  paint(`
   <div class="panel">
-    <p class="muted" style="margin:0">${esc(S.title)}</p>
-    <div class="result-big">${pct}%</div>
-    <p class="lead">${done.length} та саволдан ${ok} тасига тўғри жавоб бердингиз. Ечилмаган: ${S.gids.length-done.length}.</p>
-    <div style="display:flex;gap:10px;flex-wrap:wrap">
-      <button class="btn" id="back">Тестга қайтиш</button>
-      ${wrong.length?`<button class="btn secondary" id="redo">Хатоларни қайта ечиш (${wrong.length})</button>`:''}
-      <a class="btn secondary" href="#/">Бўлимлар рўйхати</a>
+    <div class="result">
+      ${ring(pct,pct+'%','натижа')}
+      <div>
+        <p class="muted" style="margin:0">${esc(S.title)}</p>
+        <h1 style="margin:4px 0 8px">${pct>=86?'Аъло натижа':pct>=70?'Яхши натижа':pct>=50?'Ўртача натижа':'Яна машқ қилинг'}</h1>
+        <p class="lead" style="margin-bottom:16px">${done.length} та саволдан ${ok} тасига тўғри жавоб бердингиз. Ечилмаган: ${S.gids.length-done.length}.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          ${nextPt?`<a class="btn" href="#/pt/${S.cat.id}/${nextPt.n}">Кейинги пункт ${IC.arrow}</a>`:''}
+          ${wrong.length?`<button class="btn ${nextPt?'secondary':''}" id="redo">Хатоларни қайта ечиш (${wrong.length})</button>`:''}
+          <button class="btn secondary" id="back">Тестга қайтиш</button>
+        </div>
+      </div>
     </div>
     ${wrong.length?`<h2 style="margin-top:28px">Хато жавоблар</h2><div class="wrong-list">${wrong.map(x=>`
       <div class="item"><p><b>${esc(x.q.q)}</b></p>
       <p style="color:var(--bad)">Сизнинг жавобингиз: ${esc(x.q.o[x.c])}</p>
       <p style="color:var(--ok)">Тўғри жавоб: ${esc(x.q.o[x.q.a])}</p>
       <p class="muted">${esc(x.q.e)}</p></div>`).join('')}</div>`:''}
-  </div>`;
-  $('#back').onclick=viewQuiz;
-  const r=$('#redo'); if(r) r.onclick=()=>{S={kind:'mistakes',id:'redo',title:'Хатоларни қайта ечиш',gids:wrong.map(x=>x.g),i:0,local:{}};history.replaceState(null,'','#/mistakes');viewQuiz()};
+  </div>`);
+  $('#back').onclick=()=>viewQuiz('back');
+  const r=$('#redo'); if(r) r.onclick=()=>{S={kind:'mistakes',id:'redo',title:'Хатоларни қайта ечиш',gids:wrong.map(x=>x.g),i:0,local:{}};history.replaceState(null,'','#/mistakes');viewQuiz('fwd')};
 }
 
 /* ---------- admin ---------- */
@@ -332,17 +432,21 @@ async function route(){
   ME=await API.me(); renderBar();
   if(!ME){S=null;return viewAuth()}
   if(h.startsWith('#/account')||ME.status!=='active') return viewAccount();
-  app.innerHTML='<p class="muted">Саволлар юкланмоқда…</p>';
+  const tl=$('#topline'); tl.style.opacity=1; tl.style.width='35%';
+  if(!DATA) app.innerHTML='<p class="muted">Саволлар юкланмоқда…</p>';
   try{await loadData()}catch(e){app.innerHTML=`<p class="err">${esc(e.message)}</p>`;return}
+  tl.style.width='100%'; setTimeout(()=>{tl.style.opacity=0;setTimeout(()=>tl.style.width=0,300)},250);
   loadProg();
-  const m=h.match(/^#\/(part|mix|mistakes)(?:\/([\w]+))?/);
+  let m=h.match(/^#\/cat\/(\w+)/); if(m){S=null;return viewCat(m[1])}
+  m=h.match(/^#\/(part|pt|mix|mistakes)(?:\/(\w+))?(?:\/(\d+))?/);
   if(m){
-    const keep=S&&S.kind===m[1]&&(m[1]!=='part'||S.id===m[2]);
-    if(!keep&&!startSession(m[1],m[2])){location.hash='#/';return}
-    return viewQuiz();
+    const id=m[1]==='pt'?m[2]+'/'+m[3]:m[2];
+    const keep=S&&S.kind===m[1]&&(m[1]==='mix'||m[1]==='mistakes'||S.id===id);
+    if(!keep&&!startSession(m[1],m[2],m[3])){location.hash='#/';return}
+    return viewQuiz('fwd');
   }
   S=null; viewHome();
 }
-window.addEventListener('hashchange',route);
+window.addEventListener('hashchange',()=>{if(document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches)document.startViewTransition(()=>route());else route()});
 route();
 })();
