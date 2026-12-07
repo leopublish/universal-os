@@ -493,6 +493,33 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:4px solid var(-
 .cnum.y{color:var(--ink)}
 .cbtn{background:#EAE3F6;color:var(--ink);font:600 14px Inter,Arial,sans-serif;padding:10px 14px;border-radius:10px;min-height:44px}
 .case p{margin:0;font-size:17px;line-height:1.65;color:var(--soft);max-width:80ch}
+.solve{margin-top:22px;border-top:2px dashed var(--line);padding-top:18px}
+.sv-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.sv-head h3{font-size:22px}
+.sv-score{font:800 18px Rubik,Arial,sans-serif;background:var(--ink);color:var(--paper);border-radius:10px;padding:6px 12px}
+.sv-q{margin:14px 0}
+.sv-qt{font:700 18px/1.35 Rubik,Arial,sans-serif;color:var(--ink)!important;margin:0 0 10px!important}
+.sv-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sv-o{text-align:left;color:#FBFAFD;font:600 15px/1.35 Inter,Arial,sans-serif;padding:14px 16px;border-radius:12px;min-height:56px;box-shadow:0 4px 0 rgba(43,16,85,.25);transition:transform .1s,opacity .2s}
+.sv-o:hover:not(:disabled){transform:translateY(-2px)}
+.sv-o.y{color:var(--ink)}
+.sv-o.r{background:var(--red)}.sv-o.b{background:var(--blue)}.sv-o.y{background:var(--yel)}.sv-o.gr{background:var(--grn)}
+.sv-o.dim{opacity:.3}.sv-o.ok{outline:4px solid var(--ink);outline-offset:2px}
+.sv-o:disabled{cursor:default}
+.sv-fb{margin-top:10px;border-radius:12px;padding:12px 16px;font-size:15px;line-height:1.5;color:#FBFAFD;animation:fadein .3s both}
+.sv-fb.good{background:var(--grn)}.sv-fb.bad{background:var(--red)}
+.sv-steps{display:flex;flex-direction:column;gap:12px;margin-top:16px}
+.sv-st{background:#FBFAFD;border:2px solid var(--line);border-left:6px solid var(--blue);border-radius:12px;padding:14px 18px;animation:fadein .35s both}
+.sv-st h4{font:700 18px Rubik,Arial,sans-serif;margin:0 0 8px;display:flex;gap:10px;align-items:center;color:var(--ink)}
+.sv-st h4 span{width:28px;height:28px;border-radius:8px;background:var(--blue);color:#FBFAFD;display:grid;place-items:center;font-size:15px;flex:none}
+.sv-st p{font-size:15.5px!important;line-height:1.55!important;margin:0 0 8px!important}
+.sv-st p:last-child{margin-bottom:0!important}
+.sv-ctl{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.sv-ctl button{font:700 15px Rubik,Arial,sans-serif;padding:12px 16px;border-radius:12px;min-height:46px}
+.sv-next{background:var(--yel);color:var(--ink);box-shadow:0 4px 0 #B8820A}
+.sv-all,.sv-reset{background:#EAE3F6;color:var(--ink)}
+@media(max-width:700px){.sv-opts{grid-template-columns:1fr}}
+
 </style>
 <main id="cases" class="wrap" role="tabpanel" aria-labelledby="tab-cases" hidden>
  <nav class="cnav"><a href="#case-1" class="cjump">Казус 1</a><a href="#case-2" class="cjump">Казус 2</a><a href="#case-3" class="cjump">Казус 3</a><a href="#case-4" class="cjump">Казус 4</a><a href="#case-5" class="cjump">Казус 5</a></nav>
@@ -687,5 +714,6 @@ if(location.hash==='#quiz')show('quiz');else if(location.hash==='#cases')show('c
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(panes[h])show(h)});
 }
 </script>
+<script src="cases-solve.js"></script>
 </body>
 </html>
