@@ -120,7 +120,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:4px solid 
 <script src="questions.js"></script>
 <script>
 {
-const BROKERS=['wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt'];
+const BROKERS=window.PKH_BROKERS||['wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt'];
 const COL=['r','b','y','g'];
 const SH=[
 '<svg viewBox="0 0 40 40" aria-hidden="true"><polygon points="20,4 38,36 2,36" fill="#FBFAFD"/></svg>',
@@ -176,20 +176,24 @@ async function host(){
  try{conn=await connectAny(saved?saved.b:null,{will:{topic:T+'/s',payload:JSON.stringify({v:1,ph:'paused'}),qos:1,retain:true}})}catch(e){fail();return}
  cli=conn.c;const B=conn.i;
  const joinURL=location.origin+location.pathname+'?pin='+pin+'&b='+B;
- const G={ph:'lobby',players:{},order:[],qi:-1,lim:ls.get('pkh6-lim',25),mix:ls.get('pkh6-mix',true),cnt:ls.get('pkh6-cnt',20),qStart:0,ans:{},timer:null,last:{},cnts:[0,0,0,0],qid:''};
+ const G={ph:'lobby',players:{},order:[],qi:-1,lim:ls.get('pkh6-lim',25),mix:ls.get('pkh6-mix',true),cnt:ls.get('pkh6-cnt',20),auto:ls.get('pkh6-auto',true),at:null,qStart:0,ans:{},timer:null,last:{},cnts:[0,0,0,0],qid:''};
  if(saved){
   Object.assign(G,{ph:saved.ph,players:saved.players||{},order:(saved.order||[]).map(i=>QS[i]).filter(Boolean),qi:saved.qi,lim:saved.lim,last:saved.last||{},cnts:saved.cnts||[0,0,0,0],qid:saved.qid||''});
   if(G.ph!=='lobby'&&!G.order.length)G.ph='lobby';
   toast('Игра восстановлена, PIN '+pin);
  }
  function persist(){ls.set(SAVE,{t:Date.now(),pin,b:B,ph:G.ph,players:G.players,order:G.order.map(q=>QS.indexOf(q)),qi:G.qi,lim:G.lim,last:G.last,cnts:G.cnts,qid:G.qid})}
+ /* хост слушает и публикует сразу на всех серверах: студент найдёт игру, к какому бы серверу ни подключился */
+ const extra=[],will={will:{topic:T+'/s',payload:JSON.stringify({v:1,ph:'paused'}),qos:1,retain:true}};
  cli.subscribe(T+'/p/+',{qos:1});
  cli.on('connect',()=>publish());
- cli.on('message',(topic,buf)=>{
+ cli.on('message',onMsg);
+ BROKERS.forEach((_,j)=>{if(j===B)return;connect(j,will).then(c=>{extra.push(c);c.subscribe(T+'/p/+',{qos:1});c.on('message',onMsg);c.on('connect',()=>publish());publish()}).catch(()=>{})});
+ function onMsg(topic,buf){
   const pid=topic.split('/').pop();let m;try{m=JSON.parse(buf.toString())}catch(e){return}
   if(!m||typeof m!=='object')return;
-  if(m.t==='join')onJoin(pid,m);else if(m.t==='ans')onAns(pid,m);
- });
+  if(m.t==='join')onJoin(pid,m);else if(m.t==='ans')onAns(pid,m);else if(m.t==='hi')publish();
+ }
  function onJoin(pid,m){
   if(!/^[a-z0-9]{6,16}$/.test(pid)||typeof m.tok!=='string')return;
   const p=G.players[pid];
@@ -224,7 +228,9 @@ async function host(){
   if(G.ph==='rev')return {...base,q:it.q,a:it.a,c:it.c,last:G.last};
   return base;
  }
- function publish(){cli.publish(T+'/s',JSON.stringify(state()),{qos:1,retain:true});persist()}
+ function publish(){const st=JSON.stringify(state());cli.publish(T+'/s',st,{qos:1,retain:true});extra.forEach(c=>{try{c.publish(T+'/s',st,{qos:1,retain:true})}catch(e){}});persist()}
+ /* автопереход: ответ → таблица лидеров → следующий вопрос */
+ function autoGo(fn,ms){clearTimeout(G.at);G.at=null;if(G.auto)G.at=setTimeout(()=>{G.at=null;fn()},ms)}
  function start(){
   if(!Object.keys(G.players).length)return;
   const src=QS.slice();
@@ -253,12 +259,14 @@ async function host(){
    p.score+=pts;G.last[id]=[ok?1:0,pts,a?1:0];
   }
   ranks();G.ph='rev';publish();render();
+  autoGo(()=>{if(G.ph==='rev')(G.qi>=G.order.length-1?end:board)()},7000);
  }
- function board(){G.ph='board';publish();render()}
- function end(){clearInterval(G.timer);if(G.ph!=='end'){ranks();G.ph='end'}publish();render()}
- function newGame(){ls.del(SAVE);clearInterval(G.timer);cli.publish(T+'/s','',{qos:1,retain:true},()=>{cli.end(false,{},()=>location.reload())})}
+ function board(){G.ph='board';publish();render();autoGo(()=>{if(G.ph==='board')next()},5000)}
+ function end(){clearInterval(G.timer);clearTimeout(G.at);if(G.ph!=='end'){ranks();G.ph='end'}publish();render()}
+ function newGame(){ls.del(SAVE);clearInterval(G.timer);clearTimeout(G.at);extra.forEach(c=>{try{c.publish(T+'/s','',{qos:1,retain:true})}catch(e){}});cli.publish(T+'/s','',{qos:1,retain:true},()=>{cli.end(false,{},()=>location.reload())})}
  /* one "Далее" action for every phase */
  function advance(){
+  clearTimeout(G.at);G.at=null;
   if(G.ph==='lobby')start();
   else if(G.ph==='q')reveal();
   else if(G.ph==='rev')(G.qi>=G.order.length-1?end:board)();
@@ -273,7 +281,8 @@ async function host(){
  }
  function hbar(info){
   const n=Object.keys(G.players).length,lbl=nextLabel();
-  return `<div class="hbar"><span class="info">${info}</span>
+  const autoTxt=G.auto&&(G.ph==='rev'||G.ph==='board')?' · дальше автоматически':(G.auto&&G.ph==='q'?' · все ответят — покажу ответ сам':'');
+  return `<div class="hbar"><span class="info">${info}${autoTxt}</span>
    ${G.ph!=='lobby'&&G.ph!=='end'?'<button class="go lt" id="fin">Завершить игру</button>':''}
    ${G.ph==='end'||G.ph==='lobby'?'<button class="go lt" id="ng">Новая игра (новый PIN)</button>':''}
    ${lbl?`<button class="go next" id="nx" ${G.ph==='lobby'&&!n?'disabled':''}>${lbl} →<kbd>Пробел</kbd></button>`:''}</div>`;
@@ -297,14 +306,16 @@ async function host(){
       <label>Время <select id="lim">${[15,20,25,30,40].map(v=>`<option ${v===G.lim?'selected':''} value="${v}">${v} сек</option>`).join('')}</select></label>
       <label>Вопросов <select id="cnt">${[5,10,15,20].map(v=>`<option ${v===G.cnt?'selected':''} value="${v}">${v}</option>`).join('')}</select></label>
       <label><input type="checkbox" id="mix" ${G.mix?'checked':''}> Перемешать</label>
+      <label><input type="checkbox" id="auto" ${G.auto?'checked':''}> Автопереход</label>
      </div>
      <h3 style="font-size:24px">Игроки: ${P.length}</h3>
      <div class="chips">${P.length?P.map(p=>`<span class="chip">${esc(p.name)}</span>`).join(''):'<span class="muted wait">Ждём первых игроков…</span>'}</div>
-     <a class="go lt" href="./" style="text-decoration:none;display:inline-flex;align-items:center">К презентации</a>
+     <a class="go lt" href="./" style="text-decoration:none;display:inline-flex;align-items:center">К тесту</a>
     </div></div>${hbar(info)}`;
    $('lim').onchange=e=>{G.lim=+e.target.value;ls.set('pkh6-lim',G.lim)};
    $('cnt').onchange=e=>{G.cnt=+e.target.value;ls.set('pkh6-cnt',G.cnt)};
    $('mix').onchange=e=>{G.mix=e.target.checked;ls.set('pkh6-mix',G.mix)};
+   $('auto').onchange=e=>{G.auto=e.target.checked;ls.set('pkh6-auto',G.auto)};
    bindBar();return;
   }
   const it=G.order[G.qi];
@@ -353,13 +364,29 @@ async function player(){
  const T='prokuror-hoot/t6/'+PIN,key='pkh6-me-'+PIN;
  const me=ls.get(key,null)||{id:rid(10),tok:rid(16),name:''};
  ls.set(key,me);
- let conn;try{conn=await connectAny(+params.get('b')||0)}catch(e){fail();return}
- cli=conn.c;
  let S=null,answered=ls.get(key+'-ans',''),shownKey='',seen=false,qRecv=0,qTimer=null;
- const send=m=>cli.publish(T+'/p/'+me.id,JSON.stringify({...m,tok:me.tok}),{qos:1});
- cli.subscribe(T+'/s',{qos:1});
- cli.on('connect',()=>{if(me.name)send({t:'join',name:me.name})});
- cli.on('message',(topic,buf)=>{
+ const send=m=>{if(cli)cli.publish(T+'/p/'+me.id,JSON.stringify({...m,tok:me.tok}),{qos:1})};
+ const tried=new Set();
+ /* подключение к серверу; если игры там нет, пробуем другой сервер */
+ async function attach(pref){
+  let conn;try{conn=await connectAny(pref)}catch(e){return false}
+  if(cli&&cli!==conn.c){try{cli.end(true)}catch(e){}}
+  cli=conn.c;tried.add(conn.i);
+  cli.subscribe(T+'/s',{qos:1});
+  cli.on('connect',()=>{if(me.name)send({t:'join',name:me.name});send({t:'hi'})});
+  cli.on('message',onMsg);
+  if(me.name)send({t:'join',name:me.name});
+  send({t:'hi'});
+  return true;
+ }
+ if(!await attach(+params.get('b')||0)){fail();return}
+ setTimeout(async()=>{
+  if(seen)return;
+  const other=BROKERS.findIndex((_,j)=>!tried.has(j));
+  if(other>=0)await attach(other);
+  setTimeout(()=>{if(!seen){S={ph:'nogame'};shownKey='';draw()}},7000);
+ },6000);
+ function onMsg(topic,buf){
   const s=buf.toString();seen=true;
   if(!s){S={ph:'gone'};shownKey='';draw();return}
   let n;try{n=JSON.parse(s)}catch(e){return}
@@ -368,9 +395,7 @@ async function player(){
   S=n;
   if(me.name&&S.pl&&!S.pl[me.id]&&S.ph!=='end'&&S.ph!=='paused')send({t:'join',name:me.name});
   draw();
- });
- setTimeout(()=>{if(!seen){S={ph:'nogame'};shownKey='';draw()}},7000);
- if(me.name)send({t:'join',name:me.name});
+ }
  function joinForm(){
   app.innerHTML=`<div class="card pl-wrap"><p class="muted" style="margin:0">PIN игры</p><h1 style="font-size:46px;letter-spacing:.06em">${PIN}</h1>
    <label for="nm" class="muted" style="display:block;margin-top:14px">Ваше имя</label>
@@ -391,7 +416,7 @@ async function player(){
  }
  function draw(){
   if(!S)return;
-  if(S.ph==='nogame'){app.innerHTML='<div class="card pl-wrap big"><h2>Игра не найдена</h2><p class="muted">Проверьте PIN или попросите ведущего открыть игру заново.</p></div>';return}
+  if(S.ph==='nogame'){app.innerHTML='<div class="card pl-wrap big"><h2>Игра не найдена</h2><p class="muted">Экран ведущего с QR-кодом должен быть открыт. Проверьте PIN или отсканируйте QR-код ещё раз.</p><button class="go" onclick="location.reload()">Попробовать снова</button></div>';return}
   if(S.ph==='gone'){app.innerHTML='<div class="card pl-wrap big"><h2>Игра закрыта</h2><p class="muted">Ведущий завершил эту сессию. Отсканируйте новый QR-код.</p></div>';return}
   if(S.ph==='paused'){shownKey='';app.innerHTML='<div class="card pl-wrap big"><h2 class="wait">Ведущий переподключается…</h2><p class="muted">Не закрывайте страницу, игра продолжится автоматически.</p></div>';return}
   const mine=S.pl&&S.pl[me.id];
