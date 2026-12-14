@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тема 6. Обращения в прокуратуру — 3D-тест · Prokuror-Hoot</title>
+<meta name="description" content="Тест по теме 6 «Рассмотрение органами прокуратуры заявлений и жалоб граждан, а также обращений юридических лиц»">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..800&family=Inter:wght@400;600;700&display=swap">
+<style>
+/* VOICE: учебная игра, бодро, но юридически точно
+   IDEA: Kahoot-лобби, переделанное под прокуратуру: PIN = номер статьи
+   PICTURE: четыре цветные фигуры-ответа, живые схемы и счётчики на слайдах
+   COLOUR and TYPE: фиолетовый фон, красный/синий/жёлтый/зелёный; Rubik + Inter
+   LAYOUT: шапка с вкладками, ниже сцена-презентация 16:9 или квиз */
+:root{--vio:#2B1055;--vio2:#3D1A78;--deep:#1E0A40;--paper:#F6F3FB;--card:#FBFAFD;--ink:#2B1055;--soft:#4A4060;--mute:#7A6E93;--lav:#D9CFF0;--red:#E21B3C;--blue:#1368CE;--yel:#FFB81C;--grn:#26890C;--line:#E2D9F3}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--vio);color:var(--paper);font:16px/1.5 Inter,Arial,sans-serif;overflow-x:clip;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 8% 12%,rgba(226,27,60,.25) 0 120px,transparent 121px),radial-gradient(circle at 92% 20%,rgba(19,104,206,.3) 0 160px,transparent 161px),radial-gradient(circle at 85% 92%,rgba(255,184,28,.18) 0 140px,transparent 141px),radial-gradient(circle at 12% 88%,rgba(38,137,12,.22) 0 110px,transparent 111px),var(--vio)}
+h1,h2,h3{font-family:Rubik,Arial,sans-serif;margin:0;line-height:1.08}
+button,input,select{font:inherit}
+button{cursor:pointer;border:0;color:inherit;background:none}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:4px solid var(--yel);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:1280px;margin:0 auto;padding:0 max(3vw,14px)}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 0}
+.brand{display:flex;align-items:center;gap:12px;font:700 20px Rubik,Arial,sans-serif;margin-right:auto}
+.shp{display:flex;gap:4px}.shp i{width:14px;height:14px;display:block}
+.tabs{display:flex;gap:6px;background:rgba(255,255,255,.1);padding:6px;border-radius:14px}
+.tabs button{padding:10px 18px;border-radius:10px;font-weight:600;min-height:44px}
+.tabs button[aria-selected=true]{background:var(--paper);color:var(--ink)}
+.live{background:var(--yel);color:var(--ink);font:700 16px Rubik,Arial,sans-serif;padding:12px 18px;border-radius:12px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;box-shadow:0 5px 0 #B8820A}
+</style>
+<header class="wrap top">
+ <div class="brand"><span class="shp" aria-hidden="true"><i style="background:var(--red);clip-path:polygon(50% 0,100% 100%,0 100%)"></i><i style="background:var(--blue);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)"></i><i style="background:var(--yel);border-radius:50%"></i><i style="background:var(--grn)"></i></span>Prokuror-Hoot <span class="d3">3D</span></div>
+ <a class="live" href="live.html">Live с группой</a>
+</header>
+
+<style>
+#quiz{padding-bottom:48px}
+.qpanel{background:rgba(255,255,255,.06);border-radius:24px;padding:clamp(20px,4vw,48px)}
+.lobby{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center}
+.lobby h2{font-size:clamp(30px,4.5vw,52px)}
+.lobby p{color:var(--lav);font-size:17px}
+.pinbig{background:var(--paper);color:var(--ink);border-radius:20px;padding:22px 28px;text-align:center;box-shadow:0 10px 0 rgba(0,0,0,.25)}
+.pinbig small{font-size:15px;font-weight:600}
+.pinbig b{display:block;font:800 clamp(40px,7vw,72px)/1.05 Rubik,Arial,sans-serif}
+.namein{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.namein input[type=text]{flex:1 1 200px;font-size:17px;padding:12px 16px;border-radius:12px;border:0;min-height:50px}
+.go{background:var(--yel);color:var(--ink);font:700 18px Rubik,Arial,sans-serif;padding:12px 26px;border-radius:12px;min-height:50px;box-shadow:0 6px 0 #B8820A;text-decoration:none;display:inline-flex;align-items:center}
+.go:active{transform:translateY(4px);box-shadow:0 2px 0 #B8820A}
+.go.lt{background:var(--paper);box-shadow:0 6px 0 #B3A6D6}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-weight:600}
+.timer{width:72px;height:72px;border-radius:50%;background:var(--vio2);display:grid;place-items:center;font:800 28px Rubik,Arial,sans-serif;border:4px solid var(--paper)}
+.qcard{background:var(--paper);color:var(--ink);border-radius:18px;padding:clamp(18px,3vw,32px);margin:16px 0;text-align:center;font:700 clamp(20px,2.6vw,32px)/1.25 Rubik,Arial,sans-serif;text-wrap:balance}
+.qbar{height:10px;background:rgba(255,255,255,.15);border-radius:6px;overflow:hidden}
+.qbar i{display:block;height:100%;background:var(--yel);width:100%;transition:width .25s linear}
+.ans{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ab{display:flex;align-items:center;gap:16px;padding:18px 20px;border-radius:14px;color:#FBFAFD;font-size:clamp(16px,1.7vw,20px);font-weight:600;text-align:left;min-height:92px;box-shadow:0 6px 0 rgba(0,0,0,.25);transition:transform .1s,opacity .2s}
+.ab:hover{transform:translateY(-2px)}
+.ab svg{flex:none;width:38px;height:38px}
+.ab.y{color:var(--ink)}.ab.dim{opacity:.35}
+.ab.ok{outline:5px solid #FBFAFD;outline-offset:-5px}
+.ab .mk{margin-left:auto;font-size:15px;font-weight:700;white-space:nowrap}
+.qfb{margin-top:16px;border-radius:16px;padding:18px 22px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;align-items:center}
+.qfb.good{background:var(--grn)}.qfb.bad{background:var(--red)}
+.qfb h3{font-size:24px}.qfb p{margin:0;font-size:16px}
+.qfb .pts{font:800 30px Rubik,Arial,sans-serif;grid-row:span 2}
+.qfb .go{grid-column:1/-1;justify-self:start;margin-top:8px}
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:24px 0}
+.pd{border-radius:16px;padding:18px;text-align:center}
+.pd b{display:block;font:800 clamp(30px,5vw,48px)/1 Rubik,Arial,sans-serif}
+.rev{display:flex;flex-direction:column;gap:10px;margin-top:20px}
+.rv{background:rgba(255,255,255,.08);border-radius:12px;padding:12px 16px;border-left:6px solid var(--grn)}
+.rv.no{border-left-color:var(--red)}
+.rv p{margin:4px 0 0;color:var(--lav);font-size:15px}
+.hist{margin-top:14px;font-size:15px;color:var(--lav)}
+@media(max-width:700px){.lobby{grid-template-columns:1fr}.ans{grid-template-columns:1fr}.ab{min-height:64px}.podium{grid-template-columns:1fr}.qfb{grid-template-columns:1fr}.qfb .pts{grid-row:auto}}
+</style>
+<style>
+/* ===== 3D media (тема 6) =====
+   IDEA: обращения летят в прокуратуру: WebGL-фон с конвертами, фигурами-ответами и кольцом-щитом,
+   стеклянная панель квиза, вращающийся куб в лобби, объёмные кнопки-ответы */
+body::before{z-index:-2}
+#bg3d{position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;pointer-events:none;display:block}
+.has3d body::before{opacity:.55}
+.brand .d3{font:800 13px Rubik,Arial,sans-serif;background:linear-gradient(135deg,var(--yel),var(--red));color:var(--ink);border-radius:8px;padding:3px 8px;transform:perspective(200px) rotateY(-18deg);box-shadow:3px 3px 0 rgba(0,0,0,.3)}
+.topic{font:600 15px Rubik,Arial,sans-serif;color:var(--lav);margin:0 0 14px;max-width:70ch}
+.qpanel{background:linear-gradient(150deg,rgba(30,10,64,.72),rgba(43,16,85,.5));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.12);box-shadow:0 30px 60px rgba(10,2,30,.4)}
+.lobby .eyeb{font:600 14px Rubik,Arial,sans-serif;color:var(--yel);letter-spacing:.04em;text-transform:uppercase;margin-bottom:10px;display:block}
+.stage3d{display:flex;flex-direction:column;align-items:center;gap:26px;perspective:900px}
+.cube3d{width:190px;height:190px;perspective:800px}
+.cube3d .cb{position:relative;width:100%;height:100%;transform-style:preserve-3d;animation:spin 14s linear infinite}
+.cube3d i{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:10px;font:800 19px/1.15 Rubik,Arial,sans-serif;font-style:normal;color:#FBFAFD;border-radius:16px;border:3px solid rgba(255,255,255,.35);box-shadow:inset 0 0 40px rgba(0,0,0,.25);backface-visibility:hidden}
+.cube3d .f1{background:var(--blue);transform:translateZ(95px)}
+.cube3d .f2{background:var(--red);transform:rotateY(180deg) translateZ(95px)}
+.cube3d .f3{background:var(--yel);color:var(--ink);transform:rotateY(90deg) translateZ(95px)}
+.cube3d .f4{background:var(--grn);transform:rotateY(-90deg) translateZ(95px);font-size:30px}
+.cube3d .f5{background:var(--vio2);transform:rotateX(90deg) translateZ(95px)}
+.cube3d .f6{background:#E2D9F3;color:var(--ink);transform:rotateX(-90deg) translateZ(95px);font-size:30px}
+@keyframes spin{from{transform:rotateX(-18deg) rotateY(0)}to{transform:rotateX(-18deg) rotateY(360deg)}}
+.pinbig{animation:bob 5s ease-in-out infinite;transform-style:preserve-3d}
+@keyframes bob{50%{transform:rotateY(-12deg) rotateX(6deg) translateY(-8px)}}
+.qcard{animation:qin .5s cubic-bezier(.2,.8,.2,1) both;box-shadow:0 16px 40px rgba(10,2,30,.45)}
+@keyframes qin{from{transform:perspective(800px) rotateX(-35deg) translateY(-20px);opacity:0}}
+.ab{box-shadow:0 8px 0 rgba(0,0,0,.3),0 18px 30px rgba(10,2,30,.35);transition:transform .12s,opacity .2s,box-shadow .12s}
+.ab:hover:not(:disabled){transform:perspective(600px) translateY(-3px) rotateX(8deg)}
+.ab:active:not(:disabled){transform:translateY(6px);box-shadow:0 2px 0 rgba(0,0,0,.3)}
+.r{background:var(--red)}.b{background:var(--blue)}.y{background:var(--yel)}.gr{background:var(--grn)}
+.qfb{animation:qin .4s both;box-shadow:0 14px 30px rgba(10,2,30,.35)}
+.pd{transform:perspective(700px) rotateX(10deg);box-shadow:0 10px 0 rgba(0,0,0,.25),0 24px 40px rgba(10,2,30,.35);animation:rise3 .6s cubic-bezier(.2,.8,.2,1) both}
+.pd:nth-child(2){animation-delay:.12s}.pd:nth-child(3){animation-delay:.24s}
+@keyframes rise3{from{opacity:0;transform:perspective(700px) rotateX(70deg) translateY(30px)}}
+.srcs{margin-top:22px;font-size:13px;color:#9F92C4}
+@media(max-width:700px){.cube3d{width:130px;height:130px}.cube3d i{font-size:14px;border-radius:12px}.cube3d .f4,.cube3d .f6{font-size:22px}
+ .cube3d .f1{transform:translateZ(65px)}.cube3d .f2{transform:rotateY(180deg) translateZ(65px)}.cube3d .f3{transform:rotateY(90deg) translateZ(65px)}.cube3d .f4{transform:rotateY(-90deg) translateZ(65px)}.cube3d .f5{transform:rotateX(90deg) translateZ(65px)}.cube3d .f6{transform:rotateX(-90deg) translateZ(65px)}}
+@media (prefers-reduced-motion:reduce){.cube3d .cb,.pinbig,.qcard,.pd{animation:none!important}}
+</style>
+<main id="quiz" class="wrap"><p class="topic">Прокурорская деятельность РУз · Тема 6. Рассмотрение органами прокуратуры заявлений и жалоб граждан, а также обращений юридических лиц</p><div class="qpanel" id="qroot"></div>
+<p class="srcs">Источники: Конституция РУз (2023), ст. 40, 55; Закон «О прокуратуре» (ред. на 15.08.2025), ст. 7, 25, 26; Закон «Об обращениях физических и юридических лиц» ЗРУ-445 (ред. на 15.10.2026); UzDaily, 28.10.2026.</p></main>
+<script src="questions.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const COL=['r','b','y','gr'];
+/* ---------- solo quiz ---------- */
+const Q=window.PK_Q||[];
+const SH=['<svg viewBox="0 0 40 40" aria-hidden="true"><polygon points="20,4 38,36 2,36" fill="#FBFAFD"/></svg>','<svg viewBox="0 0 40 40" aria-hidden="true"><polygon points="20,2 38,20 20,38 2,20" fill="#FBFAFD"/></svg>','<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="#2B1055"/></svg>','<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="4" width="32" height="32" fill="#FBFAFD"/></svg>'];
+const LIMIT=25,root=$('#qroot');let st={},tick=null;
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function lobby(){clearInterval(tick);const best=ls.get('pk6-best',null),name=ls.get('pk6-name','');
+ root.innerHTML=`<div class="lobby"><div><span class="eyeb">Тема 6 · 3D-тест</span><h2>Обращения граждан и юрлиц в прокуратуру</h2><p>${Q.length} вопросов по ст. 7 Закона «О прокуратуре» и Закону «Об обращениях физических и юридических лиц». На каждый ${LIMIT} секунд. Быстрый верный ответ приносит больше очков, серия верных ответов даёт бонус.</p>
+  <div class="namein"><label for="nm" style="position:absolute;left:-9999px">Ваше имя</label><input type="text" id="nm" placeholder="Ваше имя" maxlength="30" value="${esc(name)}"><button class="go" id="start">Играть</button></div>
+  <div class="namein"><label style="display:flex;gap:8px;align-items:center;font-size:15px;color:var(--lav)"><input type="checkbox" id="mix" checked style="width:20px;height:20px"> Перемешать вопросы</label></div>
+  <p class="hist">Играете всей группой? Откройте <a href="live.html" style="color:var(--yel);font-weight:700">Live-режим</a>: на экране появится QR-код, студенты подключатся с телефонов.</p>
+  ${best?`<p class="hist">Лучший результат на этом устройстве: ${esc(best.name)}, ${best.score} очков (${best.right}/${Q.length})</p>`:''}</div>
+  <div class="stage3d"><div class="cube3d" aria-hidden="true"><div class="cb"><i class="f1">Заявление</i><i class="f2">Жалоба</i><i class="f3">Предложение</i><i class="f4">ст. 7</i><i class="f5">15 дней</i><i class="f6">ст. 40</i></div></div><div class="pinbig"><small>PIN темы</small><b>ст. 7</b><small>Закон «О прокуратуре»</small></div></div></div>`;
+ $('#start').onclick=()=>{const n=$('#nm').value.trim()||'Игрок';ls.set('pk6-name',n);st={name:n,list:$('#mix').checked?shuffle(Q):Q.slice(),i:0,score:0,streak:0,log:[]};ask()};
+ $('#nm').onkeydown=e=>{if(e.key==='Enter')$('#start').click()}}
+function ask(){const it=st.list[st.i];st.t0=performance.now();st.done=false;
+ root.innerHTML=`<div class="qhead"><span>Вопрос ${st.i+1} из ${st.list.length}</span><span>${esc(st.name)} · ${st.score} очков${st.streak>1?` · серия ${st.streak}`:''}</span><div class="timer" id="tm">${LIMIT}</div></div><div class="qcard">${esc(it.q)}</div><div class="qbar"><i id="br"></i></div>
+  <div class="ans" style="margin-top:16px">${it.a.map((a,k)=>`<button class="ab ${COL[k]}" data-k="${k}">${SH[k]}<span>${esc(a)}</span></button>`).join('')}</div><div id="fbx"></div>`;
+ root.querySelectorAll('.ab').forEach(b=>b.onclick=()=>pick(+b.dataset.k));
+ clearInterval(tick);tick=setInterval(()=>{const left=Math.max(0,LIMIT-(performance.now()-st.t0)/1000);$('#tm').textContent=Math.ceil(left);$('#br').style.width=(left/LIMIT*100)+'%';if(left<=0)pick(-1)},200);
+ root.scrollIntoView({block:'start',behavior:'smooth'})}
+function pick(k){if(st.done)return;st.done=true;clearInterval(tick);
+ const it=st.list[st.i],el=Math.min(LIMIT,(performance.now()-st.t0)/1000),ok=k===it.c;let pts=0;
+ if(ok){st.streak++;pts=Math.round(1000*(1-el/LIMIT/2))+Math.min(500,(st.streak-1)*100)}else st.streak=0;
+ st.score+=pts;st.log.push({q:it.q,ok,right:it.a[it.c],mine:k<0?'нет ответа':it.a[k],e:it.e});
+ root.querySelectorAll('.ab').forEach(b=>{const j=+b.dataset.k;b.disabled=true;if(j===it.c){b.classList.add('ok');b.insertAdjacentHTML('beforeend','<span class="mk">верно</span>')}else b.classList.add('dim')});
+ const last=st.i===st.list.length-1;
+ $('#fbx').innerHTML=`<div class="qfb ${ok?'good':'bad'}"><h3>${ok?'Верно!':(k<0?'Время вышло':'Неверно')}</h3><span class="pts">+${pts}</span><p>${esc(it.e)}</p><button class="go" id="nx">${last?'Итоги':'Дальше'}</button></div>`;
+ const nx=$('#nx');nx.focus({preventScroll:true});nx.onclick=()=>{if(last)finish();else{st.i++;ask()}}}
+function finish(){const right=st.log.filter(x=>x.ok).length,best=ls.get('pk6-best',null);
+ if(!best||st.score>best.score)ls.set('pk6-best',{name:st.name,score:st.score,right});
+ const grade=right>=18?'Готов к экзамену':right>=14?'Хороший уровень':right>=10?'Стоит повторить сроки и гарантии':'Пройдите презентацию ещё раз';
+ root.innerHTML=`<h2 style="font-size:clamp(28px,4vw,46px)">${esc(st.name)}, игра окончена</h2><p style="color:var(--lav);font-size:18px;margin:8px 0 0">${grade}</p>
+  <div class="podium"><div class="pd" style="background:var(--blue)"><b>${st.score}</b>очков</div><div class="pd" style="background:var(--grn)"><b>${right}/${st.log.length}</b>верных ответов</div><div class="pd" style="background:var(--yel);color:var(--ink)"><b>${Math.round(right/st.log.length*100)}%</b>точность</div></div>
+  <div style="display:flex;gap:12px;flex-wrap:wrap"><button class="go" id="again">Сыграть ещё</button><button class="go lt" id="copy">Скопировать результат</button></div>
+  <h3 style="margin-top:28px;font-size:22px">Разбор ответов</h3>
+  <div class="rev">${st.log.map((x,i)=>`<div class="rv ${x.ok?'':'no'}"><b>${i+1}. ${esc(x.q)}</b><p>${x.ok?'Верно':'Ваш ответ: '+esc(x.mine)+'. Правильно: '+esc(x.right)}. ${esc(x.e)}</p></div>`).join('')}</div>`;
+ $('#again').onclick=lobby;
+ $('#copy').onclick=e=>{const t=`Тест «Обращения в прокуратуру», тема 6: ${st.name}, ${st.score} очков, ${right}/${st.log.length} верных.`;navigator.clipboard.writeText(t).then(()=>e.target.textContent='Скопировано').catch(()=>e.target.textContent='Не удалось скопировать')}}
+lobby();
+lobby();
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="bg3d.js"></script>
+</body>
+</html>
