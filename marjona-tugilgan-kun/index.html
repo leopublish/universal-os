@@ -71,7 +71,6 @@ footer{text-align:center;font:600 26px Caveat,cursive;color:var(--soft);padding:
   </section>
 
 
-  <button class="again" id="again">Yana bir bor ko'rish ✦</button>
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -133,7 +132,7 @@ footer{text-align:center;font:600 26px Caveat,cursive;color:var(--soft);padding:
   const hero = document.getElementById('hero');
   const finish = () => { hero.classList.add('ready'); burst(260); };
   let replay = null;
-  document.getElementById('again').addEventListener('click', () => { scrollTo({ top: 0, behavior: 'smooth' }); if (replay) replay(); else burst(240); });
+  document.getElementById('again')?.addEventListener('click', () => { scrollTo({ top: 0, behavior: 'smooth' }); if (replay) replay(); else burst(240); });
 
   const countEl = document.getElementById('count');
   const countdown = done => {
