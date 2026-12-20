@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tug'ilgan kuningiz bilan, Marjona!</title>
-<meta name="claude:search" content="A 3D birthday greeting page for a friend. Thousands of glowing particles fly in from deep space and assemble into her name, with orbiting rings, a starfield, a confetti burst, a glass card with a birthday wish,. A futuristic digital birthday card.">
+<meta name="claude:search" content="A 3D birthday greeting page for a friend. Thousands of glowing particles fly in from deep space and assemble into her name, with orbiting rings, a starfield, a confetti burst, a glass card with a birthday wish, and the wish lines appearing one by one word by word,. A futuristic digital birthday card.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
 <style>
@@ -42,7 +42,17 @@ h2{font:700 clamp(24px,4vw,36px)/1.15 Unbounded,sans-serif;text-align:center;mar
 .again{display:block;margin:10px auto 0;font:600 16px Unbounded,sans-serif;color:#fff;border:0;border-radius:40px;padding:16px 32px;min-height:52px;cursor:pointer;background:linear-gradient(90deg,var(--violet),var(--pink));box-shadow:0 0 30px rgba(255,95,162,.5)}
 .again:focus-visible{outline:3px solid var(--cyan);outline-offset:4px}
 footer{text-align:center;font:600 26px Caveat,cursive;color:var(--soft);padding:20px 0 50px}
-@media (prefers-reduced-motion:reduce){.scrollhint{animation:none}#count{display:none}}
+.hero>*{transition:opacity .9s,transform .9s}
+body.storymode .hero .kicker,body.storymode .hero .bottom{opacity:0!important}
+#story{position:fixed;inset:0;z-index:18;display:grid;place-items:center;padding:24px;text-align:center;pointer-events:none;opacity:0;transition:opacity .6s}
+#story.on{opacity:1;pointer-events:auto;cursor:pointer}
+#story .line{max-width:900px;font:700 clamp(24px,5.4vw,54px)/1.25 Unbounded,sans-serif;color:#fff;text-shadow:0 0 24px rgba(155,107,255,.7),0 0 60px rgba(255,95,162,.35)}
+#story .line.sig{font:600 clamp(34px,7vw,64px)/1.2 Caveat,cursive;color:var(--pink);text-shadow:0 0 22px rgba(255,95,162,.7)}
+#story .wd{display:inline-block;opacity:0;filter:blur(10px);transform:translateY(18px) scale(.96);transition:opacity .55s,filter .55s,transform .55s}
+#story .wd.in{opacity:1;filter:none;transform:none}
+#story.out .wd{opacity:0;filter:blur(8px);transform:translateY(-14px)}
+#story .tap{position:fixed;bottom:22px;left:0;right:0;font-size:12px;color:var(--soft);opacity:.7}
+@media (prefers-reduced-motion:reduce){#story{display:none}.scrollhint{animation:none}#count{display:none}}
 </style>
 </head>
 <body>
@@ -50,6 +60,7 @@ footer{text-align:center;font:600 26px Caveat,cursive;color:var(--soft);padding:
 <div class="vignette"></div>
 <canvas id="fx"></canvas>
 <div id="count"></div>
+<div id="story"><div class="line" id="storyLine"></div><div class="tap">bosib keyingisiga o'ting</div></div>
 
 <main>
   <div class="hero" id="hero">
@@ -65,7 +76,7 @@ footer{text-align:center;font:600 26px Caveat,cursive;color:var(--soft);padding:
     <div class="glass">
       <p class="first">Marjona, tug'ilgan kuningiz muborak bo'lsin!</p>
       <p>Sizga avvalo sog'lik va ko'ngil xotirjamligini tilayman. Erasmusni yutamiz va bahorda Rimga birga boramiz. Roma Tre'da birga o'qiymiz, Kolizey yonida qahva ichamiz va bugungi kunni kulib eslaymiz.</p>
-      <p>Doim shunday samimiy va quvnoq bo'lib qoling. Bamisoli oydek doim nur sochib turing, pastdagilarning ko'zi qamashib ketsin. Tug'ilgan kuningiz bilan yana bir bor tabriklayman!</p>
+      <p>Doim shunday samimiy va quvnoq bo'lib qoling. Bamisoli oy kabi doim nur sochib turing, pastdagilarning ko'zi qamashib ketsin. Tug'ilgan kuningiz bilan yana bir bor tabriklayman!</p>
       <p class="sign">65 tadan ko'p davlatda bo'lgan Murodjon</p>
     </div>
   </section>
@@ -130,7 +141,44 @@ footer{text-align:center;font:600 26px Caveat,cursive;color:var(--soft);padding:
   }
 
   const hero = document.getElementById('hero');
-  const finish = () => { hero.classList.add('ready'); burst(260); };
+  let dim = 0;
+  const LINES = [
+    "Marjona, tug'ilgan kuningiz muborak bo'lsin!",
+    "Sizga avvalo sog'lik va ko'ngil xotirjamligini tilayman.",
+    "Erasmusni yutamiz va bahorda Rimga birga boramiz.",
+    "Roma Tre'da birga o'qiymiz, Kolizey yonida qahva ichamiz va bugungi kunni kulib eslaymiz.",
+    "Doim shunday samimiy va quvnoq bo'lib qoling.",
+    "Bamisoli oy kabi doim nur sochib turing, pastdagilarning ko'zi qamashib ketsin.",
+    "Tug'ilgan kuningiz bilan yana bir bor tabriklayman!"
+  ];
+  const SIG = "65 tadan ko'p davlatda bo'lgan Murodjon";
+  const story = document.getElementById('story'), lineEl = document.getElementById('storyLine');
+  const wait = ms => new Promise(r => { const t = setTimeout(r, ms); story.onclick = () => { clearTimeout(t); r(); }; });
+  const esc = t => t.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const showLine = async (text, sig) => {
+    lineEl.className = 'line' + (sig ? ' sig' : '');
+    story.classList.remove('out');
+    const words = text.split(' ');
+    lineEl.innerHTML = words.map(w => `<span class="wd">${esc(w)}</span>`).join(' ');
+    const spans = lineEl.querySelectorAll('.wd');
+    spans.forEach((sp, i) => setTimeout(() => sp.classList.add('in'), 140 * i));
+    await wait(140 * words.length + 1400 + text.length * 45);
+    story.classList.add('out');
+    await new Promise(r => setTimeout(r, 650));
+  };
+  const runStory = async () => {
+    if (reduce) return;
+    await new Promise(r => setTimeout(r, 2200));
+    document.body.classList.add('storymode'); dim = 1;
+    story.classList.add('on');
+    for (const l of LINES) await showLine(l);
+    burst(200);
+    await showLine(SIG, true);
+    story.classList.remove('on'); story.onclick = null;
+    document.body.classList.remove('storymode'); dim = 0;
+    setTimeout(() => document.querySelector('.glass').scrollIntoView({ behavior: 'smooth', block: 'center' }), 900);
+  };
+  const finish = () => { hero.classList.add('ready'); burst(260); runStory(); };
   let replay = null;
   document.getElementById('again')?.addEventListener('click', () => { scrollTo({ top: 0, behavior: 'smooth' }); if (replay) replay(); else burst(240); });
 
@@ -193,7 +241,7 @@ footer{text-align:center;font:600 26px Caveat,cursive;color:var(--soft);padding:
     group.add(r1, r2);
 
     // name particles, built after the font loads
-    let N = 0, pos, start, targets = [], delay, nameGeo = null;
+    let nameMat = null, N = 0, pos, start, targets = [], delay, nameGeo = null;
     const makeName = () => {
       const tc = document.createElement('canvas'), W = 1200, H = 300;
       tc.width = W; tc.height = H;
@@ -219,7 +267,8 @@ footer{text-align:center;font:600 26px Caveat,cursive;color:var(--soft);padding:
       nameGeo = new T.BufferGeometry();
       nameGeo.setAttribute('position', new T.BufferAttribute(pos, 3));
       nameGeo.setAttribute('color', new T.BufferAttribute(col, 3));
-      group.add(new T.Points(nameGeo, mat(1.35)));
+      nameMat = mat(1.35);
+      group.add(new T.Points(nameGeo, nameMat));
     };
 
     const fit = () => {
@@ -260,6 +309,7 @@ footer{text-align:center;font:600 26px Caveat,cursive;color:var(--soft);padding:
       group.rotation.y += ((px * .5) - group.rotation.y) * .05;
       group.rotation.x += ((py * .3 + sy * .5) - group.rotation.x) * .05;
       group.position.y = sy * 30;
+      if (nameMat) nameMat.opacity += ((dim ? .28 : 1) - nameMat.opacity) * .06;
       renderer.render(scene, camera);
       requestAnimationFrame(loop);
     };
