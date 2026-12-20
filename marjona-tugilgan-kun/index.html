@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tug'ilgan kuningiz bilan, Marjona!</title>
-<meta name="claude:search" content="A 3D birthday greeting page for a friend. Thousands of glowing particles fly in from deep space and assemble into her name, with orbiting rings, a starfield, a confetti burst, a glass card with a birthday wish, and the wish lines appearing one by one word by word,. A futuristic digital birthday card.">
+<meta name="claude:search" content="A 3D birthday greeting page for a friend. Thousands of glowing particles fly in from deep space and assemble into her name, with orbiting rings, a starfield, a confetti burst, and the birthday wish playing line by line, word by word, in glowing gradient type,. A futuristic digital birthday card.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
 <style>
@@ -44,14 +44,26 @@ h2{font:700 clamp(24px,4vw,36px)/1.15 Unbounded,sans-serif;text-align:center;mar
 footer{text-align:center;font:600 26px Caveat,cursive;color:var(--soft);padding:20px 0 50px}
 .hero>*{transition:opacity .9s,transform .9s}
 body.storymode .hero .kicker,body.storymode .hero .bottom{opacity:0!important}
-#story{position:fixed;inset:0;z-index:18;display:grid;place-items:center;padding:24px;text-align:center;pointer-events:none;opacity:0;transition:opacity .6s}
+#story{position:fixed;inset:0;z-index:18;display:grid;place-items:center;padding:28px;text-align:center;pointer-events:none;opacity:0;transition:opacity .6s}
 #story.on{opacity:1;pointer-events:auto;cursor:pointer}
-#story .line{max-width:900px;font:700 clamp(24px,5.4vw,54px)/1.25 Unbounded,sans-serif;color:#fff;text-shadow:0 0 24px rgba(155,107,255,.7),0 0 60px rgba(255,95,162,.35)}
-#story .line.sig{font:600 clamp(34px,7vw,64px)/1.2 Caveat,cursive;color:var(--pink);text-shadow:0 0 22px rgba(255,95,162,.7)}
-#story .wd{display:inline-block;opacity:0;filter:blur(10px);transform:translateY(18px) scale(.96);transition:opacity .55s,filter .55s,transform .55s}
+#story .glowbg{position:absolute;inset:0;background:radial-gradient(60% 45% at 50% 50%,rgba(155,107,255,.28),transparent 70%),radial-gradient(40% 30% at 30% 60%,rgba(255,95,162,.18),transparent 70%),radial-gradient(40% 30% at 70% 40%,rgba(79,227,255,.14),transparent 70%);animation:breathe 6s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.08);opacity:.75}}
+#story .wrap{position:relative;max-width:920px;perspective:800px}
+#story .line{font:700 clamp(26px,5.6vw,58px)/1.22 Unbounded,sans-serif;letter-spacing:-.5px;color:#fff;text-shadow:0 2px 30px rgba(155,107,255,.55)}
+#story .line.sig{font:600 clamp(36px,7.5vw,70px)/1.15 Caveat,cursive;letter-spacing:0;color:var(--pink);text-shadow:0 0 26px rgba(255,95,162,.75)}
+#story .wd{display:inline-block;opacity:0;filter:blur(12px);transform:rotateX(-75deg) translateY(26px);transform-origin:50% 100%;transition:opacity .7s cubic-bezier(.2,.8,.2,1),filter .7s,transform .8s cubic-bezier(.2,.8,.2,1)}
 #story .wd.in{opacity:1;filter:none;transform:none}
-#story.out .wd{opacity:0;filter:blur(8px);transform:translateY(-14px)}
-#story .tap{position:fixed;bottom:22px;left:0;right:0;font-size:12px;color:var(--soft);opacity:.7}
+#story .hl{background:linear-gradient(100deg,var(--cyan),var(--violet) 35%,var(--pink) 65%,#ffd27a);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 18px rgba(255,95,162,.45));animation:shim 3.5s linear infinite}
+#story .wd.hl:not(.in){filter:blur(12px)}
+@keyframes shim{to{background-position:-250% 0}}
+#story .rule{height:2px;width:0;margin:28px auto 0;border-radius:2px;background:linear-gradient(90deg,transparent,var(--cyan),var(--pink),transparent);box-shadow:0 0 16px var(--pink);transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+#story.drawn .rule{width:min(260px,60vw)}
+#story.out .wd{opacity:0;filter:blur(10px);transform:translateY(-22px) scale(.98)}
+#story.out .rule{width:0}
+#story .tap{position:fixed;bottom:22px;left:0;right:0;font-size:12px;color:var(--soft);opacity:.6}
+.sigEnd{margin-top:18px;font:600 clamp(26px,5vw,40px)/1.15 Caveat,cursive;color:var(--pink);text-shadow:0 0 18px rgba(255,95,162,.6);opacity:0;transform:translateY(12px);transition:1.2s .3s}
+.ended .sigEnd{opacity:1;transform:none}
+.bottom .big{background:linear-gradient(100deg,#fff,var(--cyan) 30%,var(--violet) 55%,var(--pink) 80%,#fff);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shim 5s linear infinite}
 @media (prefers-reduced-motion:reduce){#story{display:none}.scrollhint{animation:none}#count{display:none}}
 </style>
 </head>
@@ -60,7 +72,7 @@ body.storymode .hero .kicker,body.storymode .hero .bottom{opacity:0!important}
 <div class="vignette"></div>
 <canvas id="fx"></canvas>
 <div id="count"></div>
-<div id="story"><div class="line" id="storyLine"></div><div class="tap">bosib keyingisiga o'ting</div></div>
+<div id="story"><div class="glowbg"></div><div class="wrap"><div class="line" id="storyLine"></div><div class="rule"></div></div><div class="tap">bosib keyingisiga o'ting</div></div>
 
 <main>
   <div class="hero" id="hero">
@@ -68,18 +80,10 @@ body.storymode .hero .kicker,body.storymode .hero .bottom{opacity:0!important}
     <div class="bottom">
       <h1 class="big">Marjona!</h1>
       <div class="date">21 · 12</div>
-      <div class="scrollhint">pastga suring ↓</div>
+      <div class="sigEnd">65 tadan ko'p davlatda bo'lgan Murodjon</div>
     </div>
   </div>
 
-  <section>
-    <div class="glass">
-      <p class="first">Marjona, tug'ilgan kuningiz muborak bo'lsin!</p>
-      <p>Sizga avvalo sog'lik va ko'ngil xotirjamligini tilayman. Erasmusni yutamiz va bahorda Rimga birga boramiz. Roma Tre'da birga o'qiymiz, Kolizey yonida qahva ichamiz va bugungi kunni kulib eslaymiz.</p>
-      <p>Doim shunday samimiy va quvnoq bo'lib qoling. Bamisoli oy kabi doim nur sochib turing, pastdagilarning ko'zi qamashib ketsin. Tug'ilgan kuningiz bilan yana bir bor tabriklayman!</p>
-      <p class="sign">65 tadan ko'p davlatda bo'lgan Murodjon</p>
-    </div>
-  </section>
 
 
 </main>
@@ -143,13 +147,13 @@ body.storymode .hero .kicker,body.storymode .hero .bottom{opacity:0!important}
   const hero = document.getElementById('hero');
   let dim = 0;
   const LINES = [
-    "Marjona, tug'ilgan kuningiz muborak bo'lsin!",
-    "Sizga avvalo sog'lik va ko'ngil xotirjamligini tilayman.",
-    "Erasmusni yutamiz va bahorda Rimga birga boramiz.",
-    "Roma Tre'da birga o'qiymiz, Kolizey yonida qahva ichamiz va bugungi kunni kulib eslaymiz.",
-    "Doim shunday samimiy va quvnoq bo'lib qoling.",
-    "Bamisoli oy kabi doim nur sochib turing, pastdagilarning ko'zi qamashib ketsin.",
-    "Tug'ilgan kuningiz bilan yana bir bor tabriklayman!"
+    "*Marjona,* tug'ilgan kuningiz *muborak* bo'lsin!",
+    "Sizga avvalo *sog'lik* va ko'ngil *xotirjamligini* tilayman.",
+    "*Erasmusni* yutamiz va bahorda *Rimga* birga boramiz.",
+    "*Roma* *Tre'da* birga o'qiymiz, *Kolizey* yonida qahva ichamiz va bugungi kunni kulib eslaymiz.",
+    "Doim shunday *samimiy* va *quvnoq* bo'lib qoling.",
+    "Bamisoli *oy* kabi doim *nur* sochib turing, pastdagilarning ko'zi qamashib ketsin.",
+    "Tug'ilgan kuningiz bilan yana bir bor *tabriklayman!*"
   ];
   const SIG = "65 tadan ko'p davlatda bo'lgan Murodjon";
   const story = document.getElementById('story'), lineEl = document.getElementById('storyLine');
@@ -157,12 +161,13 @@ body.storymode .hero .kicker,body.storymode .hero .bottom{opacity:0!important}
   const esc = t => t.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const showLine = async (text, sig) => {
     lineEl.className = 'line' + (sig ? ' sig' : '');
-    story.classList.remove('out');
+    story.classList.remove('out', 'drawn');
     const words = text.split(' ');
-    lineEl.innerHTML = words.map(w => `<span class="wd">${esc(w)}</span>`).join(' ');
+    lineEl.innerHTML = words.map(w => { const h = /^\*.*\*$/.test(w); return `<span class="wd${h ? ' hl' : ''}">${esc(h ? w.slice(1, -1) : w)}</span>`; }).join(' ');
     const spans = lineEl.querySelectorAll('.wd');
-    spans.forEach((sp, i) => setTimeout(() => sp.classList.add('in'), 140 * i));
-    await wait(140 * words.length + 1400 + text.length * 45);
+    spans.forEach((sp, i) => setTimeout(() => sp.classList.add('in'), 160 * i));
+    setTimeout(() => story.classList.add('drawn'), 160 * words.length + 200);
+    await wait(160 * words.length + 1600 + text.length * 45);
     story.classList.add('out');
     await new Promise(r => setTimeout(r, 650));
   };
@@ -176,7 +181,7 @@ body.storymode .hero .kicker,body.storymode .hero .bottom{opacity:0!important}
     await showLine(SIG, true);
     story.classList.remove('on'); story.onclick = null;
     document.body.classList.remove('storymode'); dim = 0;
-    setTimeout(() => document.querySelector('.glass').scrollIntoView({ behavior: 'smooth', block: 'center' }), 900);
+    setTimeout(() => (hero.classList.add('ended'), burst(260)), 900);
   };
   const finish = () => { hero.classList.add('ready'); burst(260); runStory(); };
   let replay = null;
