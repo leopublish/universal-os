@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tug'ilgan kuningiz bilan, Marjona!</title>
+<meta name="claude:search" content="A 3D birthday greeting page for a friend. Thousands of glowing particles fly in from deep space and assemble into her name, with orbiting rings, a starfield, a confetti burst, a glass card with a wish about friendship and studying abroad,. A futuristic digital birthday card.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#f4ecff;--soft:#c9b9e8;--pink:#ff5fa2;--violet:#9b6bff;--cyan:#4fe3ff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#06030f;color:var(--ink);font:17px/1.65 Manrope,system-ui,sans-serif;overflow-x:clip}
+#scene{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
+.vignette{position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse at 50% 45%,transparent 40%,rgba(6,3,15,.85) 100%)}
+main{position:relative;z-index:5}
+.hero{height:100svh;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;padding:9vh 18px 6vh;pointer-events:none}
+.kicker{font:500 clamp(15px,2.6vw,22px)/1.2 Unbounded,sans-serif;letter-spacing:.5px;opacity:0;transform:translateY(-14px);transition:1.2s .2s;background:linear-gradient(90deg,var(--cyan),var(--violet),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.bottom{opacity:0;transform:translateY(14px);transition:1.2s .6s}
+.big{font:700 clamp(26px,5vw,46px)/1.1 Unbounded,sans-serif;margin:0 0 10px;text-shadow:0 0 30px rgba(155,107,255,.6)}
+.date{display:inline-block;font:500 14px Unbounded,sans-serif;letter-spacing:2px;padding:8px 18px;border-radius:30px;border:1px solid rgba(79,227,255,.45);color:var(--cyan);background:rgba(79,227,255,.08)}
+.scrollhint{margin-top:22px;font-size:13px;color:var(--soft);animation:bob 2s ease-in-out infinite}
+.ready .kicker,.ready .bottom{opacity:1;transform:none}
+@keyframes bob{50%{transform:translateY(6px)}}
+#count{position:fixed;inset:0;display:grid;place-items:center;z-index:20;pointer-events:none;font:700 clamp(90px,22vw,200px)/1 Unbounded,sans-serif;color:#fff;text-shadow:0 0 40px var(--violet),0 0 90px var(--pink)}
+#count span{animation:pop .75s ease-out forwards}
+@keyframes pop{0%{opacity:0;transform:scale(2.4)}30%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.6)}}
+section{max-width:1080px;margin:0 auto;padding:60px 18px}
+.glass{position:relative;max-width:720px;margin:0 auto;padding:40px clamp(22px,5vw,54px);border-radius:28px;background:linear-gradient(150deg,rgba(255,255,255,.09),rgba(255,255,255,.03));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 30px 80px -30px rgba(155,107,255,.55),inset 0 0 0 1px rgba(255,255,255,.14)}
+.glass p{margin:0 0 15px}
+.glass .first{font:600 clamp(20px,3.4vw,28px)/1.3 Unbounded,sans-serif;margin-bottom:20px}
+.sign{font:600 38px/1 Caveat,cursive;text-align:right;margin:22px 0 0!important;color:var(--pink);text-shadow:0 0 18px rgba(255,95,162,.6)}
+h2{font:700 clamp(24px,4vw,36px)/1.15 Unbounded,sans-serif;text-align:center;margin:0 0 34px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:22px;perspective:900px}
+.card{position:relative;aspect-ratio:4/5;border-radius:22px;overflow:hidden;transform-style:preserve-3d;transition:transform .25s ease-out;background:var(--g);box-shadow:0 24px 50px -24px rgba(0,0,0,.8),inset 0 0 0 1px rgba(255,255,255,.18)}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card .l{position:absolute;inset:0;display:grid;place-items:center;font:700 92px/1 Unbounded,sans-serif;color:rgba(255,255,255,.92);text-shadow:0 0 30px rgba(255,255,255,.55);transform:translateZ(60px)}
+.card .w{position:absolute;left:0;right:0;bottom:0;padding:16px 18px;font:600 17px Unbounded,sans-serif;background:linear-gradient(transparent,rgba(6,3,15,.75));transform:translateZ(40px)}
+.card .shine{position:absolute;inset:0;background:radial-gradient(circle at var(--mx,50%) var(--my,30%),rgba(255,255,255,.35),transparent 55%);mix-blend-mode:overlay}
+.credit{text-align:center;font-size:14px;color:var(--soft);margin:24px 0 0}
+.again{display:block;margin:10px auto 0;font:600 16px Unbounded,sans-serif;color:#fff;border:0;border-radius:40px;padding:16px 32px;min-height:52px;cursor:pointer;background:linear-gradient(90deg,var(--violet),var(--pink));box-shadow:0 0 30px rgba(255,95,162,.5)}
+.again:focus-visible{outline:3px solid var(--cyan);outline-offset:4px}
+footer{text-align:center;font:600 26px Caveat,cursive;color:var(--soft);padding:20px 0 50px}
+@media (prefers-reduced-motion:reduce){.scrollhint{animation:none}#count{display:none}}
+</style>
+</head>
+<body>
+<canvas id="scene"></canvas>
+<div class="vignette"></div>
+<canvas id="fx"></canvas>
+<div id="count"></div>
+
+<main>
+  <div class="hero" id="hero">
+    <div class="kicker">Tug'ilgan kuningiz bilan</div>
+    <div class="bottom">
+      <h1 class="big">Marjona!</h1>
+      <div class="date">21 · 12</div>
+      <div class="scrollhint">pastga suring ↓</div>
+    </div>
+  </div>
+
+  <section>
+    <div class="glass">
+      <p class="first">Marjona, tug'ilgan kuningiz muborak bo'lsin!</p>
+      <p>Sizga avvalo sog'lik va ko'ngil xotirjamligini tilayman. Erasmusni yutamiz va bahorda Rimga birga boramiz. Roma Tre'da birga o'qiymiz, Kolizey yonida qahva ichamiz va bugungi kunni kulib eslaymiz.</p>
+      <p>Siz bilan do'stlashganim hayotimdagi eng yaxshi narsalardan biri. Birga kulgan, birga reja tuzgan kunlarimiz uchun rahmat. Oldinda bundan ham qiziqroq sarguzashtlar kutyapti.</p>
+      <p>Doim shunday samimiy va quvnoq bo'lib qoling. Bamisoli oydek doim nur sochib turing, pastdagilarning ko'zi qamashib ketsin. Yangi yoshingiz omadli kelsin.</p>
+      <p class="sign">Murodjon</p>
+    </div>
+  </section>
+
+
+  <button class="again" id="again">Yana bir bor ✦</button>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+  // Photos: put {src: "data:image/jpeg;base64,..."} items here.
+  const PHOTOS = [];
+  const WORDS = [
+    ["Do'stlik","D","linear-gradient(150deg,#ff5fa2,#7a1f6b)"],
+    ["Erasmus","E","linear-gradient(150deg,#4fe3ff,#2b3dbb)"],
+    ["Rim","R","linear-gradient(150deg,#ffb36b,#b3263f)"],
+    ["Sog'lik","S","linear-gradient(150deg,#9b6bff,#3a1a8a)"],
+    ["Kulgi","K","linear-gradient(150deg,#ffe07a,#d16b1f)"],
+    ["Omad","O","linear-gradient(150deg,#6bffc4,#137a6b)"]
+  ];
+  const cardsEl = document.getElementById('cards');
+  if (!cardsEl) {} else if (PHOTOS.length) {
+    const caps = ["Do'stlik","Erasmus","Rim","Sog'lik","Kulgi","Omad","Baxt"];
+    cardsEl.innerHTML = PHOTOS.map((p, i) => `<div class="card"><img src="${p.src}" alt="Marjona" loading="lazy"><div class="w">${caps[i % caps.length]}</div><div class="shine"></div></div>`).join('');
+    document.getElementById('credit').hidden = false;
+  } else {
+    cardsEl.innerHTML = WORDS.map(([w, l, g]) => `<div class="card" style="--g:${g}"><div class="l">${l}</div><div class="w">${w}</div><div class="shine"></div></div>`).join('');
+  }
+  for (const c of (cardsEl ? cardsEl.children : [])) {
+    c.addEventListener('pointermove', e => {
+      const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      c.style.transform = `rotateY(${(x - .5) * 22}deg) rotateX(${(.5 - y) * 22}deg) scale(1.03)`;
+      c.style.setProperty('--mx', x * 100 + '%'); c.style.setProperty('--my', y * 100 + '%');
+    });
+    c.addEventListener('pointerleave', () => { c.style.transform = ''; });
+  }
+
+  const fx = document.getElementById('fx'), fc = fx.getContext('2d');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const DPR = Math.min(devicePixelRatio || 1, 2);
+  const cols = ['#ff5fa2', '#9b6bff', '#4fe3ff', '#ffe07a', '#ffffff'];
+  let parts = [], running = false;
+  const fsize = () => { fx.width = innerWidth * DPR; fx.height = innerHeight * DPR; };
+  fsize(); addEventListener('resize', fsize);
+  const burst = (n = 220) => {
+    if (reduce) return;
+    for (let i = 0; i < n; i++) {
+      const a = Math.random() * Math.PI * 2, s = (4 + Math.random() * 9) * DPR;
+      parts.push({ x: fx.width / 2, y: fx.height * .45, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 4 * DPR, s: (4 + Math.random() * 6) * DPR, r: Math.random() * 6, vr: (Math.random() - .5) * .3, c: cols[i % cols.length], life: 1 });
+    }
+    if (!running) { running = true; requestAnimationFrame(tick); }
+  };
+  function tick() {
+    fc.clearRect(0, 0, fx.width, fx.height);
+    parts = parts.filter(p => p.life > 0 && p.y < fx.height + 30);
+    for (const p of parts) {
+      p.vy += .18 * DPR; p.vx *= .985; p.x += p.vx; p.y += p.vy; p.r += p.vr; p.life -= .006;
+      fc.save(); fc.globalAlpha = Math.max(p.life, 0); fc.translate(p.x, p.y); fc.rotate(p.r); fc.fillStyle = p.c;
+      fc.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); fc.restore();
+    }
+    if (parts.length) requestAnimationFrame(tick); else { running = false; fc.clearRect(0, 0, fx.width, fx.height); }
+  }
+
+  const hero = document.getElementById('hero');
+  const finish = () => { hero.classList.add('ready'); burst(260); };
+  let replay = null;
+  document.getElementById('again').addEventListener('click', () => { scrollTo({ top: 0, behavior: 'smooth' }); if (replay) replay(); else burst(240); });
+
+  const countEl = document.getElementById('count');
+  const countdown = done => {
+    if (reduce) return done();
+    let n = 3;
+    const step = () => {
+      if (!n) { countEl.innerHTML = ''; return done(); }
+      countEl.innerHTML = `<span>${n}</span>`; n--; setTimeout(step, 700);
+    };
+    step();
+  };
+
+  if (!window.THREE) {
+    finish();
+  } else {
+    const T = THREE;
+    const canvas = document.getElementById('scene');
+    const renderer = new T.WebGLRenderer({ canvas, antialias: true });
+    renderer.setPixelRatio(DPR);
+    renderer.setClearColor(0x06030f, 1);
+    const scene = new T.Scene();
+    const camera = new T.PerspectiveCamera(55, 1, 0.1, 3000);
+
+    const sc = document.createElement('canvas'); sc.width = sc.height = 64;
+    const sg = sc.getContext('2d'), grd = sg.createRadialGradient(32, 32, 0, 32, 32, 32);
+    grd.addColorStop(0, 'rgba(255,255,255,1)'); grd.addColorStop(.25, 'rgba(255,255,255,.75)'); grd.addColorStop(1, 'rgba(255,255,255,0)');
+    sg.fillStyle = grd; sg.fillRect(0, 0, 64, 64);
+    const glow = new T.CanvasTexture(sc);
+    const mat = size => new T.PointsMaterial({ size, map: glow, vertexColors: true, transparent: true, depthWrite: false, blending: T.AdditiveBlending, sizeAttenuation: true });
+
+    const cA = new T.Color('#4fe3ff'), cB = new T.Color('#9b6bff'), cC = new T.Color('#ff5fa2'), tmp = new T.Color();
+
+    // starfield
+    const SN = 3500, sp = new Float32Array(SN * 3), scol = new Float32Array(SN * 3);
+    for (let i = 0; i < SN; i++) {
+      const r = 400 + Math.random() * 900, th = Math.random() * Math.PI * 2, ph = Math.acos(2 * Math.random() - 1);
+      sp[i * 3] = r * Math.sin(ph) * Math.cos(th); sp[i * 3 + 1] = r * Math.sin(ph) * Math.sin(th); sp[i * 3 + 2] = r * Math.cos(ph);
+      tmp.copy([cA, cB, cC][i % 3]).lerp(new T.Color('#ffffff'), .6);
+      scol[i * 3] = tmp.r; scol[i * 3 + 1] = tmp.g; scol[i * 3 + 2] = tmp.b;
+    }
+    const starGeo = new T.BufferGeometry();
+    starGeo.setAttribute('position', new T.BufferAttribute(sp, 3)); starGeo.setAttribute('color', new T.BufferAttribute(scol, 3));
+    const stars = new T.Points(starGeo, mat(3.2)); scene.add(stars);
+
+    const group = new T.Group(); scene.add(group);
+
+    const ring = (R, n, c1, tilt) => {
+      const g = new T.BufferGeometry(), p = new Float32Array(n * 3), c = new Float32Array(n * 3), cc = new T.Color(c1);
+      for (let i = 0; i < n; i++) {
+        const a = i / n * Math.PI * 2, j = (Math.random() - .5) * 1.6;
+        p[i * 3] = Math.cos(a) * (R + j); p[i * 3 + 1] = (Math.random() - .5) * 1.2; p[i * 3 + 2] = Math.sin(a) * (R + j);
+        const f = .4 + .6 * Math.random(); c[i * 3] = cc.r * f; c[i * 3 + 1] = cc.g * f; c[i * 3 + 2] = cc.b * f;
+      }
+      g.setAttribute('position', new T.BufferAttribute(p, 3)); g.setAttribute('color', new T.BufferAttribute(c, 3));
+      const m = new T.Points(g, mat(.9)); m.rotation.x = tilt; m.rotation.z = tilt * .4; return m;
+    };
+    const r1 = ring(78, 1400, '#4fe3ff', 1.25), r2 = ring(92, 1600, '#ff5fa2', -1.1);
+    group.add(r1, r2);
+
+    // name particles, built after the font loads
+    let N = 0, pos, start, targets = [], delay, nameGeo = null;
+    const makeName = () => {
+      const tc = document.createElement('canvas'), W = 1200, H = 300;
+      tc.width = W; tc.height = H;
+      const tx = tc.getContext('2d');
+      tx.fillStyle = '#fff'; tx.textAlign = 'center'; tx.textBaseline = 'middle';
+      tx.font = '700 200px Unbounded, Arial Black, sans-serif';
+      tx.fillText('MARJONA', W / 2, H / 2, W - 40);
+      const d = tx.getImageData(0, 0, W, H).data;
+      for (let y = 0; y < H; y += 4) for (let x = 0; x < W; x += 4)
+        if (d[(y * W + x) * 4 + 3] > 128) targets.push([(x - W / 2) * 0.1, -(y - H / 2) * 0.1, (Math.random() - .5) * 3]);
+      N = targets.length;
+      pos = new Float32Array(N * 3); start = new Float32Array(N * 3); delay = new Float32Array(N);
+      const col = new Float32Array(N * 3);
+      for (let i = 0; i < N; i++) {
+        const r = 260 + Math.random() * 300, th = Math.random() * Math.PI * 2, ph = Math.acos(2 * Math.random() - 1);
+        start[i * 3] = r * Math.sin(ph) * Math.cos(th); start[i * 3 + 1] = r * Math.sin(ph) * Math.sin(th); start[i * 3 + 2] = r * Math.cos(ph) - 150;
+        const k = Math.min(Math.max((targets[i][0] + 60) / 120, 0), 1);
+        if (k < .5) tmp.copy(cA).lerp(cB, k * 2); else tmp.copy(cB).lerp(cC, (k - .5) * 2);
+        col[i * 3] = tmp.r; col[i * 3 + 1] = tmp.g; col[i * 3 + 2] = tmp.b;
+        delay[i] = Math.random() * .3 + k * .25;
+      }
+      pos.set(start);
+      nameGeo = new T.BufferGeometry();
+      nameGeo.setAttribute('position', new T.BufferAttribute(pos, 3));
+      nameGeo.setAttribute('color', new T.BufferAttribute(col, 3));
+      group.add(new T.Points(nameGeo, mat(1.35)));
+    };
+
+    const fit = () => {
+      const w = innerWidth, h = innerHeight;
+      renderer.setSize(w, h, false); camera.aspect = w / h;
+      const fovH = 2 * Math.atan(Math.tan(T.MathUtils.degToRad(55) / 2) * camera.aspect);
+      camera.position.z = Math.max(70 / Math.tan(fovH / 2), 120);
+      camera.updateProjectionMatrix();
+    };
+    fit(); addEventListener('resize', fit);
+
+    let px = 0, py = 0;
+    addEventListener('pointermove', e => { px = e.clientX / innerWidth - .5; py = e.clientY / innerHeight - .5; });
+
+    let t0 = 0, done = false, started = false;
+    const DUR = 3.2;
+    const ease = x => 1 - Math.pow(1 - x, 4);
+    replay = () => { if (!nameGeo) return; t0 = performance.now(); done = false; started = true; };
+
+    const clock = new T.Clock();
+    const loop = () => {
+      const time = clock.getElapsedTime();
+      if (started && nameGeo) {
+        const e = reduce ? DUR + 1 : (performance.now() - t0) / 1000;
+        for (let i = 0; i < N; i++) {
+          const k = Math.min(Math.max((e / DUR - delay[i]) / .45, 0), 1), q = ease(k), tg = targets[i];
+          const tz = tg[2] + Math.sin(time * 1.6 + tg[0] * .08) * .9 * q;
+          pos[i * 3] = start[i * 3] + (tg[0] - start[i * 3]) * q;
+          pos[i * 3 + 1] = start[i * 3 + 1] + (tg[1] - start[i * 3 + 1]) * q;
+          pos[i * 3 + 2] = start[i * 3 + 2] + (tz - start[i * 3 + 2]) * q;
+        }
+        nameGeo.attributes.position.needsUpdate = true;
+        if (!done && e > DUR + .2) { done = true; finish(); }
+      }
+      r1.rotation.y += .004; r2.rotation.y -= .003;
+      stars.rotation.y += .0004; stars.rotation.x += .0001;
+      const sy = Math.min(scrollY / innerHeight, 1.5);
+      group.rotation.y += ((px * .5) - group.rotation.y) * .05;
+      group.rotation.x += ((py * .3 + sy * .5) - group.rotation.x) * .05;
+      group.position.y = sy * 30;
+      renderer.render(scene, camera);
+      requestAnimationFrame(loop);
+    };
+    loop();
+    const go = () => { makeName(); countdown(() => replay()); };
+    const fontWait = document.fonts ? Promise.race([document.fonts.load('700 200px Unbounded'), new Promise(r => setTimeout(r, 2500))]) : Promise.resolve();
+    fontWait.then(go, go);
+  }
+}
+</script>
+</body>
+</html>
